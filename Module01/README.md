@@ -1,6 +1,6 @@
 # Module 1
 
->🎯 Learning Goals
+## 🎯 Learning Goals
 By the end of this module, you can:
 
 Explain how this class works — the CBL/PBL philosophy, the portfolio-based Kombinationsprüfung, and the "moving bar" of a first-time course.
@@ -10,6 +10,9 @@ Explain — with a measurement, not a slide — the difference between an embedd
 Load real rows into SQLite and query them from Python using bound parameters.
 Take a first LLM-generated query, run it, and begin the habit that defines this course: verify before you trust.
 Module description
+
+what im planning to explore 
+im planning on exploring sql more and use it in useful real life applications.
 
 ## Task Inspirations
 
