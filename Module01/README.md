@@ -14,6 +14,18 @@ Module description
 what im planning to explore 
 im planning on exploring sql more and use it in useful real life applications.
 
+## DURING TASKS MAKING 
+# Task 4: SQLite shell tour
+
+The dot-command I found most useful was `.schema reading` because it showed the table's column names and data types. This helped me understand how the readings were stored before writing a query.
+
+I created a table, inserted three readings, and used `GROUP BY` with `MAX(vib)` to find each machine's highest vibration. I also measured the query time and exported the database as SQL.
+
+Evidence:
+- [Shell results and timing](shell-tour.txt)
+- [SQL export](tour.sql)
+
+
 ## Task Inspirations
 
 - Inspiration 1
