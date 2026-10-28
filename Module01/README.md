@@ -58,3 +58,15 @@ Challenges:
 
 ## Reflection 1
 [Reflection 1](/Reflections/ref01.md)
+Module 1 Reflection
+
+During the lecture, I learned why the course focuses on local-first databases, what we are expected to learn, and how the course is organised. I understood that local-first means keeping data on the machine where it is used and starting with an embedded database, such as SQLite, rather than setting up a separate database server unless it is needed.
+
+Discussing databases with my pod and neighbouring pods helped me compare my understanding with my classmates’ perspectives. These discussions helped me understand what a database is, what SQL does, and why a local-first approach can be useful.
+
+While working through Module 1, I refreshed my knowledge of GitHub and learned to open my local repository in VS Code. I installed Python, uv, and the database tools. I also encountered problems, including an incorrectly named .gitignore file and commands that were not recognised after installation. Troubleshooting these problems helped me better understand the difference between my local files and the files saved on GitHub.
+
+I created a small SQLite table, inserted readings, and ran queries to find the highest vibration value for each machine. I also learned to inspect the table structure, measure query time, and export the database as SQL.
+
+SQL Island made SQL more engaging by placing the queries in a story. I practised filtering, sorting, updating and deleting records, joining tables, and calculating totals and averages. Mistakes taught me why quotation marks, exact column names, and conditions such as AND and OR matter.
+(this reflection was refined by ai)
