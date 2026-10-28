@@ -69,4 +69,8 @@ While working through Module 1, I refreshed my knowledge of GitHub and learned t
 I created a small SQLite table, inserted readings, and ran queries to find the highest vibration value for each machine. I also learned to inspect the table structure, measure query time, and export the database as SQL.
 
 SQL Island made SQL more engaging by placing the queries in a story. I practised filtering, sorting, updating and deleting records, joining tables, and calculating totals and averages. Mistakes taught me why quotation marks, exact column names, and conditions such as AND and OR matter.
-(this reflection was refined by ai)
+- Understood how the course works and the idea of local-first databases.
+- Learned from discussions with my pod and classmates.
+- Set up the tools and refreshed my GitHub knowledge.
+- Practised SQL using SQLite and SQL Island.
+- Learned to troubleshoot errors and check query results.
