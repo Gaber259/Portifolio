@@ -1,0 +1,101 @@
+Module 2 Task 2 — actual SQLite query results
+Executed at (UTC): 2026-10-28T17:41:28+00:00
+Source: C:\Users\2B\Portifolio\Module02\legacy.db
+Source SHA-256: d7adf42e6fbe6da05efae8e461979d9c9fc0f2f1cf81bcc1f9d2e0adc1485f83
+SQLite version: 3.53.1
+Source row counts: {'machine': 4, 'part': 4, 'maint_job': 4}
+Database opened read-only; its SHA-256 was unchanged after all checks.
+Timings: one local Python perf_counter measurement of execute + fetchall per query; not SQLite shell .timer output or a benchmark.
+The .db file is structurally valid (integrity_check: ok), despite the data/model defects.
+
+Orphan maintenance jobs
+SELECT m.job_id, m.machine_name
+FROM maint_job m
+LEFT JOIN machine x ON m.machine_name = x.machine_name
+WHERE x.machine_name IS NULL;
+| job_id | machine_name |
+| --- | --- |
+| 3 | cnc-05 |
+
+Rows returned: 1; elapsed seconds: 0.000418900
+
+Duplicate natural part keys
+SELECT part_no, COUNT(*) AS copies
+FROM part
+GROUP BY part_no
+HAVING COUNT(*) > 1;
+| part_no | copies |
+| --- | --- |
+| P-1003 | 2 |
+
+Rows returned: 1; elapsed seconds: 0.000430300
+
+Prices compared as text
+SELECT part_no, unit_price
+FROM part
+WHERE unit_price < '15';
+| part_no | unit_price |
+| --- | --- |
+| P-1001 | 12.50 |
+
+Rows returned: 1; elapsed seconds: 0.000506300
+
+Malformed installation dates
+SELECT machine_name, installed
+FROM machine
+WHERE installed NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]';
+| machine_name | installed |
+| --- | --- |
+| RANDOM-NAME | unknown |
+
+Rows returned: 1; elapsed seconds: 0.000833900
+
+A join against a comma-separated parts list
+SELECT j.job_id, p.description
+FROM maint_job j
+JOIN part p ON p.part_no = j.parts_used;
+| job_id | description |
+| --- | --- |
+| 2 | Coolant filter |
+| 2 | Coolant filter |
+| 3 | Ball bearing 6203 |
+
+Rows returned: 3; elapsed seconds: 0.000445500
+
+Confirm the storage class
+SELECT part_no, unit_price, typeof(unit_price) AS storage_class
+FROM part;
+| part_no | unit_price | storage_class |
+| --- | --- | --- |
+| P-1001 | 12.50 | text |
+| P-1002 | 48.00 | text |
+| P-1003 | 9.90 | text |
+| P-1003 | 9.90 | text |
+
+Rows returned: 4; elapsed seconds: 0.000351500
+
+Numeric comparison control
+SELECT part_no, unit_price
+FROM part
+WHERE CAST(unit_price AS REAL) < 15;
+| part_no | unit_price |
+| --- | --- |
+| P-1001 | 12.50 |
+| P-1003 | 9.90 |
+| P-1003 | 9.90 |
+
+Rows returned: 3; elapsed seconds: 0.000327400
+
+Prove that a populated multi-part job has no naive-join match
+SELECT j.job_id, j.parts_used
+FROM maint_job j
+WHERE j.parts_used IS NOT NULL
+  AND j.parts_used LIKE '%,%'
+  AND NOT EXISTS (
+      SELECT 1 FROM part p WHERE p.part_no = j.parts_used
+  );
+| job_id | parts_used |
+| --- | --- |
+| 1 | P-1001,P-1002 |
+
+Rows returned: 1; elapsed seconds: 0.000916000

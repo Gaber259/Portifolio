@@ -1,0 +1,25 @@
+Module 2 Task 3 contract verification
+Interpreter: C:\Users\2B\Portifolio\.venv\Scripts\python.exe
+
+Printed DDL rebuilds all four tables in an independent in-memory SQLite database.
+Valid Machine is accepted and its ISO installed value becomes a Python date.
+Rejected invalid Machine input: machine_id=0.
+Rejected invalid Machine input: serial_no='BAD-88120'.
+Rejected invalid Machine input: serial_no='SN'.
+Rejected invalid Machine input: installed='unknown'.
+Rejected invalid Machine input: installed='2026-02-30'.
+MaintenanceJob uses a real date and default_factory creates a separate parts list per instance.
+Rejected database constraint violation: duplicate serial_no.
+Rejected database constraint violation: missing required site.
+Rejected database constraint violation: duplicate part_no.
+Rejected database constraint violation: job references missing machine.
+Rejected database constraint violation: duplicate job/part pair.
+Rejected database constraint violation: job_part references missing job.
+Rejected database constraint violation: job_part references missing part.
+legacy.db SHA-256 unchanged; no migration or repair executed.
+
+Enforcement scope:
+- Foreign-key tests explicitly enabled PRAGMA foreign_keys=ON on each connection.
+- Pydantic validates supplied application values but does not look up referenced records.
+- SQLite DATE and NUMERIC declarations alone do not guarantee calendar validity, fixed scale, or strict numeric storage against arbitrary raw SQL.
+- The course contract keeps technician as text; the separate Technician entity from the conceptual ER diagram remains future work.
