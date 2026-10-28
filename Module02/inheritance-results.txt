@@ -1,0 +1,112 @@
+Module 2 Task 4: executable inheritance proof
+SQLite version: 3.53.1
+All data below are small synthetic test fixtures, not migrated legacy data.
+Both alternatives run in separate in-memory databases; legacy.db is never opened.
+
+ALTERNATIVE A: single-table inheritance
+Seed SQL: INSERT INTO machine VALUES
+            (1, 'SN-GEN-1', 'Gütersloh', '2021-01-01', 'generic', NULL, NULL, NULL, NULL),
+            (2, 'SN-CNC-2', 'Gütersloh', '2021-01-01', 'cnc_mill', 3, 12000, NULL, NULL),
+            (3, 'SN-INJ-3', 'Bielefeld', '2021-01-01', 'injection_molder', NULL, NULL, 800, 40);
+PASS: generic machine and both subtypes accepted: [(1, 'generic'), (2, 'cnc_mill'), (3, 'injection_molder')]
+PASS: unknown discriminator
+  SQL: UPDATE machine SET machine_type='lathe' WHERE machine_id=1
+  Rejected: CHECK constraint failed: machine_type IN ('generic', 'cnc_mill', 'injection_molder')
+PASS: NULL discriminator
+  SQL: UPDATE machine SET machine_type=NULL WHERE machine_id=1
+  Rejected: NOT NULL constraint failed: machine.machine_type
+PASS: missing CNC attributes on insert
+  SQL: INSERT INTO machine(machine_id, serial_no, site, installed, machine_type) VALUES(4, 'SN-CNC-4', 'Gütersloh', '2021-01-01', 'cnc_mill')
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: missing injection-molder attribute
+  SQL: UPDATE machine SET clamp_force_kn=NULL WHERE machine_id=3
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: CNC row also carries injection-molder attributes
+  SQL: UPDATE machine SET clamp_force_kn=800, screw_diameter_mm=40 WHERE machine_id=2
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: injection-molder row also carries CNC attributes
+  SQL: UPDATE machine SET axis_count=3, spindle_rpm=12000 WHERE machine_id=3
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: generic machine carries subtype attributes
+  SQL: UPDATE machine SET axis_count=3 WHERE machine_id=1
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: zero axis count
+  SQL: UPDATE machine SET axis_count=0 WHERE machine_id=2
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: nonnumeric spindle speed
+  SQL: UPDATE machine SET spindle_rpm='fast' WHERE machine_id=2
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: negative clamp force
+  SQL: UPDATE machine SET clamp_force_kn=-1 WHERE machine_id=3
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: nonnumeric screw diameter
+  SQL: UPDATE machine SET screw_diameter_mm='wide' WHERE machine_id=3
+  Rejected: CHECK constraint failed: ck_machine_subtype_attributes
+PASS: duplicate inherited serial number
+  SQL: UPDATE machine SET serial_no='SN-CNC-2' WHERE machine_id=1
+  Rejected: UNIQUE constraint failed: machine.serial_no
+PASS: integrity_check=ok; foreign_key_check returned no rows.
+
+ALTERNATIVE B: separate parent and subtype tables
+Seed SQL: INSERT INTO machine VALUES
+            (1, 'SN-GEN-1', 'Gütersloh', '2021-01-01'),
+            (2, 'SN-CNC-2', 'Gütersloh', '2021-01-01'),
+            (3, 'SN-INJ-3', 'Bielefeld', '2021-01-01');
+            INSERT INTO cnc_mill VALUES(2, 3, 12000);
+            INSERT INTO injection_molder VALUES(3, 800, 40);
+Reconstruction SQL: SELECT m.machine_id,
+            CASE WHEN c.machine_id IS NOT NULL THEN 'cnc_mill'
+                 WHEN i.machine_id IS NOT NULL THEN 'injection_molder'
+                 ELSE 'generic' END AS machine_type
+            FROM machine m
+            LEFT JOIN cnc_mill c ON c.machine_id=m.machine_id
+            LEFT JOIN injection_molder i ON i.machine_id=m.machine_id
+            ORDER BY m.machine_id
+PASS: generic machine and both subtypes accepted: [(1, 'generic'), (2, 'cnc_mill'), (3, 'injection_molder')]
+PASS: orphan CNC child
+  SQL: INSERT INTO cnc_mill VALUES(999, 3, 12000)
+  Rejected: FOREIGN KEY constraint failed
+PASS: orphan injection-molder child
+  SQL: INSERT INTO injection_molder VALUES(999, 800, 40)
+  Rejected: FOREIGN KEY constraint failed
+PASS: CNC machine inserted into injection-molder subtype
+  SQL: INSERT INTO injection_molder VALUES(2, 800, 40)
+  Rejected: machine already belongs to cnc_mill
+PASS: injection molder inserted into CNC subtype
+  SQL: INSERT INTO cnc_mill VALUES(3, 3, 12000)
+  Rejected: machine already belongs to injection_molder
+PASS: CNC child ID updated to injection-molder ID
+  SQL: UPDATE cnc_mill SET machine_id=3 WHERE machine_id=2
+  Rejected: machine already belongs to injection_molder
+PASS: injection-molder child ID updated to CNC ID
+  SQL: UPDATE injection_molder SET machine_id=2 WHERE machine_id=3
+  Rejected: machine already belongs to cnc_mill
+PASS: duplicate child ID
+  SQL: INSERT INTO cnc_mill VALUES(2, 5, 18000)
+  Rejected: UNIQUE constraint failed: cnc_mill.machine_id
+PASS: missing required CNC attribute
+  SQL: UPDATE cnc_mill SET axis_count=NULL WHERE machine_id=2
+  Rejected: NOT NULL constraint failed: cnc_mill.axis_count
+PASS: zero axis count
+  SQL: UPDATE cnc_mill SET axis_count=0 WHERE machine_id=2
+  Rejected: CHECK constraint failed: typeof(axis_count) = 'integer' AND axis_count >= 1
+PASS: nonnumeric spindle speed
+  SQL: UPDATE cnc_mill SET spindle_rpm='fast' WHERE machine_id=2
+  Rejected: CHECK constraint failed: typeof(spindle_rpm) = 'integer' AND spindle_rpm > 0
+PASS: negative clamp force
+  SQL: UPDATE injection_molder SET clamp_force_kn=-1 WHERE machine_id=3
+  Rejected: CHECK constraint failed: typeof(clamp_force_kn) IN ('integer', 'real') AND clamp_force_kn > 0
+PASS: nonnumeric screw diameter
+  SQL: UPDATE injection_molder SET screw_diameter_mm='wide' WHERE machine_id=3
+  Rejected: CHECK constraint failed: typeof(screw_diameter_mm) IN ('integer', 'real') AND screw_diameter_mm > 0
+PASS: duplicate inherited serial number
+  SQL: UPDATE machine SET serial_no='SN-CNC-2' WHERE machine_id=1
+  Rejected: UNIQUE constraint failed: machine.serial_no
+PASS: referenced parent ID changed without updating child
+  SQL: UPDATE machine SET machine_id=22 WHERE machine_id=2
+  Rejected: FOREIGN KEY constraint failed
+PASS: DELETE FROM machine WHERE machine_id=2 cascaded to its CNC row and left the injection molder intact.
+PASS: integrity_check=ok; foreign_key_check returned no rows.
+
+PASS: both alternatives reconstruct the same three machine identities and subtype memberships.
+PASS: 26 invalid changes rejected (12 single-table; 14 separate-table).
