@@ -1,30 +1,36 @@
 # Module 1
 
 ## 🎯 Learning Goals
+
 By the end of this module, you can:
 
-Explain how this class works — the CBL/PBL philosophy, the portfolio-based Kombinationsprüfung, and the "moving bar" of a first-time course.
-Set up your personal GitHub portfolio from the course template, with a clean first commit and a .gitignore that keeps databases and secrets out of Git.
-Set up the entire toolchain reproducibly with uv — one fixed Python plus SQLite, DuckDB, Datasette, and more — on Windows, macOS, or Linux, and verify it.
-Explain — with a measurement, not a slide — the difference between an embedded database and a client/server database, and why most local apps should not run a server.
-Load real rows into SQLite and query them from Python using bound parameters.
-Take a first LLM-generated query, run it, and begin the habit that defines this course: verify before you trust.
-Module description
+- Explain how this class works — the CBL/PBL philosophy, the portfolio-based Kombinationsprüfung, and the "moving bar" of a first-time course.
+- Set up your personal GitHub portfolio from the course template, with a clean first commit and a .gitignore that keeps databases and secrets out of Git.
+- Set up the entire toolchain reproducibly with uv — one fixed Python plus SQLite, DuckDB, Datasette, and more — on Windows, macOS, or Linux, and verify it.
+- Explain — with a measurement, not a slide — the difference between an embedded database and a client/server database, and why most local apps should not run a server.
+- Load real rows into SQLite and query them from Python using bound parameters.
+- Take a first LLM-generated query, run it, and begin the habit that defines this course: verify before you trust.
 
-what im planning to explore 
-im planning on exploring sql more and use it in useful real life applications.
+## Module description
 
-## DURING TASKS MAKING 
-# Task 4: SQLite shell tour
+This module introduces local-first databases, SQL, and the way the course is organised. It also covers setting up the tools and documenting practical work in a GitHub portfolio.
+
+## What I'm planning to explore
+
+I want to explore SQL further and understand how to use it in useful, real-life applications.
+
+## During the tasks
+
+### Task 4: SQLite shell tour
 
 The dot-command I found most useful was `.schema reading` because it showed the table's column names and data types. This helped me understand how the readings were stored before writing a query.
 
 I created a table, inserted three readings, and used `GROUP BY` with `MAX(vib)` to find each machine's highest vibration. I also measured the query time and exported the database as SQL.
 
 Evidence:
-- [Shell results and timing](shell-tour.txt)
-- [SQL export](tour.sql)
 
+- [Shell results and timing](../module-01/shell-tour.txt)
+- [SQL export](../module-01/tour.sql)
 
 ## Task Inspirations
 
@@ -57,18 +63,21 @@ Challenges:
 -
 
 ## Reflection 1
-[Reflection 1](/Reflections/ref01.md)
-Module 1 Reflection
 
-During the lecture, I learned why the course focuses on local-first databases, what we are expected to learn, and how the course is organised. I understood that local-first means keeping data on the machine where it is used and starting with an embedded database, such as SQLite, rather than setting up a separate database server unless it is needed.
+[Reflection page](../Reflections/ref01.md)
 
-Discussing databases with my pod and neighbouring pods helped me compare my understanding with my classmates’ perspectives. These discussions helped me understand what a database is, what SQL does, and why a local-first approach can be useful.
+During Module 1, I learned how the course is organised, what we are expected to learn, and why it focuses on local-first databases. I understood that this approach keeps data on the machine where it is used and starts with an embedded database such as SQLite, with a separate server added when it is needed.
 
-While working through Module 1, I refreshed my knowledge of GitHub and learned to open my local repository in VS Code. I installed Python, uv, and the database tools. I also encountered problems, including an incorrectly named .gitignore file and commands that were not recognised after installation. Troubleshooting these problems helped me better understand the difference between my local files and the files saved on GitHub.
+Discussions with my pod and neighbouring pods helped me compare my understanding with my classmates' perspectives. Sharing our ideas made the concepts of databases, SQL, and local-first applications clearer.
 
-I created a small SQLite table, inserted readings, and ran queries to find the highest vibration value for each machine. I also learned to inspect the table structure, measure query time, and export the database as SQL.
+I also refreshed my GitHub knowledge and learned how to open my local repository in VS Code. I installed Python, uv, and the database tools, then worked through problems with the `.gitignore` filename and commands that were not recognised after installation. Troubleshooting these issues helped me understand the difference between files on my laptop and the versions saved on GitHub.
 
-SQL Island made SQL more engaging by placing the queries in a story. I practised filtering, sorting, updating and deleting records, joining tables, and calculating totals and averages. Mistakes taught me why quotation marks, exact column names, and conditions such as AND and OR matter.
+For the SQLite exercise, I created a table, inserted readings, and used a query to find the highest vibration value for each machine. I also practised checking the table structure, measuring query time, and exporting the database as SQL.
+
+SQL Island made practising SQL more engaging by putting the queries into a story. I worked with filtering, sorting, updating and deleting records, joining tables, and calculating totals and averages. The mistakes I made helped me understand why quotation marks, exact column names, and the way `AND` and `OR` are combined matter.
+
+### Main takeaways
+
 - Understood how the course works and the idea of local-first databases.
 - Learned from discussions with my pod and classmates.
 - Set up the tools and refreshed my GitHub knowledge.
