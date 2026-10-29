@@ -9,11 +9,11 @@ New technical verification prepared with assistant help. This records actual exe
 ## Initial AI-generated query
 
 ```sql
-SELECT machine, AVG(spindle_load) AS avg_load
-FROM readings
-WHERE time(ts) >= '18:00:00'
-GROUP BY machine
-ORDER BY avg_load DESC;
+SELECT machine, AVG(spindle_load) AS avg_load -- Show the machine and its average spindle load; AS names the calculated column avg_load.
+FROM readings -- Read the stored machine measurements from the readings table.
+WHERE time(ts) >= '18:00:00' -- Extract the clock time from ts and keep readings at 18:00 or later, including 18:00.
+GROUP BY machine -- Group readings by machine so AVG is calculated separately for each machine.
+ORDER BY avg_load DESC; -- Sort the averages from highest to lowest; the semicolon ends this SQL statement.
 ```
 
 | machine | avg_load |
@@ -31,12 +31,12 @@ The prompt is ambiguous: "after 18:00" can mean evening-only, while "overnight" 
 For the revised query, overnight is explicitly defined as **18:00 inclusive to 06:00 exclusive**. This is an interpretation chosen for the verification exercise, not an additional rule stated by the lecturer.
 
 ```sql
-SELECT machine, AVG(spindle_load) AS avg_load
-FROM readings
-WHERE time(ts) >= '18:00:00'
-   OR time(ts) < '06:00:00'
-GROUP BY machine
-ORDER BY avg_load DESC;
+SELECT machine, AVG(spindle_load) AS avg_load -- Show the machine and its average spindle load; AS names the calculated column avg_load.
+FROM readings -- Read the stored machine measurements from the readings table.
+WHERE time(ts) >= '18:00:00' -- Extract the clock time from ts and keep readings at 18:00 or later, including 18:00.
+   OR time(ts) < '06:00:00' -- Also keep readings before 06:00; OR accepts either period, and 06:00 itself is excluded.
+GROUP BY machine -- Group readings by machine so AVG is calculated separately for each machine.
+ORDER BY avg_load DESC; -- Sort the averages from highest to lowest; the semicolon ends this SQL statement.
 ```
 
 | machine | avg_load |
@@ -60,10 +60,10 @@ Measured execution + fetch: `0.564493500` seconds.
 A separate in-memory table was populated with the six boundary times below. 1 means included; 0 means excluded. No fixture rows were inserted into telemetry.db.
 
 ```sql
-SELECT time(ts) AS time_of_day,
-            time(ts) >= '18:00:00' AS initial_includes,
-            (time(ts) >= '18:00:00' OR time(ts) < '06:00:00') AS revised_includes
-            FROM boundary ORDER BY rowid;
+SELECT time(ts) AS time_of_day, -- Extract the test timestamp clock time and name this result column time_of_day.
+            time(ts) >= '18:00:00' AS initial_includes, -- Return 1 for an evening time and 0 otherwise; name the flag initial_includes.
+            (time(ts) >= '18:00:00' OR time(ts) < '06:00:00') AS revised_includes -- Return 1 inside the defined overnight window and 0 outside it; name the flag revised_includes.
+            FROM boundary ORDER BY rowid; -- Read the test rows in insertion order; the semicolon ends the statement.
 ```
 
 | time_of_day | initial_includes | revised_includes |
@@ -80,11 +80,12 @@ SELECT time(ts) AS time_of_day,
 ### Initial query
 
 ```sql
-EXPLAIN QUERY PLAN SELECT machine, AVG(spindle_load) AS avg_load
-FROM readings
-WHERE time(ts) >= '18:00:00'
-GROUP BY machine
-ORDER BY avg_load DESC;
+EXPLAIN QUERY PLAN -- Show how SQLite plans to execute the following query, rather than returning its data results.
+SELECT machine, AVG(spindle_load) AS avg_load -- Show the machine and its average spindle load; AS names the calculated column avg_load.
+FROM readings -- Read the stored machine measurements from the readings table.
+WHERE time(ts) >= '18:00:00' -- Extract the clock time from ts and keep readings at 18:00 or later, including 18:00.
+GROUP BY machine -- Group readings by machine so AVG is calculated separately for each machine.
+ORDER BY avg_load DESC; -- Sort the averages from highest to lowest; the semicolon ends this SQL statement.
 ```
 
 | id | parent | notused | detail |
@@ -96,12 +97,13 @@ ORDER BY avg_load DESC;
 ### Revised query
 
 ```sql
-EXPLAIN QUERY PLAN SELECT machine, AVG(spindle_load) AS avg_load
-FROM readings
-WHERE time(ts) >= '18:00:00'
-   OR time(ts) < '06:00:00'
-GROUP BY machine
-ORDER BY avg_load DESC;
+EXPLAIN QUERY PLAN -- Show how SQLite plans to execute the following query, rather than returning its data results.
+SELECT machine, AVG(spindle_load) AS avg_load -- Show the machine and its average spindle load; AS names the calculated column avg_load.
+FROM readings -- Read the stored machine measurements from the readings table.
+WHERE time(ts) >= '18:00:00' -- Extract the clock time from ts and keep readings at 18:00 or later, including 18:00.
+   OR time(ts) < '06:00:00' -- Also keep readings before 06:00; OR accepts either period, and 06:00 itself is excluded.
+GROUP BY machine -- Group readings by machine so AVG is calculated separately for each machine.
+ORDER BY avg_load DESC; -- Sort the averages from highest to lowest; the semicolon ends this SQL statement.
 ```
 
 | id | parent | notused | detail |
