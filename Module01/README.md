@@ -31,6 +31,41 @@ Evidence:
 
 - [Shell results and timing](../module-01/shell-tour.txt)
 - [SQL export](../module-01/tour.sql)
+- [Task 4 screenshots](pictures/README.md#task-4-sqlite-shell-tour)
+
+### Task 5: SQL Island
+
+The completion certificate is saved. The four personal written answers requested by the course still need to be added.
+
+Evidence:
+
+- [SQL Island certificate and written-answer questions](sql-island.md)
+- [Completion certificate image](pictures/image-3.png)
+
+### Task 6: Load telemetry and query it
+
+The existing generator and loader are saved inside `module-01/generate_telemetry.py/`. The populated database is beside those scripts; the separate `module-01/telemetry.db` is not the populated source used for this evidence.
+
+Fresh read-only checks returned **172,800 readings**, with **57,600 for each machine**, and **11,714 readings above 2.0 mm/s**. The evidence page records all three query outputs, measured timings, the database size, and an independent CSV cross-check. These are technical verification results prepared from the existing data.
+
+Evidence:
+
+- [Generator](../module-01/generate_telemetry.py/generator.py)
+- [Loader](../module-01/generate_telemetry.py/load_telemetry.py)
+- [Three SQL queries](../module-01/task6-queries.sql)
+- [Executed results, timings, file size, and row count](../module-01/task6-evidence.md)
+
+### Task 7: Verify an AI-generated query
+
+The technical verification records the exact prompt, initial and revised SQL, query results, `EXPLAIN QUERY PLAN` outputs, and tests around midnight. It makes the interpretation of overnight explicit: **18:00 inclusive to 06:00 exclusive**. Both result sets were checked independently against the source CSV.
+
+The technical evidence is saved. A short personal paragraph explaining the checks in my own words still needs to be added after reviewing or repeating them.
+
+Evidence:
+
+- [Prompt, results, query plans, boundary tests, and verification findings](../module-01/task7-verification.md)
+- [Initial and revised SQL](../module-01/task7-queries.sql)
+- [Reproducible technical verification script](../module-01/verify_task6_7.py)
 
 ## Task Inspirations
 
