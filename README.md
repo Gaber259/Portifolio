@@ -1,72 +1,57 @@
-# Personal Portfolio for the IoT/MCU class <at university/school>
+# HSBI Databases Portfolio
 
-> When you start editing this file, remove this description.
->
-> Fork this repository (or use it as template).
-> Everything that you do for this class should be documented here
-> as well as include documented links for the work of your peers.
-> This is an artifact that you can come back to any time later to
-> connect and remember this class. It might even come in handy for
-> a job application where projects are more important than grades. 
-> We recommend to make this portfolio private and to share it with your peers
-> (initially you will have a partner, later several team or group-mates).
-> You will mainly document your own work in this git repository.
-> If you work on a module in a team and distribute several tasks among your peers,
-> just link to your peer's task into their github repository. When linking, describe
-> in one sentence what you understood that your peer did in this task.
-> Your peers should respectively link back to you, so that for each one
-> there is a full module description that can be assessed individually.
-> 
-> Make sure to follow good git etiquette in this repository.
-> The only binaries that are allowed to be checked in are images
-> and GIFs (small animations), exception: tables can be done as pdf
-> or google sheet link but are preferred in markup.
-> This means, no zip, jar, word, libre office documents or PDFs in
-> should be checked into this repository.
-> Documentation has to be written in markdown or restructured text.
-> PDFs, google documents, or videos can be linked,
-> but cannot include "personal" documentation.
-> Pictures you took in class but also links to pictures or videos are welcome.
-> If you have hand written notes, just add them as image
-> (or process them with an AI tool into markup).
->  
-> For the final project consider having its own repository, but still document
-> your own work here and link to the produced artifacts in that project repository.
->
-> Start with module 1: have a small log (keywords are fine, we appreciate sentences, but can read keywords quicker as you usually have to present your tasks to an instructor this is more a help for yourself than for us) and pictures from class and lab tasks in here. 
-> Any code goes into git repo (needs to be linked in portfolio). If you use example codes without changes, you can also link to it.
->
-> Resources:
-> - A nice markdown cheatsheet: https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
-> - The beginner's guide to git & github: https://www.freecodecamp.org/news/the-beginners-guide-to-git-github/
-> - Slightly longer git-intro tutorial video: https://youtu.be/8Dd7KRpKeaE
-> - If you want to take a class on git and even potentially get certified:
->   https://education.github.com/experiences/foundations_certificate
+**Mahmoud Gaber** · [Gaber259 on GitHub](https://github.com/Gaber259)
 
-Author: <replace these pointy brackets with your full name>
+This portfolio documents my work for the HSBI Databases course, including module notes, SQL and Python scripts, query results, and reflections.
 
-My partner is <replace these pointy brackets with their full name>,
-[(https://github.com/LyonTadz/databases-portfolio)](https://github.com/LyonTadz/databases-portfolio)]
-(https://github.com/mahmoudhussein21/databases-portfolio.git)
+My focus is to understand how databases work and how SQL can be used in practical, real-life applications.
 
-In my team for the final project, I also had the following members:
-- <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
-- <replace these pointy brackets with their full name>, [portfolio link](https://github.com/partner/iot-portfolio)
+## Modules
 
-Our team final project repository is [here](https://github.com/somewhere/final-iot-project)
+| Module | Focus | Notes and evidence | Reflection |
+| --- | --- | --- | --- |
+| 1 | Local-first databases, tool setup, and SQL practice | [Module 1](Module01/README.md) | [Reflection 1](Module01/README.md#reflection-1) |
+| 2 | Database modeling, integrity, data contracts, and inheritance | [Module 2](Module02/READ%20ME.md) | [Reflection 2](Module02/READ%20ME.md#reflection-2) |
 
-My personal profile and expectations, you can find [here](Module01/README.md#task-personal-profile).
+## Task pod and teammates
 
-## Table of Contents
+My podmates' portfolios:
 
-- [Module 1: IoT Introduction](Module01/README.md), 
-  [Reflection 1](Reflections/ref01.md)
-- [Module 2: Hardware and Basic Electronics](Module02/README.md),
-  [Reflection 2](Reflections/ref02.md), [Reflection 3](Reflections/ref03.md)
-- ...
+| Teammate on GitHub | Portfolio |
+| --- | --- |
+| LyonTadz | [Databases portfolio](https://github.com/LyonTadz/databases-portfolio) |
+| mahmoudhussein21 | [Databases portfolio](https://github.com/mahmoudhussein21/databases-portfolio) |
 
-## Miscellanious
+## Practical evidence
 
-- [Hardware in my/our possession](Hardware/README.md)
+### Module 1
 
+| Task | Evidence |
+| --- | --- |
+| 4 — SQLite shell tour | [Results and timing](module-01/shell-tour.txt) · [SQL export](module-01/tour.sql) |
+| 5 — SQL Island | [Certificate and written-answer page](Module01/sql-island.md) |
+| 6 — Telemetry | [Queries, results, timings, and database details](module-01/task6-evidence.md) |
+| 7 — AI-query verification | [Prompt, SQL, query plans, and verification checks](module-01/task7-verification.md) |
 
+Task 5's personal written answers and Task 7's personal verification paragraph still need to be added.
+
+### Module 2
+
+| Task | Evidence |
+| --- | --- |
+| 1 — ER model | [Diagram, entities, keys, and relationships](Module02/er-audit.md) |
+| 2 — Integrity defects | [Executed queries, results, and production impacts](Module02/integrity-audit.md) |
+| 3 — Data contract | [Pydantic and SQLAlchemy code](Module02/contract.py) |
+| 4 — Inheritance | [Schema alternatives, tests, and decision](Module02/inheritance.md) |
+
+Task 1's dedicated cardinality-count evidence remains to be added. See the module page for further notes and task status.
+
+## Final project
+
+Project repository: not linked yet.
+
+## Additional notes
+
+- [Module 1 screenshots and certificate](Module01/pictures/README.md)
+- [Course reflection prompts](Reflections/README.md)
+- [Hardware notes](Hardware/README.md)
