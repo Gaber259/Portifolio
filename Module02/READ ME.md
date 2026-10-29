@@ -142,3 +142,11 @@ AI can help explain unfamiliar syntax and suggest possible designs, but I need t
 
 My main takeaway is that good database design helps prevent mistakes before they spread into reports or application behaviour. I want to continue practising joins, relationship modeling, and constraints so I can move from following examples to creating and checking my own solutions.
 
+- Understood how an ER diagram connects machines, parts, maintenance jobs, and technicians.
+- Felt proud of understanding these relationships and how they helped explain the provided defects.
+- Learned why missing references, duplicates, incorrect data types, and lists inside columns cause problems.
+- Explored how keys, constraints, and validation can prevent bad data.
+- Compared two ways to organise different machine types.
+- Recognised why query results and AI suggestions need checking.
+
+
