@@ -1,0 +1,147 @@
+[dashboard/baseline]
+id|parent|notused|detail
+12|0|216|SCAN ol
+14|0|45|SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+21|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+24|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+27|0|0|USE TEMP B-TREE FOR GROUP BY
+76|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+79|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[dashboard/independent_date]
+id|parent|notused|detail
+12|0|216|SCAN ol
+14|0|45|SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+21|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+24|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+27|0|0|USE TEMP B-TREE FOR GROUP BY
+76|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+79|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[dashboard/independent_line_order]
+id|parent|notused|detail
+12|0|216|SCAN ol
+14|0|45|SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+21|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+24|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+27|0|0|USE TEMP B-TREE FOR GROUP BY
+76|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+79|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[dashboard/independent_line_product]
+id|parent|notused|detail
+12|0|216|SCAN ol
+14|0|45|SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+21|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+24|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+27|0|0|USE TEMP B-TREE FOR GROUP BY
+76|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+79|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[dashboard/cumulative_through_date]
+id|parent|notused|detail
+12|0|216|SCAN ol
+14|0|45|SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+21|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+24|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+27|0|0|USE TEMP B-TREE FOR GROUP BY
+76|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+79|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[dashboard/cumulative_through_line_order]
+id|parent|notused|detail
+14|0|165|SEARCH o USING INDEX ix_orders_ordered_on (ordered_on>? AND ordered_on<?)
+20|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+23|0|62|SEARCH ol USING INDEX ix_orderline_order (order_id=?)
+28|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+31|0|0|USE TEMP B-TREE FOR GROUP BY
+81|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+84|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[dashboard/cumulative_through_line_product]
+id|parent|notused|detail
+14|0|165|SEARCH o USING INDEX ix_orders_ordered_on (ordered_on>? AND ordered_on<?)
+20|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+23|0|62|SEARCH ol USING INDEX ix_orderline_order (order_id=?)
+28|0|45|SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+31|0|0|USE TEMP B-TREE FOR GROUP BY
+81|0|0|USE TEMP B-TREE FOR count(DISTINCT)
+84|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[controls/single_day_no_index]
+id|parent|notused|detail
+3|0|216|SCAN o
+7|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+
+[controls/product_filter_no_index]
+id|parent|notused|detail
+2|0|216|SCAN order_line
+
+[controls/single_day_indexed]
+id|parent|notused|detail
+4|0|62|SEARCH o USING INDEX ix_orders_ordered_on (ordered_on=?)
+9|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+
+[controls/wrapped_date_indexed]
+id|parent|notused|detail
+3|0|216|SCAN o
+8|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+
+[controls/product_filter_indexed]
+id|parent|notused|detail
+3|0|62|SEARCH order_line USING INDEX ix_orderline_product (product_id=?)
+
+[late_indexed/late_grouped]
+id|parent|notused|detail
+8|0|213|SCAN o USING COVERING INDEX ix_orders_customer_status
+12|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+15|0|0|USE TEMP B-TREE FOR GROUP BY
+54|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[late_indexed/late_correlated]
+id|parent|notused|detail
+5|0|216|SCAN c
+7|0|54|SEARCH o EXISTS USING COVERING INDEX ix_orders_customer_status (customer_id=? AND status=?)
+14|0|0|CORRELATED SCALAR SUBQUERY 1
+19|14|54|SEARCH o USING COVERING INDEX ix_orders_customer_status (customer_id=? AND status=?)
+37|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[late_indexed/late_window]
+id|parent|notused|detail
+3|0|0|CO-ROUTINE (subquery-2)
+6|3|0|CO-ROUTINE (subquery-3)
+10|6|213|SCAN o USING COVERING INDEX ix_orders_customer_status
+14|6|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+23|6|0|USE TEMP B-TREE FOR ORDER BY
+39|3|196|SCAN (subquery-3)
+100|0|196|SCAN (subquery-2)
+158|0|0|USE TEMP B-TREE FOR DISTINCT
+159|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[late_unindexed/late_grouped]
+id|parent|notused|detail
+8|0|216|SCAN o
+12|0|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+15|0|0|USE TEMP B-TREE FOR GROUP BY
+54|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[late_unindexed/late_correlated]
+id|parent|notused|detail
+5|0|216|SCAN c
+9|0|0|BLOOM FILTER ON o (customer_id=? AND status=?)
+22|0|53|SEARCH o EXISTS USING AUTOMATIC PARTIAL COVERING INDEX (customer_id=? AND status=?)
+30|0|0|CORRELATED SCALAR SUBQUERY 1
+35|30|216|SCAN o
+55|0|0|USE TEMP B-TREE FOR ORDER BY
+
+[late_unindexed/late_window]
+id|parent|notused|detail
+3|0|0|CO-ROUTINE (subquery-2)
+6|3|0|CO-ROUTINE (subquery-3)
+10|6|216|SCAN o
+14|6|45|SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+23|6|0|USE TEMP B-TREE FOR ORDER BY
+39|3|196|SCAN (subquery-3)
+100|0|196|SCAN (subquery-2)
+158|0|0|USE TEMP B-TREE FOR DISTINCT
+159|0|0|USE TEMP B-TREE FOR ORDER BY

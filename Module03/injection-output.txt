@@ -1,0 +1,13 @@
+Module 3: injection drill
+Python 3.14.8; SQLite 3.53.1
+Source: isolated in-memory warehouse rebuilt from setup.sql
+Customer rows: 2000
+Normal input: 'Customer 1' -> [(1, 'Customer 1')]
+Vulnerable apostrophe input: "O'Brien" -> near "Brien": syntax error
+Injection payload: "' OR '1'='1"
+Injected query returns: 2000 rows; first three: [(1, 'Customer 1'), (2, 'Customer 2'), (3, 'Customer 3')]
+Bound payload returns: []
+Bound apostrophe returns: []
+Bound apostrophe in separate positive fixture: [(1, "O'Brien")]
+PASS: ordinary lookup, apostrophe failure, tautology and bound-parameter checks
+No existing database was modified.

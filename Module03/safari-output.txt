@@ -1,0 +1,59 @@
+Module 3: plan safari
+Python 3.14.8; SQLite 3.53.1
+Isolated in-memory copy built from Module02/setup_legacy.sql.
+Predictions recorded before executing the plans:
+Before index: SCAN for all four queries; machine_name has no primary key/index.
+After ix_job_tech: SEARCH for technician equality; SCAN for the other three.
+SELECT * needs columns outside ix_job_tech, so equality will not be covering.
+Covering demo: SELECT a is covering; SELECT a,b requires a table lookup.
+Clause-order prediction: aggregate alias in WHERE fails; HAVING works.
+SQLite-specific prediction: a non-aggregate SELECT alias may work in WHERE.
+
+BEFORE INDEX
+SQL: SELECT * FROM maint_job WHERE technician = 'Beier'
+PLAN: (2, 0, 216, 'SCAN maint_job')
+RESULT: [(1, 'cnc-01', 'Beier', '2026-01-08', 'P-1001,P-1002'), (3, 'cnc-05', 'Beier', '2026-02-20', 'P-1001')]
+SQL: SELECT * FROM machine WHERE machine_name = 'cnc-02'
+PLAN: (2, 0, 216, 'SCAN machine')
+RESULT: [('cnc-02', 'SN-88121', 'Gütersloh', '2019-03-11')]
+SQL: SELECT * FROM maint_job WHERE technician LIKE '%ei%'
+PLAN: (2, 0, 216, 'SCAN maint_job')
+RESULT: [(1, 'cnc-01', 'Beier', '2026-01-08', 'P-1001,P-1002'), (3, 'cnc-05', 'Beier', '2026-02-20', 'P-1001')]
+SQL: SELECT * FROM maint_job WHERE lower(technician) = 'beier'
+PLAN: (2, 0, 216, 'SCAN maint_job')
+RESULT: [(1, 'cnc-01', 'Beier', '2026-01-08', 'P-1001,P-1002'), (3, 'cnc-05', 'Beier', '2026-02-20', 'P-1001')]
+
+AFTER CREATE INDEX ix_job_tech ON maint_job(technician)
+SQL: SELECT * FROM maint_job WHERE technician = 'Beier'
+PLAN: (3, 0, 62, 'SEARCH maint_job USING INDEX ix_job_tech (technician=?)')
+RESULT: [(1, 'cnc-01', 'Beier', '2026-01-08', 'P-1001,P-1002'), (3, 'cnc-05', 'Beier', '2026-02-20', 'P-1001')]
+SQL: SELECT * FROM machine WHERE machine_name = 'cnc-02'
+PLAN: (2, 0, 216, 'SCAN machine')
+RESULT: [('cnc-02', 'SN-88121', 'Gütersloh', '2019-03-11')]
+SQL: SELECT * FROM maint_job WHERE technician LIKE '%ei%'
+PLAN: (2, 0, 216, 'SCAN maint_job')
+RESULT: [(1, 'cnc-01', 'Beier', '2026-01-08', 'P-1001,P-1002'), (3, 'cnc-05', 'Beier', '2026-02-20', 'P-1001')]
+SQL: SELECT * FROM maint_job WHERE lower(technician) = 'beier'
+PLAN: (2, 0, 216, 'SCAN maint_job')
+RESULT: [(1, 'cnc-01', 'Beier', '2026-01-08', 'P-1001,P-1002'), (3, 'cnc-05', 'Beier', '2026-02-20', 'P-1001')]
+
+COVERING DEMO
+SQL: SELECT a FROM t WHERE a = 1
+PLAN: (2, 0, 53, 'SEARCH t USING COVERING INDEX i (a=?)')
+RESULT: [(1,)]
+SQL: SELECT a, b FROM t WHERE a = 1
+PLAN: (3, 0, 61, 'SEARCH t USING INDEX i (a=?)')
+RESULT: [(1, 'one')]
+
+CLAUSE-ORDER COUNTEREXAMPLE
+SQL: SELECT technician, COUNT(*) AS jobs FROM maint_job WHERE jobs > 1 GROUP BY technician
+ERROR: misuse of aggregate: COUNT()
+SQL: SELECT technician, COUNT(*) AS jobs FROM maint_job GROUP BY technician HAVING COUNT(*) > 1
+PLAN: (6, 0, 211, 'SCAN maint_job USING COVERING INDEX ix_job_tech')
+RESULT: [('Beier', 2)]
+SQL: SELECT upper(technician) AS tech FROM maint_job WHERE tech = 'BEIER'
+PLAN: (2, 0, 211, 'SCAN maint_job USING COVERING INDEX ix_job_tech')
+RESULT: [('BEIER',), ('BEIER',)]
+SQLite accepts the non-aggregate alias here; do not present all aliases in WHERE as an error.
+PASS: index changes preserve results; covering and clause-order examples executed.
+No existing legacy.db was opened or modified.

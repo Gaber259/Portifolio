@@ -1,0 +1,902 @@
+{
+  "environment": {
+    "run_utc": "2026-11-11T19:54:18.443063+00:00",
+    "python": "3.14.8",
+    "sqlite": "3.53.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "samples": 5,
+    "storage": ":memory:",
+    "cached_statements": 0,
+    "automatic_index": 1,
+    "source_sha256": {
+      "setup.sql": "111850911436238b9c921d93697589518a09d0eea82a98859210595103b61917",
+      "queries.sql": "24cbe8c6eff89e5e6398e24b45648639691b653a1b3c49cb8e64176bb301b85e",
+      "predictions.md": "b24e40f3ef309818082bf010d73b823f5ab2a543f644ee876012627c454a8c8e"
+    }
+  },
+  "counts": {
+    "customer": 2000,
+    "product": 500,
+    "orders": 60000,
+    "order_line": 240000
+  },
+  "dashboard_rows": [
+    [
+      "Bielefeld",
+      500,
+      11242176.0
+    ],
+    [
+      "Gütersloh",
+      500,
+      8422344.0
+    ],
+    [
+      "Münster",
+      500,
+      5493504.0
+    ],
+    [
+      "Paderborn",
+      500,
+      2815656.0
+    ]
+  ],
+  "python_oracle_cents": {
+    "Bielefeld": [
+      500,
+      1124217600
+    ],
+    "Gütersloh": [
+      500,
+      842234400
+    ],
+    "Münster": [
+      500,
+      549350400
+    ],
+    "Paderborn": [
+      500,
+      281565600
+    ]
+  },
+  "edge_fixture": {
+    "dashboard_expected_cents": {
+      "A": [
+        2,
+        1990
+      ],
+      "B": [
+        1,
+        30
+      ]
+    },
+    "late_results": [
+      [
+        1,
+        "Alice",
+        2
+      ],
+      [
+        4,
+        "Previous year only",
+        1
+      ]
+    ],
+    "checks": [
+      "inclusive 2025 start",
+      "inclusive final day",
+      "exclusive 2026 start",
+      "exclude 2024",
+      "distinct repeated customer",
+      "preserve duplicate lines",
+      "no-order customer absent",
+      "no-line order absent",
+      "decimal cents",
+      "late rewrites exclude zero counts and preserve one row per customer"
+    ]
+  },
+  "dashboard": {
+    "baseline": {
+      "plan": [
+        [
+          12,
+          0,
+          216,
+          "SCAN ol"
+        ],
+        [
+          14,
+          0,
+          45,
+          "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          21,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          24,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          27,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          76,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          79,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        128.7163,
+        124.27,
+        118.6021,
+        123.4326,
+        128.8041
+      ],
+      "median_ms": 124.27,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    },
+    "independent_date": {
+      "plan": [
+        [
+          12,
+          0,
+          216,
+          "SCAN ol"
+        ],
+        [
+          14,
+          0,
+          45,
+          "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          21,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          24,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          27,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          76,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          79,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        122.3167,
+        121.9253,
+        122.0709,
+        123.8575,
+        125.0664
+      ],
+      "median_ms": 122.3167,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    },
+    "independent_line_order": {
+      "plan": [
+        [
+          12,
+          0,
+          216,
+          "SCAN ol"
+        ],
+        [
+          14,
+          0,
+          45,
+          "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          21,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          24,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          27,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          76,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          79,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        118.1119,
+        120.4281,
+        121.7596,
+        122.8752,
+        133.4382
+      ],
+      "median_ms": 121.7596,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    },
+    "independent_line_product": {
+      "plan": [
+        [
+          12,
+          0,
+          216,
+          "SCAN ol"
+        ],
+        [
+          14,
+          0,
+          45,
+          "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          21,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          24,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          27,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          76,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          79,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        170.534,
+        157.665,
+        155.8974,
+        197.5091,
+        179.8346
+      ],
+      "median_ms": 170.534,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    },
+    "cumulative_through_date": {
+      "plan": [
+        [
+          12,
+          0,
+          216,
+          "SCAN ol"
+        ],
+        [
+          14,
+          0,
+          45,
+          "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          21,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          24,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          27,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          76,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          79,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        151.4455,
+        169.7096,
+        149.6339,
+        155.3775,
+        175.555
+      ],
+      "median_ms": 155.3775,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    },
+    "cumulative_through_line_order": {
+      "plan": [
+        [
+          14,
+          0,
+          165,
+          "SEARCH o USING INDEX ix_orders_ordered_on (ordered_on>? AND ordered_on<?)"
+        ],
+        [
+          20,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          23,
+          0,
+          62,
+          "SEARCH ol USING INDEX ix_orderline_order (order_id=?)"
+        ],
+        [
+          28,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          31,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          81,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          84,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        215.9809,
+        214.4711,
+        274.751,
+        267.757,
+        237.7016
+      ],
+      "median_ms": 237.7016,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    },
+    "cumulative_through_line_product": {
+      "plan": [
+        [
+          14,
+          0,
+          165,
+          "SEARCH o USING INDEX ix_orders_ordered_on (ordered_on>? AND ordered_on<?)"
+        ],
+        [
+          20,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          23,
+          0,
+          62,
+          "SEARCH ol USING INDEX ix_orderline_order (order_id=?)"
+        ],
+        [
+          28,
+          0,
+          45,
+          "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          31,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          81,
+          0,
+          0,
+          "USE TEMP B-TREE FOR count(DISTINCT)"
+        ],
+        [
+          84,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        179.7937,
+        201.4902,
+        193.0028,
+        264.1449,
+        246.1643
+      ],
+      "median_ms": 201.4902,
+      "batch_size": 1,
+      "row_count": 4,
+      "result_sha256": "dff976f4480b46afcf95ce5668f5f6ad1eb87a546f7fc924e45fc94d406a2cc7"
+    }
+  },
+  "controls": {
+    "single_day_no_index": {
+      "plan": [
+        [
+          3,
+          0,
+          216,
+          "SCAN o"
+        ],
+        [
+          7,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "samples_ms_per_query": [
+        3.67479,
+        4.132338,
+        3.8668220000000004,
+        3.582368,
+        2.9415660000000003
+      ],
+      "median_ms": 3.67479,
+      "batch_size": 100,
+      "row_count": 111,
+      "result_sha256": "c47358d513615c6ef69bc8f5b4c95127cf44f1fe344ab4887261f01115a4ab6b"
+    },
+    "product_filter_no_index": {
+      "plan": [
+        [
+          2,
+          0,
+          216,
+          "SCAN order_line"
+        ]
+      ],
+      "samples_ms_per_query": [
+        9.4303,
+        8.7928,
+        8.2238,
+        8.0578,
+        8.4242
+      ],
+      "median_ms": 8.4242,
+      "batch_size": 1,
+      "row_count": 480,
+      "result_sha256": "9f85432ac4bfb5535d5093574dde5f4a2c376950820f3c19357f2cfe51d16c91"
+    },
+    "single_day_indexed": {
+      "plan": [
+        [
+          4,
+          0,
+          62,
+          "SEARCH o USING INDEX ix_orders_ordered_on (ordered_on=?)"
+        ],
+        [
+          9,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "samples_ms_per_query": [
+        0.14255800000000002,
+        0.142625,
+        0.152917,
+        0.13387000000000002,
+        0.13760899999999998
+      ],
+      "median_ms": 0.14255800000000002,
+      "batch_size": 100,
+      "row_count": 111,
+      "result_sha256": "c47358d513615c6ef69bc8f5b4c95127cf44f1fe344ab4887261f01115a4ab6b"
+    },
+    "wrapped_date_indexed": {
+      "plan": [
+        [
+          3,
+          0,
+          216,
+          "SCAN o"
+        ],
+        [
+          8,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "samples_ms_per_query": [
+        8.159552999999999,
+        7.052320999999999,
+        6.727982,
+        6.847156,
+        7.178911
+      ],
+      "median_ms": 7.052320999999999,
+      "batch_size": 100,
+      "row_count": 111,
+      "result_sha256": "c47358d513615c6ef69bc8f5b4c95127cf44f1fe344ab4887261f01115a4ab6b"
+    },
+    "product_filter_indexed": {
+      "plan": [
+        [
+          3,
+          0,
+          62,
+          "SEARCH order_line USING INDEX ix_orderline_product (product_id=?)"
+        ]
+      ],
+      "samples_ms_per_query": [
+        0.5352,
+        0.6588,
+        0.9618,
+        0.8629,
+        0.6103
+      ],
+      "median_ms": 0.6588,
+      "batch_size": 1,
+      "row_count": 480,
+      "result_sha256": "9f85432ac4bfb5535d5093574dde5f4a2c376950820f3c19357f2cfe51d16c91"
+    }
+  },
+  "late_unindexed_plans": {
+    "late_grouped": [
+      [
+        8,
+        0,
+        216,
+        "SCAN o"
+      ],
+      [
+        12,
+        0,
+        45,
+        "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      [
+        15,
+        0,
+        0,
+        "USE TEMP B-TREE FOR GROUP BY"
+      ],
+      [
+        54,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ],
+    "late_correlated": [
+      [
+        5,
+        0,
+        216,
+        "SCAN c"
+      ],
+      [
+        9,
+        0,
+        0,
+        "BLOOM FILTER ON o (customer_id=? AND status=?)"
+      ],
+      [
+        22,
+        0,
+        53,
+        "SEARCH o EXISTS USING AUTOMATIC PARTIAL COVERING INDEX (customer_id=? AND status=?)"
+      ],
+      [
+        30,
+        0,
+        0,
+        "CORRELATED SCALAR SUBQUERY 1"
+      ],
+      [
+        35,
+        30,
+        216,
+        "SCAN o"
+      ],
+      [
+        55,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ],
+    "late_window": [
+      [
+        3,
+        0,
+        0,
+        "CO-ROUTINE (subquery-2)"
+      ],
+      [
+        6,
+        3,
+        0,
+        "CO-ROUTINE (subquery-3)"
+      ],
+      [
+        10,
+        6,
+        216,
+        "SCAN o"
+      ],
+      [
+        14,
+        6,
+        45,
+        "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      [
+        23,
+        6,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      [
+        39,
+        3,
+        196,
+        "SCAN (subquery-3)"
+      ],
+      [
+        100,
+        0,
+        196,
+        "SCAN (subquery-2)"
+      ],
+      [
+        158,
+        0,
+        0,
+        "USE TEMP B-TREE FOR DISTINCT"
+      ],
+      [
+        159,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ]
+  },
+  "late_indexed": {
+    "late_grouped": {
+      "plan": [
+        [
+          8,
+          0,
+          213,
+          "SCAN o USING COVERING INDEX ix_orders_customer_status"
+        ],
+        [
+          12,
+          0,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          15,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          54,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        8.9259,
+        6.9541,
+        6.8666,
+        6.8303,
+        6.8809
+      ],
+      "median_ms": 6.8809,
+      "batch_size": 1,
+      "row_count": 400,
+      "result_sha256": "5bf1fcc4abce65d2a8c86840218a97a186c58c1965bcec29512e977cfa7024a8"
+    },
+    "late_correlated": {
+      "plan": [
+        [
+          5,
+          0,
+          216,
+          "SCAN c"
+        ],
+        [
+          7,
+          0,
+          54,
+          "SEARCH o EXISTS USING COVERING INDEX ix_orders_customer_status (customer_id=? AND status=?)"
+        ],
+        [
+          14,
+          0,
+          0,
+          "CORRELATED SCALAR SUBQUERY 1"
+        ],
+        [
+          19,
+          14,
+          54,
+          "SEARCH o USING COVERING INDEX ix_orders_customer_status (customer_id=? AND status=?)"
+        ],
+        [
+          37,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        1.9151,
+        1.808,
+        1.4662,
+        1.7996,
+        1.9018
+      ],
+      "median_ms": 1.808,
+      "batch_size": 1,
+      "row_count": 400,
+      "result_sha256": "5bf1fcc4abce65d2a8c86840218a97a186c58c1965bcec29512e977cfa7024a8"
+    },
+    "late_window": {
+      "plan": [
+        [
+          3,
+          0,
+          0,
+          "CO-ROUTINE (subquery-2)"
+        ],
+        [
+          6,
+          3,
+          0,
+          "CO-ROUTINE (subquery-3)"
+        ],
+        [
+          10,
+          6,
+          213,
+          "SCAN o USING COVERING INDEX ix_orders_customer_status"
+        ],
+        [
+          14,
+          6,
+          45,
+          "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          23,
+          6,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        [
+          39,
+          3,
+          196,
+          "SCAN (subquery-3)"
+        ],
+        [
+          100,
+          0,
+          196,
+          "SCAN (subquery-2)"
+        ],
+        [
+          158,
+          0,
+          0,
+          "USE TEMP B-TREE FOR DISTINCT"
+        ],
+        [
+          159,
+          0,
+          0,
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "samples_ms_per_query": [
+        15.4205,
+        14.7663,
+        14.9832,
+        15.4077,
+        14.7576
+      ],
+      "median_ms": 14.9832,
+      "batch_size": 1,
+      "row_count": 400,
+      "result_sha256": "5bf1fcc4abce65d2a8c86840218a97a186c58c1965bcec29512e977cfa7024a8"
+    }
+  }
+}

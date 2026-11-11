@@ -12,6 +12,7 @@ My focus is to understand how databases work and how SQL can be used in practica
 | --- | --- | --- | --- |
 | 1 | Local-first databases, tool setup, and SQL practice | [Module 1](Module01/README.md) | [Reflection 1](Module01/README.md#reflection-1) |
 | 2 | Database modeling, integrity, data contracts, and inheritance | [Module 2](Module02/READ%20ME.md) | [Reflection 2](Module02/READ%20ME.md#reflection-2) |
+| 3 | LLM-assisted SQL, query plans, index benchmarks, and parameter binding | [Module 3](Module03/README.md) | [Reflection 3](Reflections/ref03.md) |
 
 ## Task pod and teammates
 
@@ -45,6 +46,19 @@ Task 5's personal written answers and Task 7's personal verification paragraph s
 | 4 — Inheritance | [Schema alternatives, tests, and decision](Module02/inheritance.md) |
 
 Task 1's dedicated cardinality-count evidence remains to be added. See the module page for further notes and task status.
+
+### Module 3
+
+| Task | Evidence |
+| --- | --- |
+| Setup and Task 1 — generate and verify SQL | [Setup, prompt, predictions, and results](Module03/README.md) |
+| Task 2 — index benchmark | [Measured medians and verification](Module03/benchmark-results.md) · [Raw plans](Module03/query-plans.txt) |
+| Task 3 — SQL injection | [Executable demo](Module03/injection_demo.py) · [Actual output](Module03/injection-output.txt) |
+| Task 4 — relational algebra | [Expression and SQL comparison](Module03/algebra.md) |
+| Task 5 — optional rewrites | [Correlated and window queries](Module03/queries.sql) · [Comparison](Module03/README.md#task-5--late-order-rewrites-stretcher) |
+| Pod-study technical work | [SQL notes and safari](Module03/sql-notes.md) |
+
+The Module 3 queries and checks were executed on Python 3.14.8 / SQLite 3.53.1. The reflection summarises the takeaways, and the SQL notes include questions for the next pod exchange.
 
 ## Final project
 
