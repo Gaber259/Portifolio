@@ -13,6 +13,7 @@ My focus is to understand how databases work and how SQL can be used in practica
 | 1 | Local-first databases, tool setup, and SQL practice | [Module 1](Module01/README.md) | [Reflection 1](Module01/README.md#reflection-1) |
 | 2 | Database modeling, integrity, data contracts, and inheritance | [Module 2](Module02/READ%20ME.md) | [Reflection 2](Module02/READ%20ME.md#reflection-2) |
 | 3 | LLM-assisted SQL, query plans, index benchmarks, and parameter binding | [Module 3](Module03/README.md) | [Reflection 3](Reflections/ref03.md) |
+| 4 | Data integrity, constraints, replay-safe ingestion, triggers, and access control | [Module 4](Module04/README.md) | [Reflection 4](Reflections/ref04.md) |
 
 ## Task pod and teammates
 
@@ -59,6 +60,19 @@ Task 1's dedicated cardinality-count evidence remains to be added. See the modul
 | Pod-study technical work | [SQL notes and safari](Module03/sql-notes.md) |
 
 The Module 3 queries and checks were executed on Python 3.14.8 / SQLite 3.53.1. The reflection summarises the takeaways, and the SQL notes include questions for the next pod exchange.
+
+### Module 4
+
+| Task | Evidence |
+| --- | --- |
+| Setup and Task 1 — constraints | [Schema and exact errors](Module04/README.md#task-1--prove-the-constraints) |
+| Task 2 — replay-safe CSV ingestion | [Ingestion script](Module04/ingest.py) · [Double-run proof](Module04/ingestion-results.txt) |
+| Task 3 — alarms, audit, and trigger cost | [Trigger evidence](Module04/trigger-results.txt) · [Measured cost](Module04/trigger-cost.md) |
+| Task 4 — access control | [Windows demonstration and PostgreSQL comparison](Module04/access-control.md) |
+| Task 5 — optional timing experiment | [BEFORE/AFTER results](Module04/timing-variant-results.txt) |
+| Pod-study technical work | [Integrity notes](Module04/integrity-notes.md) |
+
+The Module 4 checks use disposable databases and preserve existing practice files. The baseline course triggers and optional improvements are tested separately.
 
 ## Final project
 

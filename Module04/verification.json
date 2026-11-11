@@ -1,0 +1,26 @@
+{
+  "run_utc": "2026-11-11T20:08:29.286601+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "checks": {
+    "acceptance-results.txt": 10,
+    "constraint-results.txt": 15,
+    "ingestion-results.txt": 15,
+    "trigger-results.txt": 11,
+    "access-results.txt": 9,
+    "timing-variant-results.txt": 12
+  },
+  "source_sha256": {
+    "bench.py": "3f55940c0df94d472a795bcf9af61e38170c0372107e9d593317f5f2625996c6",
+    "hardening.sql": "2555e5427ce9b859e5dbd99915ef9ddb00cab14f3fdb0a9897aa2734a7517ac0",
+    "health.sql": "992f2a693407be3be680655e2c6cebb5dc73c62564eb25913e6de0017736d784",
+    "ingest.py": "ecfca0c54947139fed452e885fe235dcecabbf36124e78c9de7895982c3c208c",
+    "readings.csv": "09750e07bc2e000b2241faa218d72c0878a5d78c96c8a903795037306e89052e",
+    "replay-key.sql": "5dd9e970ce57fa36cb39930a67a7370a708cf4fdd8c374a4c2786e400a76ae68",
+    "setup.sql": "90df1b76f2caa8437a220c5eef0348639d92a3b5bde62b28f85973ca2d173a7a",
+    "triggers.sql": "1ab0829916d769909d6a8accea114bde2816450555a1ff5e3ffc29c983d6300b",
+    "upsert.sql": "4ab66902271a69b4e4fb819f22c060eeb2a4b8d50c7c661a6e1014ac69fc740e",
+    "verify.py": "9449c29e36cb33487f55467083f7e994f416d50fde813af705ac1e95d379b3c1"
+  }
+}

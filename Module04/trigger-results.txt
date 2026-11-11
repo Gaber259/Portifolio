@@ -1,0 +1,91 @@
+Task 3: course triggers, replay side effects, and optional hardening
+Python 3.14.8; SQLite 3.53.1
+
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 08:00:00', 2.0, 1)
+RESULT: []
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (1, '2026-03-01 08:00:00', 41.5, 1)
+RESULT: []
+PASS: threshold equality and temperature do not raise vibration alarms
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 09:00:00', 2.7, 1)
+RESULT: []
+SQL: SELECT * FROM alarm
+RESULT: [(1, 2, '2026-03-01 09:00:00', 2.7, 'vibration over 2.0 mm/s')]
+PASS: high vibration INSERT creates an alarm
+SQL: UPDATE reading SET value=1.4 WHERE sensor_id=2 AND ts='2026-03-01 09:00:00'
+RESULT: []
+SQL: SELECT * FROM audit
+RESULT: [(1, 3, 2.7, 1.4, '2026-11-11 20:08:29')]
+PASS: audit stores old and new values with timestamp
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 09:00:00', 2.8, 1)
+RESULT: []
+PASS: baseline INSERT-only alarm misses the UPSERT upward crossing
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 09:00:00', 2.8, 1)
+RESULT: []
+PASS: baseline logs a no-op replay as an audit update
+SQL: UPDATE audit SET old_value=999 WHERE audit_id=1
+RESULT: []
+PASS: baseline audit table is editable; trigger alone does not make it immutable
+APPLY OPTIONAL hardening.sql
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 09:00:00', 2.8, 1)
+RESULT: []
+PASS: hardened no-op replay adds no audit entry
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 09:00:00', 1.2, 1)
+RESULT: []
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (2, '2026-03-01 09:00:00', 2.9, 1)
+RESULT: []
+PASS: hardened UPDATE crossing adds an alarm
+EXPECTED REJECTION (audit UPDATE guard): UPDATE audit SET old_value=0
+ERROR: IntegrityError: audit rows cannot be updated
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_TRIGGER
+PASS: audit UPDATE guard
+EXPECTED REJECTION (audit DELETE guard): DELETE FROM audit
+ERROR: IntegrityError: audit rows cannot be deleted
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_TRIGGER
+PASS: audit DELETE guard
+PASS: transaction rollback removes readings and trigger side effects together
+SQL: SELECT * FROM alarm ORDER BY alarm_id
+RESULT: [(1, 2, '2026-03-01 09:00:00', 2.7, 'vibration over 2.0 mm/s'), (2, 2, '2026-03-01 09:00:00', 2.9, 'vibration crossed 2.0 mm/s on update')]
+SQL: SELECT * FROM audit ORDER BY audit_id
+RESULT: [(1, 3, 2.7, 1.4, '2026-11-11 20:08:29'), (2, 3, 1.4, 2.8, '2026-11-11 20:08:29'), (3, 3, 2.8, 2.8, '2026-11-11 20:08:29'), (4, 3, 2.8, 1.2, '2026-11-11 20:08:29'), (5, 3, 1.2, 2.9, '2026-11-11 20:08:29')]
+LIMIT: a privileged writer can drop guards or forge INSERTs; this is not a tamper-proof audit service.
+COMPLETE: 11 checks passed.

@@ -1,0 +1,80 @@
+Pod study: permissive vs constrained acceptance test
+Python 3.14.8; SQLite 3.53.1
+
+SQL: CREATE TABLE t(sensor_id INTEGER, metric TEXT, value REAL)
+RESULT: []
+SQL: INSERT INTO t VALUES (?, ?, ?)
+BOUND VALUES: (1, 'temp_c', 9000)
+RESULT: []
+SQL: INSERT INTO t VALUES (?, ?, ?)
+BOUND VALUES: (1, 'temp_c', 'hot')
+RESULT: []
+SQL: INSERT INTO t VALUES (?, ?, ?)
+BOUND VALUES: (2, 'bogus', -500)
+RESULT: []
+SQL: INSERT INTO t VALUES (?, ?, ?)
+BOUND VALUES: (None, None, None)
+RESULT: []
+SQL: INSERT INTO t VALUES (?, ?, ?)
+BOUND VALUES: (-3, '', 'unknown')
+RESULT: []
+SQL: SELECT *, typeof(value) FROM t
+RESULT: [(1, 'temp_c', 9000.0, 'real'), (1, 'temp_c', 'hot', 'text'), (2, 'bogus', -500.0, 'real'), (None, None, None, 'null'), (-3, '', 'unknown', 'text')]
+PASS: all five unconstrained junk rows are stored
+SQL: CREATE TABLE checked(
+            sensor_id INTEGER PRIMARY KEY,
+            metric TEXT NOT NULL CHECK(metric IN ('temp_c','vib_rms','spindle_load')),
+            value REAL NOT NULL CHECK(value BETWEEN -273.15 AND 5000)
+        ) STRICT
+RESULT: []
+EXPECTED REJECTION (domain: impossible value): INSERT INTO checked VALUES (?, ?, ?)
+BOUND VALUES: (1, 'temp_c', 9000)
+ERROR: IntegrityError: CHECK constraint failed: value BETWEEN -273.15 AND 5000
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: domain: impossible value
+EXPECTED REJECTION (domain/type: text into REAL): INSERT INTO checked VALUES (?, ?, ?)
+BOUND VALUES: (1, 'temp_c', 'hot')
+ERROR: IntegrityError: cannot store TEXT value in REAL column checked.value
+SQLITE ERROR NAME: unknown
+PASS: domain/type: text into REAL
+EXPECTED REJECTION (domain: invalid metric): INSERT INTO checked VALUES (?, ?, ?)
+BOUND VALUES: (2, 'bogus', -500)
+ERROR: IntegrityError: CHECK constraint failed: metric IN ('temp_c','vib_rms','spindle_load')
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: domain: invalid metric
+EXPECTED REJECTION (entity: missing metric): INSERT INTO checked VALUES (?, ?, ?)
+BOUND VALUES: (3, None, 40)
+ERROR: IntegrityError: NOT NULL constraint failed: checked.metric
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_NOTNULL
+PASS: entity: missing metric
+EXPECTED REJECTION (entity: missing value): INSERT INTO checked VALUES (?, ?, ?)
+BOUND VALUES: (4, 'temp_c', None)
+ERROR: IntegrityError: NOT NULL constraint failed: checked.value
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_NOTNULL
+PASS: entity: missing value
+SQL: INSERT INTO checked VALUES (10, 'temp_c', 40)
+RESULT: []
+EXPECTED REJECTION (entity: duplicate primary key): INSERT INTO checked VALUES (10, 'vib_rms', 1)
+ERROR: IntegrityError: UNIQUE constraint failed: checked.sensor_id
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_PRIMARYKEY
+PASS: entity: duplicate primary key
+SQL: INSERT INTO checked VALUES (11, 'temp_c', '41.5')
+RESULT: []
+SQL: SELECT value, typeof(value) FROM checked WHERE sensor_id=11
+RESULT: [(41.5, 'real')]
+PASS: STRICT accepts lossless numeric text conversion
+SQL: INSERT INTO checked VALUES (NULL, 'temp_c', 41)
+RESULT: []
+PASS: NULL INTEGER PRIMARY KEY generates an ID instead of failing
+SQL: CREATE TABLE nullable(value REAL CHECK(value > 0)) STRICT
+RESULT: []
+SQL: INSERT INTO nullable VALUES (NULL)
+RESULT: []
+SQL: SELECT * FROM nullable
+RESULT: [(None,)]
+PASS: CHECK alone accepts NULL
+SQL: INSERT INTO checked VALUES (20, 'vib_rms', -5)
+RESULT: []
+LIMIT: global range admits negative vibration and a plausible but inaccurate temperature.
+This scratch table has no parent relationship; referential integrity is tested in Task 1.
+COMPLETE: 10 checks passed.

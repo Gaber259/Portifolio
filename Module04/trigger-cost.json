@@ -1,0 +1,154 @@
+{
+  "run_utc": "2026-11-11T20:03:05.405659+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "rows_per_batch": 10000,
+  "high_vibration_fraction": 0.5,
+  "warmups_per_condition": 1,
+  "samples_per_condition": 5,
+  "run_order": [
+    "without_alarm",
+    "with_alarm",
+    "with_alarm",
+    "without_alarm",
+    "without_alarm",
+    "with_alarm",
+    "with_alarm",
+    "without_alarm",
+    "without_alarm",
+    "with_alarm"
+  ],
+  "samples": {
+    "without_alarm": [
+      {
+        "milliseconds": 23.4237,
+        "readings": 10000,
+        "alarms": 0,
+        "database_bytes": 757760,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 24.142,
+        "readings": 10000,
+        "alarms": 0,
+        "database_bytes": 757760,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 23.81,
+        "readings": 10000,
+        "alarms": 0,
+        "database_bytes": 757760,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 23.9171,
+        "readings": 10000,
+        "alarms": 0,
+        "database_bytes": 757760,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 23.9451,
+        "readings": 10000,
+        "alarms": 0,
+        "database_bytes": 757760,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      }
+    ],
+    "with_alarm": [
+      {
+        "milliseconds": 37.7528,
+        "readings": 10000,
+        "alarms": 5000,
+        "database_bytes": 1073152,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 36.5055,
+        "readings": 10000,
+        "alarms": 5000,
+        "database_bytes": 1073152,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 36.3506,
+        "readings": 10000,
+        "alarms": 5000,
+        "database_bytes": 1073152,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 37.1709,
+        "readings": 10000,
+        "alarms": 5000,
+        "database_bytes": 1073152,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      },
+      {
+        "milliseconds": 39.0763,
+        "readings": 10000,
+        "alarms": 5000,
+        "database_bytes": 1073152,
+        "settings": {
+          "foreign_keys": 1,
+          "journal_mode": "delete",
+          "synchronous": 2,
+          "page_size": 4096
+        }
+      }
+    ]
+  },
+  "median_ms": {
+    "without_alarm": 23.9171,
+    "with_alarm": 37.1709
+  },
+  "with_without_ratio": 1.5541558132047781,
+  "input_sha256": "7037f37e4b3bf5b3f8f7fd456c6e61d8e80c3569465acdeb1bc5ec8493f83aff"
+}

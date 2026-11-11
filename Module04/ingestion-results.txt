@@ -1,0 +1,76 @@
+Task 2: UPSERT, double CSV replay, atomic failure, and CLI
+Python 3.14.8; SQLite 3.53.1
+
+SQL: INSERT INTO reading(sensor_id,ts,value,interval_s) VALUES(1,'2026-03-01 08:00:00',41.5,1)
+RESULT: []
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (1, '2026-03-01 08:00:00', 41.7, 1)
+RESULT: []
+SQL: SELECT sensor_id, ts, value FROM reading
+RESULT: [(1, '2026-03-01 08:00:00', 41.7)]
+PASS: correction keeps exactly one reading
+FIRST CSV RUN: {'csv_rows': 6, 'readings_before': 1, 'readings_after': 6, 'foreign_keys': 1}
+SECOND CSV RUN: {'csv_rows': 6, 'readings_before': 6, 'readings_after': 6, 'foreign_keys': 1}
+PASS: double run stays at six readings
+PASS: replay preserves IDs and values, not just the count
+SQL: SELECT sensor_id,ts,value,interval_s,energy_j FROM reading ORDER BY sensor_id,ts
+RESULT: [(1, '2026-03-01 08:00:00', 41.7, 1, 41.7), (1, '2026-03-01 08:00:01', 42.0, 2, 84.0), (1, '2026-03-01 08:00:02', 40.5, 1, 40.5), (2, '2026-03-01 09:00:00', 1.9, 1, 1.9), (2, '2026-03-01 09:00:01', 2.0, 1, 2.0), (2, '2026-03-01 09:00:02', 2.7, 1, 2.7)]
+EXPECTED REJECTION (natural key rejects an unhandled duplicate): INSERT INTO reading(sensor_id,ts,value,interval_s) VALUES(1,'2026-03-01 08:00:00',10,1)
+ERROR: IntegrityError: UNIQUE constraint failed: reading.sensor_id, reading.ts
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_UNIQUE
+PASS: natural key rejects an unhandled duplicate
+SQL: -- Same correction policy as the assignment: replay updates value only.
+-- interval_s and the existing reading_id are retained on conflict.
+INSERT INTO reading(sensor_id, ts, value, interval_s)
+VALUES (?, ?, ?, ?)
+ON CONFLICT(sensor_id, ts) DO UPDATE SET value = excluded.value;
+BOUND VALUES: (1, '2026-03-01 08:00:00', 41.9, 5)
+RESULT: []
+PASS: course conflict policy changes value only, retaining interval_s
+BAD BATCH ERROR: FOREIGN KEY constraint failed
+PASS: failed batch rolls back the earlier correction too
+CSV VALIDATION ERROR: CSV line 2: time data 'not-a-date' does not match format '%Y-%m-%d %H:%M:%S'
+PASS: invalid timestamp or non-finite number rejected before writing
+CSV VALIDATION ERROR: CSV line 2: value must be finite
+PASS: invalid timestamp or non-finite number rejected before writing
+CLI --init: {
+  "csv_rows": 6,
+  "readings_before": 0,
+  "readings_after": 6,
+  "foreign_keys": 1
+}
+PASS: command-line ingestion succeeds
+CLI : {
+  "csv_rows": 6,
+  "readings_before": 6,
+  "readings_after": 6,
+  "foreign_keys": 1
+}
+PASS: command-line ingestion succeeds
+REPEATED --init ERROR: Ingestion failed: database already exists; omit --init or choose a new --db path.
+PASS: initialization refuses to overwrite an existing database
+HARDENED CLI --init --harden: {
+  "csv_rows": 6,
+  "readings_before": 0,
+  "readings_after": 6,
+  "foreign_keys": 1
+}
+HARDENED CLI : {
+  "csv_rows": 6,
+  "readings_before": 6,
+  "readings_after": 6,
+  "foreign_keys": 1
+}
+PASS: hardened CLI replay keeps six readings
+PASS: hardened replay adds no duplicate audit or alarm events
+SQL: PRAGMA foreign_key_check
+RESULT: []
+PASS: final ingest database has no foreign-key violations
+SQL: PRAGMA integrity_check
+RESULT: [('ok',)]
+PASS: final ingest database passes SQLite integrity_check
+COMPLETE: 15 checks passed.

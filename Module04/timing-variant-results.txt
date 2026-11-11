@@ -1,0 +1,38 @@
+Task 5: BEFORE vs AFTER trigger visibility and rollback
+Python 3.14.8; SQLite 3.53.1
+
+TIMING: BEFORE; explicit reading_id avoids undefined NEW.rowid before automatic ID allocation
+SQL: INSERT INTO reading(reading_id,sensor_id,ts,value,interval_s) VALUES(77,2,'2026-03-01 09:00:00',2.7,1)
+RESULT: []
+SQL: SELECT * FROM timing_trace
+RESULT: [(0,)]
+PASS: BEFORE row visibility
+PASS: BEFORE creates one alarm for valid insert
+EXPECTED REJECTION (BEFORE invalid insertion fails): INSERT INTO reading(reading_id,sensor_id,ts,value,interval_s) VALUES(78,2,'2026-03-01 09:00:01',9000,1)
+ERROR: IntegrityError: CHECK constraint failed: value >= -273.15 AND value <= 5000
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: BEFORE invalid insertion fails
+PASS: BEFORE failed statement leaves no trigger effects
+EXPECTED REJECTION (BEFORE trigger can explicitly reject with RAISE): INSERT INTO reading(reading_id,sensor_id,ts,value,interval_s) VALUES(79,2,'2026-03-01 09:00:02',-1,1)
+ERROR: IntegrityError: negative reading rejected
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_TRIGGER
+PASS: BEFORE trigger can explicitly reject with RAISE
+PASS: BEFORE RAISE rolls back inserted row
+TIMING: AFTER; explicit reading_id avoids undefined NEW.rowid before automatic ID allocation
+SQL: INSERT INTO reading(reading_id,sensor_id,ts,value,interval_s) VALUES(77,2,'2026-03-01 09:00:00',2.7,1)
+RESULT: []
+SQL: SELECT * FROM timing_trace
+RESULT: [(1,)]
+PASS: AFTER row visibility
+PASS: AFTER creates one alarm for valid insert
+EXPECTED REJECTION (AFTER invalid insertion fails): INSERT INTO reading(reading_id,sensor_id,ts,value,interval_s) VALUES(78,2,'2026-03-01 09:00:01',9000,1)
+ERROR: IntegrityError: CHECK constraint failed: value >= -273.15 AND value <= 5000
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: AFTER invalid insertion fails
+PASS: AFTER failed statement leaves no trigger effects
+EXPECTED REJECTION (AFTER trigger can explicitly reject with RAISE): INSERT INTO reading(reading_id,sensor_id,ts,value,interval_s) VALUES(79,2,'2026-03-01 09:00:02',-1,1)
+ERROR: IntegrityError: negative reading rejected
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_TRIGGER
+PASS: AFTER trigger can explicitly reject with RAISE
+PASS: AFTER RAISE rolls back inserted row
+COMPLETE: 12 checks passed.

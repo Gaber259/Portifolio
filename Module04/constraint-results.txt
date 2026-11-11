@@ -1,0 +1,91 @@
+Task 1: exact constraint errors and generated values
+Python 3.14.8; SQLite 3.53.1
+
+SQL: SELECT * FROM sensor ORDER BY sensor_id
+RESULT: [(1, 'cnc-01', 'temp_c', 'degC'), (2, 'cnc-01', 'vib_rms', 'mm/s')]
+SQL: INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:00', 41.5, 1)
+RESULT: []
+SQL: SELECT value, interval_s, energy_j FROM reading
+RESULT: [(41.5, 1, 41.5)]
+PASS: generated expression computes 41.5 * 1 = 41.5
+EXPECTED REJECTION (domain range): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:01', 9000, 1)
+ERROR: IntegrityError: CHECK constraint failed: value >= -273.15 AND value <= 5000
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: domain range
+EXPECTED REJECTION (STRICT datatype): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:02', 'hot', 1)
+ERROR: IntegrityError: cannot store TEXT value in REAL column reading.value
+SQLITE ERROR NAME: unknown
+PASS: STRICT datatype
+EXPECTED REJECTION (referential integrity): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (99, '2026-03-01 08:00:03', 40, 1)
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_FOREIGNKEY
+PASS: referential integrity
+EXPECTED REJECTION (required reading value): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:04', None, 1)
+ERROR: IntegrityError: NOT NULL constraint failed: reading.value
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_NOTNULL
+PASS: required reading value
+EXPECTED REJECTION (positive interval): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:05', 40, 0)
+ERROR: IntegrityError: CHECK constraint failed: interval_s > 0
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: positive interval
+EXPECTED REJECTION (required timestamp): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, None, 40, 1)
+ERROR: IntegrityError: NOT NULL constraint failed: reading.ts
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_NOTNULL
+PASS: required timestamp
+EXPECTED REJECTION (lower boundary): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:06', -273.16, 1)
+ERROR: IntegrityError: CHECK constraint failed: value >= -273.15 AND value <= 5000
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: lower boundary
+EXPECTED REJECTION (upper boundary): INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 08:00:07', 5000.01, 1)
+ERROR: IntegrityError: CHECK constraint failed: value >= -273.15 AND value <= 5000
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_CHECK
+PASS: upper boundary
+EXPECTED REJECTION (entity: unique machine/metric pair): INSERT INTO sensor VALUES(3,'cnc-01','temp_c','degC')
+ERROR: IntegrityError: UNIQUE constraint failed: sensor.machine_id, sensor.metric
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_UNIQUE
+PASS: entity: unique machine/metric pair
+EXPECTED REJECTION (primary key): INSERT INTO sensor VALUES(1,'cnc-02','temp_c','degC')
+ERROR: IntegrityError: UNIQUE constraint failed: sensor.sensor_id
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_PRIMARYKEY
+PASS: primary key
+EXPECTED REJECTION (referenced parent cannot be deleted): DELETE FROM sensor WHERE sensor_id=1
+ERROR: IntegrityError: FOREIGN KEY constraint failed
+SQLITE ERROR NAME: SQLITE_CONSTRAINT_FOREIGNKEY
+PASS: referenced parent cannot be deleted
+EXPECTED REJECTION (generated column cannot be assigned): INSERT INTO reading(sensor_id,ts,value,interval_s,energy_j) VALUES(1,'x',40,1,999)
+ERROR: OperationalError: cannot INSERT into generated column "energy_j"
+SQLITE ERROR NAME: SQLITE_ERROR
+PASS: generated column cannot be assigned
+SQL: INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 10:00:00', -273.15, 1)
+RESULT: []
+SQL: INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, '2026-03-01 10:00:01', 5000, 1)
+RESULT: []
+PASS: both range endpoints accepted
+SQL: INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (1, 'not-a-date', 40, 1)
+RESULT: []
+LIMIT: TEXT timestamp alone does not validate a date; the CSV reader checks its format.
+UNITS: temp_c times seconds is degC*s, not joules; energy_j is the course column name.
+SQL: PRAGMA foreign_keys = OFF
+RESULT: []
+SQL: INSERT INTO reading(sensor_id, ts, value, interval_s) VALUES (?, ?, ?, ?)
+BOUND VALUES: (99, '2026-03-01 12:00:00', 40, 1)
+RESULT: []
+SQL: PRAGMA foreign_keys = ON
+RESULT: []
+SQL: PRAGMA foreign_key_check
+RESULT: [('reading', 5, 'sensor', 0)]
+PASS: re-enabling foreign keys does not repair an existing orphan
+New connection PRAGMA foreign_keys: (0,)
+COMPLETE: 15 checks passed.

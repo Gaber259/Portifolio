@@ -1,0 +1,38 @@
+Task 4: view, file attribute/permissions, and read-only connections
+Python 3.14.8; SQLite 3.53.1
+
+SQL: SELECT * FROM machine_health ORDER BY metric
+RESULT: [('cnc-01', 'temp_c', 42.0, 3), ('cnc-01', 'vib_rms', 2.7, 3)]
+PASS: view created while writable and reports six readings
+EXECUTED: os.chmod(disposable_database, 0o444)
+PASS: Windows read-only file attribute is set
+Windows chmod changes the read-only attribute, not per-user NTFS ACLs.
+FILE-LEVEL WRITE ERROR: attempt to write a readonly database
+PASS: file-level read-only setting rejects the write under this identity
+RESTORED original file mode/attribute in finally block
+SQL: SELECT COUNT(*) FROM reading
+RESULT: [(6,)]
+PASS: mode=ro connection can read the restored writable file
+EXPECTED REJECTION (mode=ro forbids DELETE): DELETE FROM reading
+ERROR: OperationalError: attempt to write a readonly database
+SQLITE ERROR NAME: SQLITE_READONLY
+PASS: mode=ro forbids DELETE
+SQL: SELECT COUNT(*) FROM sensor
+RESULT: [(2,)]
+PASS: file reader can access base tables; a view is not a permission boundary
+SQL: PRAGMA query_only=ON
+RESULT: []
+EXPECTED REJECTION (query_only rejects DELETE): DELETE FROM reading
+ERROR: OperationalError: attempt to write a readonly database
+SQLITE ERROR NAME: SQLITE_READONLY
+PASS: query_only rejects DELETE
+SQL: PRAGMA query_only=OFF
+RESULT: []
+SQL: UPDATE reading SET value=value WHERE reading_id=1
+RESULT: []
+PASS: write access restored; query_only is connection-local and reversible
+EXPECTED REJECTION (SQLite has no server GRANT syntax): GRANT SELECT ON machine_health TO report_reader
+ERROR: OperationalError: near "GRANT": syntax error
+SQLITE ERROR NAME: SQLITE_ERROR
+PASS: SQLite has no server GRANT syntax
+COMPLETE: 9 checks passed.
