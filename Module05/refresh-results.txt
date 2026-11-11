@@ -1,0 +1,21 @@
+Round 6: staleness, atomic refresh, failure rollback, and recovery
+Python 3.14.8; SQLite 3.53.1
+
+SQL: UPDATE machine SET site='Bielefeld' WHERE machine_id='cnc-02'
+RESULT: []
+ROWS TOUCHED: 1
+SQL: SELECT DISTINCT site FROM report_jobpart WHERE machine_id='cnc-02'
+RESULT: [('Gütersloh',)]
+PASS: copied report remains stale after normalized fact changes
+REFRESH RESULT: {'report_rows': 200000, 'elapsed_ms': 457.1741, 'rebuilt_at': '2026-11-11T20:45:15.239Z'}
+SQL: SELECT site,COUNT(*) FROM report_jobpart WHERE machine_id='cnc-02' GROUP BY site
+RESULT: [('Bielefeld', 4000)]
+PASS: refresh updates all 4000 copies
+PASS: refresh preserves the reporting index
+PASS: refreshed report equals live normalized query
+REFRESH FAILURE: simulated refresh failure
+PASS: injected failure interrupts the rebuild
+PASS: failed rebuild rolls DELETE back and preserves every prior report row
+PASS: failed rebuild preserves last-successful refresh metadata
+PASS: recovery restores the original report and independent expected totals
+COMPLETE: 8 checks passed.

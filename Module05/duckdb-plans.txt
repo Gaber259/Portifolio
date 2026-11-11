@@ -1,0 +1,99 @@
+[normalized]
+physical_plan
+╭─ Projection ─────────────────────────────╮
+│ Projections: #0, #1, #2, finalize(#3)    │
+│ ~593 rows                                │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0),        │
+│ __internal_decompress_string(#1),        │
+│ __internal_decompress_string(#2), #3     │
+│ ~593 rows                                │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Group By ─────┴────────────────────╮
+│ Groups: #0, #1, #2                       │
+│ Aggregates: combine_aggr(#3)             │
+│ ~593 rows                                │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections: machine_id, site,           │
+│              technician, #3              │
+│ ~38,490 rows                             │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_compress_string_ubigint(#0),  │
+│ __internal_compress_string_ubigint(#1),  │
+│ __internal_compress_string_uhugeint(#2), │
+│ #3                                       │
+│ ~38,490 rows                             │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Join ─────────┴────────────────────╮
+│ Join Type: INNER                         │
+│ Conditions: part_no = #0                 │
+│ ~38,490 rows                             │
+╰─────────────────────┬────────────────────╯
+                      ├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+╭─ Hash Join ─────────┴────────────────────╮                                                                               ╭─ Projection ───────┴────────────────────╮
+│ Join Type: INNER                         │                                                                               │ Projections:                            │
+│ Conditions: job_id = job_id              │                                                                               │ __internal_decompress_string(#0), #1    │
+│ ~38,490 rows                             │                                                                               │ ~593 rows                               │
+╰─────────────────────┬────────────────────╯                                                                               ╰────────────────────┬────────────────────╯
+                      ├──────────────────────────────────────────╮                                                         ╭─ Hash Group By ────┴────────────────────╮
+╭─ Seq Scan ──────────┴────────────────────╮  ╭─ Hash Join ──────┴──────────────────╮                                      │ Groups: #0                              │
+│ Table: comparison.main.job_part          │  │ Join Type: INNER                    │                                      │ Aggregates: sum(#1) EXPORT_STATE        │
+│ Type: Sequential Scan                    │  │ Conditions: machine_id = machine_id │                                      │ ~593 rows                               │
+│ Projections: job_id, part_no             │  │ ~4,255 rows                         │                                      ╰────────────────────┬────────────────────╯
+│ ~200,000 rows                            │  ╰──────────────────┬──────────────────╯                                      ╭─ Projection ───────┴────────────────────╮
+╰──────────────────────────────────────────╯                     ├──────────────────────────────────────╮                  │ Projections: #0, part_price             │
+                                              ╭─ Seq Scan ───────┴──────────────────╮  ╭─ Seq Scan ─────┴───────────────╮  │ ~10 rows                                │
+                                              │ Table: comparison.main.job          │  │ Table: comparison.main.machine │  ╰────────────────────┬────────────────────╯
+                                              │ Type: Sequential Scan               │  │ Type: Sequential Scan          │  ╭─ Projection ───────┴────────────────────╮
+                                              │ Projections: machine_id, job_id,    │  │ Projections: machine_id, site  │  │ Projections:                            │
+                                              │              technician             │  │ ~50 rows                       │  │ __internal_compress_string_ubigint(#0), │
+                                              │ Filters: done_on >= '2026-03-01'    │  ╰────────────────────────────────╯  │ #1                                      │
+                                              │ ~4,000 rows                         │                                      │ ~10 rows                                │
+                                              ╰─────────────────────────────────────╯                                      ╰────────────────────┬────────────────────╯
+                                                                                                                           ╭─ Seq Scan ─────────┴────────────────────╮
+                                                                                                                           │ Table: comparison.main.part             │
+                                                                                                                           │ Type: Sequential Scan                   │
+                                                                                                                           │ Projections: part_no, part_price        │
+                                                                                                                           │ ~10 rows                                │
+                                                                                                                           ╰─────────────────────────────────────────╯
+
+[report]
+physical_plan
+╭─ Projection ─────────────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0),        │
+│ __internal_decompress_string(#1),        │
+│ __internal_decompress_string(#2), #3     │
+│ ~593 rows                                │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Group By ─────┴────────────────────╮
+│ Groups: #0, #1, #2                       │
+│ Aggregates: sum(#3)                      │
+│ ~593 rows                                │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections: machine_id, site,           │
+│              technician, part_price      │
+│ ~40,000 rows                             │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_compress_string_ubigint(#0),  │
+│ __internal_compress_string_uhugeint(#1), │
+│ __internal_compress_string_ubigint(#2),  │
+│ #3                                       │
+│ ~40,000 rows                             │
+╰─────────────────────┬────────────────────╯
+╭─ Seq Scan ──────────┴────────────────────╮
+│ Table: comparison.main.report_jobpart    │
+│ Type: Sequential Scan                    │
+│ Projections: machine_id, site,           │
+│              technician, part_price      │
+│ Filters: done_on >= '2026-03-01'         │
+│ ~40,000 rows                             │
+╰──────────────────────────────────────────╯

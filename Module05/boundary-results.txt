@@ -1,0 +1,19 @@
+Dashboard boundary fixture: exact cutoff and no implicit upper limit
+Python 3.14.8; SQLite 3.53.1
+
+SQL: SELECT m.machine_id, m.site, j.technician, SUM(p.part_price) AS cost
+FROM job j
+JOIN machine m ON m.machine_id = j.machine_id
+JOIN job_part jp ON jp.job_id = j.job_id
+JOIN part p ON p.part_no = jp.part_no
+WHERE j.done_on >= '2026-03-01'
+GROUP BY m.machine_id, m.site, j.technician;
+RESULT: [('m1', 'A', 't1', 24.0)]
+PASS: normalized: excludes Feb 28, includes March 1 and April 1, counts equal-priced distinct parts, omits empty jobs
+SQL: SELECT machine_id, site, technician, SUM(part_price) AS cost
+FROM report_jobpart
+WHERE done_on >= '2026-03-01'
+GROUP BY machine_id, site, technician;
+RESULT: [('m1', 'A', 't1', 24.0)]
+PASS: report: excludes Feb 28, includes March 1 and April 1, counts equal-priced distinct parts, omits empty jobs
+COMPLETE: 2 checks passed.

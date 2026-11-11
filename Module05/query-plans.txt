@@ -1,0 +1,40 @@
+[indexed/normalized]
+id|parent|aux|detail
+13|0|216|SCAN jp
+15|0|45|SEARCH j USING INTEGER PRIMARY KEY (rowid=?)
+20|0|47|SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)
+25|0|47|SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)
+30|0|0|USE TEMP B-TREE FOR GROUP BY
+
+[indexed/report]
+id|parent|aux|detail
+7|0|224|SCAN report_jobpart USING INDEX ix_report_machine
+12|0|0|USE TEMP B-TREE FOR GROUP BY
+
+[no_index/normalized]
+id|parent|aux|detail
+13|0|216|SCAN jp
+15|0|45|SEARCH j USING INTEGER PRIMARY KEY (rowid=?)
+20|0|47|SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)
+25|0|47|SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)
+30|0|0|USE TEMP B-TREE FOR GROUP BY
+
+[no_index/report]
+id|parent|aux|detail
+6|0|216|SCAN report_jobpart
+10|0|0|USE TEMP B-TREE FOR GROUP BY
+
+[extended/six_table]
+id|parent|aux|detail
+19|0|216|SCAN jp
+21|0|45|SEARCH j USING INTEGER PRIMARY KEY (rowid=?)
+26|0|47|SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)
+31|0|47|SEARCH sd USING INDEX sqlite_autoindex_site_dim_1 (site=?)
+36|0|47|SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)
+41|0|47|SEARCH v USING INDEX sqlite_autoindex_vendor_1 (part_no=?)
+49|0|0|USE TEMP B-TREE FOR GROUP BY
+
+[extended/wide_report]
+id|parent|aux|detail
+6|0|216|SCAN report_jobpart_wide
+10|0|0|USE TEMP B-TREE FOR GROUP BY

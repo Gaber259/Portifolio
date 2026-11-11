@@ -1,0 +1,25 @@
+{
+  "run_utc": "2026-11-11T20:45:17.536887+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "checks": {
+    "anomaly-results.txt": 5,
+    "normalization-results.txt": 22,
+    "boundary-results.txt": 2,
+    "refresh-results.txt": 8
+  },
+  "source_sha256": {
+    "anomalies.sql": "7ed61d722dd4709dd408e0d1644242ddbe73f6b76be5d2a77ca83e7017506d30",
+    "bench.py": "d76a8b40f34cab873d62bfff4bfe736ca36853b7a137bad4cef0c22f4903b7bd",
+    "build.py": "261b47b38d6d43148a0b6b2ba663b1c6758c03c8265d981e9126ad5a86145b4d",
+    "extended.sql": "0d273407210bc1c5b4f12afd2fc3339a4c13b0d5ad64645220008ff2fdab7c50",
+    "flat5.sql": "b60e09c7ee9bd3793c16255d65a195fe2f07536dea04c444559f5d4b0c08da3b",
+    "lab.py": "aac1112e6d0471e40ed618b2221d2691fb8cf7627b25681515556193ee0caeac",
+    "normalize.sql": "20fe39da30929fbcae67db7a73305901323dd5e21fa8f722f5160246c23025da",
+    "queries.sql": "8b56f60b099f1b35c1aa169c48dfa518251e49c374bdb4626c2566215c99b7d3",
+    "refresh_report.py": "a64ad2e0e5d26e9fa681c8e2e459d785476101f7e1cefc7e1386c5edd85a9fb9",
+    "report-select.sql": "8e58d50f5c3bd6bff6afab28ecb5f6a12363aa9e1ac688d79a41576da894b91d",
+    "setup.sql": "2331b83c439d9d6e774156e5c91e91b65f92983293c3043d2615284d4484dbe2",
+    "verify.py": "2f7c0b51c3310e39bf686e1e31d100721a5c2a84519bb5da3efe5cfeccc4d142"
+  }
+}

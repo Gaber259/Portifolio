@@ -1,0 +1,551 @@
+{
+  "environment": {
+    "run_utc": "2026-11-11T20:38:26.275668+00:00",
+    "python": "3.14.8",
+    "sqlite": "3.53.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "samples": 5,
+    "settings": {
+      "foreign_keys": 1,
+      "journal_mode": "delete",
+      "synchronous": 2,
+      "cache_size": -2000,
+      "temp_store": 0,
+      "page_size": 4096,
+      "automatic_index": 1
+    }
+  },
+  "counts": {
+    "flat_jobpart": 200000,
+    "machine": 50,
+    "part": 10,
+    "job": 20000,
+    "job_part": 200000,
+    "report_jobpart": 200000
+  },
+  "reads": {
+    "indexed": {
+      "cases": {
+        "normalized": {
+          "plan": [
+            [
+              13,
+              0,
+              216,
+              "SCAN jp"
+            ],
+            [
+              15,
+              0,
+              45,
+              "SEARCH j USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              20,
+              0,
+              47,
+              "SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)"
+            ],
+            [
+              25,
+              0,
+              47,
+              "SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)"
+            ],
+            [
+              30,
+              0,
+              0,
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          ],
+          "samples_ms": [
+            90.4639,
+            87.8014,
+            97.2521,
+            86.297,
+            85.1387
+          ],
+          "rows": 350,
+          "total": 722610.0,
+          "result_sha256": "d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b",
+          "median_ms": 87.8014
+        },
+        "report": {
+          "plan": [
+            [
+              7,
+              0,
+              224,
+              "SCAN report_jobpart USING INDEX ix_report_machine"
+            ],
+            [
+              12,
+              0,
+              0,
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          ],
+          "samples_ms": [
+            106.1883,
+            105.1612,
+            106.2605,
+            104.5619,
+            103.2534
+          ],
+          "rows": 350,
+          "total": 722610.0,
+          "result_sha256": "d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b",
+          "median_ms": 105.1612
+        }
+      },
+      "order": [
+        [
+          "normalized",
+          "report"
+        ],
+        [
+          "report",
+          "normalized"
+        ],
+        [
+          "normalized",
+          "report"
+        ],
+        [
+          "report",
+          "normalized"
+        ],
+        [
+          "normalized",
+          "report"
+        ]
+      ]
+    },
+    "no_index": {
+      "cases": {
+        "normalized": {
+          "plan": [
+            [
+              13,
+              0,
+              216,
+              "SCAN jp"
+            ],
+            [
+              15,
+              0,
+              45,
+              "SEARCH j USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              20,
+              0,
+              47,
+              "SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)"
+            ],
+            [
+              25,
+              0,
+              47,
+              "SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)"
+            ],
+            [
+              30,
+              0,
+              0,
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          ],
+          "samples_ms": [
+            99.5928,
+            106.4986,
+            99.5103,
+            106.0525,
+            106.7162
+          ],
+          "rows": 350,
+          "total": 722610.0,
+          "result_sha256": "d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b",
+          "median_ms": 106.0525
+        },
+        "report": {
+          "plan": [
+            [
+              6,
+              0,
+              216,
+              "SCAN report_jobpart"
+            ],
+            [
+              10,
+              0,
+              0,
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          ],
+          "samples_ms": [
+            78.7927,
+            79.3832,
+            78.5219,
+            74.64,
+            113.5193
+          ],
+          "rows": 350,
+          "total": 722610.0,
+          "result_sha256": "d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b",
+          "median_ms": 78.7927
+        }
+      },
+      "order": [
+        [
+          "normalized",
+          "report"
+        ],
+        [
+          "report",
+          "normalized"
+        ],
+        [
+          "normalized",
+          "report"
+        ],
+        [
+          "report",
+          "normalized"
+        ],
+        [
+          "normalized",
+          "report"
+        ]
+      ]
+    },
+    "extended": {
+      "cases": {
+        "six_table": {
+          "plan": [
+            [
+              19,
+              0,
+              216,
+              "SCAN jp"
+            ],
+            [
+              21,
+              0,
+              45,
+              "SEARCH j USING INTEGER PRIMARY KEY (rowid=?)"
+            ],
+            [
+              26,
+              0,
+              47,
+              "SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)"
+            ],
+            [
+              31,
+              0,
+              47,
+              "SEARCH sd USING INDEX sqlite_autoindex_site_dim_1 (site=?)"
+            ],
+            [
+              36,
+              0,
+              47,
+              "SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)"
+            ],
+            [
+              41,
+              0,
+              47,
+              "SEARCH v USING INDEX sqlite_autoindex_vendor_1 (part_no=?)"
+            ],
+            [
+              49,
+              0,
+              0,
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          ],
+          "samples_ms": [
+            141.2374,
+            125.8857,
+            133.3442,
+            148.2447,
+            139.1858
+          ],
+          "rows": 3500,
+          "total": 722610.0,
+          "result_sha256": "24d8ef479523727833c5a3baafa377385992e064edf1a0d704d06e8352c888ce",
+          "median_ms": 139.1858
+        },
+        "wide_report": {
+          "plan": [
+            [
+              6,
+              0,
+              216,
+              "SCAN report_jobpart_wide"
+            ],
+            [
+              10,
+              0,
+              0,
+              "USE TEMP B-TREE FOR GROUP BY"
+            ]
+          ],
+          "samples_ms": [
+            138.9254,
+            111.989,
+            125.815,
+            123.0269,
+            128.4138
+          ],
+          "rows": 3500,
+          "total": 722610.0,
+          "result_sha256": "24d8ef479523727833c5a3baafa377385992e064edf1a0d704d06e8352c888ce",
+          "median_ms": 125.815
+        }
+      },
+      "order": [
+        [
+          "six_table",
+          "wide_report"
+        ],
+        [
+          "wide_report",
+          "six_table"
+        ],
+        [
+          "six_table",
+          "wide_report"
+        ],
+        [
+          "wide_report",
+          "six_table"
+        ],
+        [
+          "six_table",
+          "wide_report"
+        ]
+      ]
+    }
+  },
+  "storage_indexed": {
+    "available": true,
+    "objects": {
+      "flat_jobpart": 11890688,
+      "ix_flat_machine": 2990080,
+      "ix_report_machine": 2990080,
+      "job": 655360,
+      "job_part": 3407872,
+      "machine": 4096,
+      "part": 4096,
+      "report_jobpart": 11091968,
+      "report_meta": 4096,
+      "sqlite_autoindex_job_part_1": 4087808,
+      "sqlite_autoindex_machine_1": 4096,
+      "sqlite_autoindex_part_1": 4096,
+      "sqlite_schema": 4096
+    },
+    "normalized": {
+      "table_bytes": 4071424,
+      "index_bytes": 4096000,
+      "indexes": [
+        "sqlite_autoindex_machine_1",
+        "sqlite_autoindex_part_1",
+        "sqlite_autoindex_job_part_1"
+      ],
+      "total_bytes": 8167424
+    },
+    "report": {
+      "table_bytes": 11091968,
+      "index_bytes": 2990080,
+      "indexes": [
+        "ix_report_machine"
+      ],
+      "total_bytes": 14082048
+    },
+    "report_metadata_bytes": 4096,
+    "page_count": 9067,
+    "freelist_count": 0
+  },
+  "writes": {
+    "machine": {
+      "samples_ms": [
+        16.3058,
+        5.2342,
+        5.2522,
+        4.9599,
+        5.0021
+      ],
+      "rows_changed": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 5.2342
+    },
+    "report_jobpart": {
+      "samples_ms": [
+        34.736,
+        40.2169,
+        35.2944,
+        33.9878,
+        33.9256
+      ],
+      "rows_changed": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ],
+      "median_ms": 34.736
+    }
+  },
+  "storage_no_index": {
+    "available": true,
+    "objects": {
+      "flat_jobpart": 11890688,
+      "ix_flat_machine": 2990080,
+      "job": 655360,
+      "job_part": 3407872,
+      "machine": 4096,
+      "part": 4096,
+      "report_jobpart": 11091968,
+      "report_meta": 4096,
+      "sqlite_autoindex_job_part_1": 4087808,
+      "sqlite_autoindex_machine_1": 4096,
+      "sqlite_autoindex_part_1": 4096,
+      "sqlite_schema": 4096
+    },
+    "normalized": {
+      "table_bytes": 4071424,
+      "index_bytes": 4096000,
+      "indexes": [
+        "sqlite_autoindex_machine_1",
+        "sqlite_autoindex_part_1",
+        "sqlite_autoindex_job_part_1"
+      ],
+      "total_bytes": 8167424
+    },
+    "report": {
+      "table_bytes": 11091968,
+      "index_bytes": 0,
+      "indexes": [],
+      "total_bytes": 11091968
+    },
+    "report_metadata_bytes": 4096,
+    "page_count": 9067,
+    "freelist_count": 730
+  },
+  "refresh": {
+    "samples": [
+      {
+        "report_rows": 200000,
+        "elapsed_ms": 283.7325,
+        "rebuilt_at": "2026-11-11T20:38:29.570Z"
+      },
+      {
+        "report_rows": 200000,
+        "elapsed_ms": 254.9843,
+        "rebuilt_at": "2026-11-11T20:38:29.824Z"
+      },
+      {
+        "report_rows": 200000,
+        "elapsed_ms": 274.6338,
+        "rebuilt_at": "2026-11-11T20:38:30.101Z"
+      },
+      {
+        "report_rows": 200000,
+        "elapsed_ms": 252.2483,
+        "rebuilt_at": "2026-11-11T20:38:30.353Z"
+      },
+      {
+        "report_rows": 200000,
+        "elapsed_ms": 275.9209,
+        "rebuilt_at": "2026-11-11T20:38:30.630Z"
+      }
+    ],
+    "median_ms": 274.6338
+  },
+  "duckdb": {
+    "available": true,
+    "version": "2.0.0",
+    "threads": 1,
+    "counts": {
+      "machine": 50,
+      "part": 10,
+      "job": 20000,
+      "job_part": 200000,
+      "report_jobpart": 200000
+    },
+    "comparison": {
+      "cases": {
+        "normalized": {
+          "plan": [
+            [
+              "physical_plan",
+              "╭─ Projection ─────────────────────────────╮\n│ Projections: #0, #1, #2, finalize(#3)    │\n│ ~593 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections:                             │\n│ __internal_decompress_string(#0),        │\n│ __internal_decompress_string(#1),        │\n│ __internal_decompress_string(#2), #3     │\n│ ~593 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Hash Group By ─────┴────────────────────╮\n│ Groups: #0, #1, #2                       │\n│ Aggregates: combine_aggr(#3)             │\n│ ~593 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections: machine_id, site,           │\n│              technician, #3              │\n│ ~38,490 rows                             │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections:                             │\n│ __internal_compress_string_ubigint(#0),  │\n│ __internal_compress_string_ubigint(#1),  │\n│ __internal_compress_string_uhugeint(#2), │\n│ #3                                       │\n│ ~38,490 rows                             │\n╰─────────────────────┬────────────────────╯\n╭─ Hash Join ─────────┴────────────────────╮\n│ Join Type: INNER                         │\n│ Conditions: part_no = #0                 │\n│ ~38,490 rows                             │\n╰─────────────────────┬────────────────────╯\n                      ├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮\n╭─ Hash Join ─────────┴────────────────────╮                                                                               ╭─ Projection ───────┴────────────────────╮\n│ Join Type: INNER                         │                                                                               │ Projections:                            │\n│ Conditions: job_id = job_id              │                                                                               │ __internal_decompress_string(#0), #1    │\n│ ~38,490 rows                             │                                                                               │ ~593 rows                               │\n╰─────────────────────┬────────────────────╯                                                                               ╰────────────────────┬────────────────────╯\n                      ├──────────────────────────────────────────╮                                                         ╭─ Hash Group By ────┴────────────────────╮\n╭─ Seq Scan ──────────┴────────────────────╮  ╭─ Hash Join ──────┴──────────────────╮                                      │ Groups: #0                              │\n│ Table: comparison.main.job_part          │  │ Join Type: INNER                    │                                      │ Aggregates: sum(#1) EXPORT_STATE        │\n│ Type: Sequential Scan                    │  │ Conditions: machine_id = machine_id │                                      │ ~593 rows                               │\n│ Projections: job_id, part_no             │  │ ~4,255 rows                         │                                      ╰────────────────────┬────────────────────╯\n│ ~200,000 rows                            │  ╰──────────────────┬──────────────────╯                                      ╭─ Projection ───────┴────────────────────╮\n╰──────────────────────────────────────────╯                     ├──────────────────────────────────────╮                  │ Projections: #0, part_price             │\n                                              ╭─ Seq Scan ───────┴──────────────────╮  ╭─ Seq Scan ─────┴───────────────╮  │ ~10 rows                                │\n                                              │ Table: comparison.main.job          │  │ Table: comparison.main.machine │  ╰────────────────────┬────────────────────╯\n                                              │ Type: Sequential Scan               │  │ Type: Sequential Scan          │  ╭─ Projection ───────┴────────────────────╮\n                                              │ Projections: machine_id, job_id,    │  │ Projections: machine_id, site  │  │ Projections:                            │\n                                              │              technician             │  │ ~50 rows                       │  │ __internal_compress_string_ubigint(#0), │\n                                              │ Filters: done_on >= '2026-03-01'    │  ╰────────────────────────────────╯  │ #1                                      │\n                                              │ ~4,000 rows                         │                                      │ ~10 rows                                │\n                                              ╰─────────────────────────────────────╯                                      ╰────────────────────┬────────────────────╯\n                                                                                                                           ╭─ Seq Scan ─────────┴────────────────────╮\n                                                                                                                           │ Table: comparison.main.part             │\n                                                                                                                           │ Type: Sequential Scan                   │\n                                                                                                                           │ Projections: part_no, part_price        │\n                                                                                                                           │ ~10 rows                                │\n                                                                                                                           ╰─────────────────────────────────────────╯\n"
+            ]
+          ],
+          "samples_ms": [
+            12.1936,
+            11.8465,
+            11.7157,
+            11.1317,
+            18.6197
+          ],
+          "rows": 350,
+          "total": 722610.0,
+          "result_sha256": "d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b",
+          "median_ms": 11.8465
+        },
+        "report": {
+          "plan": [
+            [
+              "physical_plan",
+              "╭─ Projection ─────────────────────────────╮\n│ Projections:                             │\n│ __internal_decompress_string(#0),        │\n│ __internal_decompress_string(#1),        │\n│ __internal_decompress_string(#2), #3     │\n│ ~593 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Hash Group By ─────┴────────────────────╮\n│ Groups: #0, #1, #2                       │\n│ Aggregates: sum(#3)                      │\n│ ~593 rows                                │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections: machine_id, site,           │\n│              technician, part_price      │\n│ ~40,000 rows                             │\n╰─────────────────────┬────────────────────╯\n╭─ Projection ────────┴────────────────────╮\n│ Projections:                             │\n│ __internal_compress_string_ubigint(#0),  │\n│ __internal_compress_string_uhugeint(#1), │\n│ __internal_compress_string_ubigint(#2),  │\n│ #3                                       │\n│ ~40,000 rows                             │\n╰─────────────────────┬────────────────────╯\n╭─ Seq Scan ──────────┴────────────────────╮\n│ Table: comparison.main.report_jobpart    │\n│ Type: Sequential Scan                    │\n│ Projections: machine_id, site,           │\n│              technician, part_price      │\n│ Filters: done_on >= '2026-03-01'         │\n│ ~40,000 rows                             │\n╰──────────────────────────────────────────╯\n"
+            ]
+          ],
+          "samples_ms": [
+            6.1001,
+            5.7792,
+            5.9332,
+            6.367,
+            10.1712
+          ],
+          "rows": 350,
+          "total": 722610.0,
+          "result_sha256": "d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b",
+          "median_ms": 6.1001
+        }
+      },
+      "order": [
+        [
+          "normalized",
+          "report"
+        ],
+        [
+          "report",
+          "normalized"
+        ],
+        [
+          "normalized",
+          "report"
+        ],
+        [
+          "report",
+          "normalized"
+        ],
+        [
+          "normalized",
+          "report"
+        ]
+      ]
+    }
+  }
+}

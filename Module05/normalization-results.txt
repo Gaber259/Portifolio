@@ -1,0 +1,70 @@
+Round 3: decomposition and full reconstruction
+Python 3.14.8; SQLite 3.53.1
+
+COUNTS: {'flat_jobpart': 200000, 'machine': 50, 'part': 10, 'job': 20000, 'job_part': 200000, 'report_jobpart': 200000}
+PASS: all expected row counts
+PASS: foreign keys enabled during decomposition
+SQL: PRAGMA foreign_key_check
+RESULT: []
+PASS: no orphan references
+SQL: PRAGMA integrity_check
+RESULT: [('ok',)]
+PASS: SQLite integrity_check
+SQL: SELECT part_no,part_price FROM part ORDER BY part_no
+RESULT: [('P-0002', 6.0), ('P-0003', 7.0), ('P-0004', 8.0), ('P-0005', 9.0), ('P-0006', 10.0), ('P-0007', 11.0), ('P-0008', 12.0), ('P-0009', 13.0), ('P-0010', 14.0), ('P-0011', 15.0)]
+PASS: only k=1..10 is generated: P-0002 through P-0011
+SQL: SELECT COUNT(*) FROM (SELECT machine_id FROM flat_jobpart GROUP BY machine_id HAVING COUNT(DISTINCT technician)>1)
+RESULT: [(50,)]
+PASS: all 50 machines have multiple technicians; sample-only machine -> technician is false
+SQL: SELECT COUNT(*) FROM (SELECT technician FROM flat_jobpart GROUP BY technician HAVING COUNT(DISTINCT machine_id)>1)
+RESULT: [(7,)]
+PASS: all seven technicians work on multiple machines; technician -> machine is false
+SQL: SELECT COUNT(*) FROM (SELECT job_id,machine_id,site,technician,part_no,CAST(part_price AS REAL),done_on FROM flat_jobpart EXCEPT SELECT j.job_id, m.machine_id, m.site, j.technician, jp.part_no,
+       p.part_price, j.done_on
+FROM job j
+JOIN machine m ON m.machine_id = j.machine_id
+JOIN job_part jp ON jp.job_id = j.job_id
+JOIN part p ON p.part_no = jp.part_no)
+RESULT: [(0,)]
+PASS: no missing or extra reconstructed tuples
+SQL: SELECT COUNT(*) FROM (SELECT j.job_id, m.machine_id, m.site, j.technician, jp.part_no,
+       p.part_price, j.done_on
+FROM job j
+JOIN machine m ON m.machine_id = j.machine_id
+JOIN job_part jp ON jp.job_id = j.job_id
+JOIN part p ON p.part_no = jp.part_no EXCEPT SELECT job_id,machine_id,site,technician,part_no,CAST(part_price AS REAL),done_on FROM flat_jobpart)
+RESULT: [(0,)]
+PASS: no missing or extra reconstructed tuples
+PASS: source candidate keys are unique, so equal counts and two-way EXCEPT also preserve multiplicity
+PASS: both dashboard results equal the independent integer-cents oracle
+PASS: dashboard: 350 groups and total 722610.00
+Dashboard SHA256: d4c7212dea9dfde920fe4e7fa8c10d9e6a2c6745f157efd277a1738ec850a72b
+First five groups: [('cnc-01', 'Bielefeld', 'tech-0', 2205.0), ('cnc-01', 'Bielefeld', 'tech-1', 1890.0), ('cnc-01', 'Bielefeld', 'tech-2', 1995.0), ('cnc-01', 'Bielefeld', 'tech-3', 1995.0), ('cnc-01', 'Bielefeld', 'tech-4', 1890.0)]
+EXPECTED ERROR SQL: INSERT INTO job_part VALUES(999999,'P-0002')
+ERROR: FOREIGN KEY constraint failed
+PASS: expected constraint rejection
+EXPECTED ERROR SQL: INSERT INTO job_part VALUES(1,'P-0002')
+ERROR: UNIQUE constraint failed: job_part.job_id, job_part.part_no
+PASS: expected constraint rejection
+EXPECTED ERROR SQL: INSERT INTO machine VALUES(NULL,'New site')
+ERROR: NOT NULL constraint failed: machine.machine_id
+PASS: expected constraint rejection
+SQL: INSERT INTO part VALUES('P-0099',12)
+RESULT: []
+ROWS TOUCHED: 1
+PASS: normalized catalog accepts an unused part without a fake job
+PASS: distinct part numbers may share a price; price -> part is not a domain rule
+SQL: DELETE FROM job_part WHERE job_id=1
+RESULT: []
+ROWS TOUCHED: 10
+SQL: DELETE FROM job WHERE job_id=1
+RESULT: []
+ROWS TOUCHED: 1
+PASS: deleting a job does not delete the independent part catalog
+PREFLIGHT: job attributes conflict
+PASS: conflicting technician caught before migration
+RAW DECOMPOSITION ERROR: UNIQUE constraint failed: job.job_id
+PASS: DISTINCT still produces conflicting job keys
+PASS: failed transactional decomposition leaves no partial normalized tables
+PASS: bad price rejected before SQLite CAST could silently produce zero
+COMPLETE: 22 checks passed.

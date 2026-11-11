@@ -14,6 +14,7 @@ My focus is to understand how databases work and how SQL can be used in practica
 | 2 | Database modeling, integrity, data contracts, and inheritance | [Module 2](Module02/READ%20ME.md) | [Reflection 2](Module02/READ%20ME.md#reflection-2) |
 | 3 | LLM-assisted SQL, query plans, index benchmarks, and parameter binding | [Module 3](Module03/README.md) | [Reflection 3](Reflections/ref03.md) |
 | 4 | Data integrity, constraints, replay-safe ingestion, triggers, and access control | [Module 4](Module04/README.md) | [Reflection 4](Reflections/ref04.md) |
+| 5 | Functional dependencies, normalization, reporting caches, and measured trade-offs | [Module 5](Module05/README.md) | [Reflection 5](Reflections/ref05.md) |
 
 ## Task pod and teammates
 
@@ -73,6 +74,18 @@ The Module 3 queries and checks were executed on Python 3.14.8 / SQLite 3.53.1. 
 | Pod-study technical work | [Integrity notes](Module04/integrity-notes.md) |
 
 The Module 4 checks use disposable databases and preserve existing practice files. The baseline course triggers and optional improvements are tested separately.
+
+### Module 5
+
+| Round | Evidence |
+| --- | --- |
+| 1–2 — dependencies, diagrams, and anomalies | [Normalization notes](Module05/normalization-notes.md) · [ER sketches](Module05/er-sketches.md) |
+| 3 — 200,000-row decomposition | [3NF DDL](Module05/normalize.sql) · [Reconstruction checks](Module05/normalization-results.txt) |
+| 4–5 — reads, writes, and storage | [Measured comparison](Module05/benchmark-results.md) · [Query plans](Module05/query-plans.txt) |
+| 6 — decision and report freshness | [Recommendation memo](Module05/recommendation.md) · [Atomic refresh proof](Module05/refresh-results.txt) |
+| 7 — harvest and optional experiments | [Curiosities](Module05/normalization-notes.md#round-7--curiosities-and-gate-questions) · [DuckDB comparison](Module05/benchmark-results.md#optional-duckdb-comparison) |
+
+The comparisons use matching results, repeated warm measurements, and separate table/index storage figures. The full reflection is linked above; existing practice databases are not modified by the verification scripts.
 
 ## Final project
 

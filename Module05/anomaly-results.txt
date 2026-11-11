@@ -1,0 +1,37 @@
+Round 2: update, insert, and delete anomalies
+Python 3.14.8; SQLite 3.53.1
+
+EXPERIMENT: update_anomaly (fresh five-row table)
+SQL: UPDATE flat5 SET site = 'Bielefeld' WHERE job_id = 1 AND part_no = 'P-0001';
+RESULT: []
+ROWS TOUCHED: 1
+SQL: SELECT * FROM flat5 ORDER BY job_id,part_no
+RESULT: [(1, 'cnc-01', 'Bielefeld', 'tech-0', 'P-0001', 6.0), (1, 'cnc-01', 'Gütersloh', 'tech-0', 'P-0002', 7.0), (2, 'cnc-02', 'Gütersloh', 'tech-1', 'P-0001', 6.0), (2, 'cnc-02', 'Gütersloh', 'tech-1', 'P-0003', 8.5), (3, 'cnc-01', 'Gütersloh', 'tech-0', 'P-0003', 8.5)]
+PASS: one copied site changed; the machine now has conflicting sites
+EXPERIMENT: insert_anomaly (fresh five-row table)
+SQL: INSERT INTO flat5(job_id, machine_id, site, technician, part_no, part_price)
+VALUES (NULL, NULL, NULL, NULL, 'P-0099', 12.00);
+RESULT: []
+ROWS TOUCHED: 1
+SQL: SELECT * FROM flat5 ORDER BY job_id,part_no
+RESULT: [(None, None, None, None, 'P-0099', 12.0), (1, 'cnc-01', 'Gütersloh', 'tech-0', 'P-0001', 6.0), (1, 'cnc-01', 'Gütersloh', 'tech-0', 'P-0002', 7.0), (2, 'cnc-02', 'Gütersloh', 'tech-1', 'P-0001', 6.0), (2, 'cnc-02', 'Gütersloh', 'tech-1', 'P-0003', 8.5), (3, 'cnc-01', 'Gütersloh', 'tech-0', 'P-0003', 8.5)]
+PASS: new part requires an incomplete job-part row in the permissive flat table
+EXPERIMENT: delete_anomaly (fresh five-row table)
+SQL: DELETE FROM flat5 WHERE job_id = 1;
+RESULT: []
+ROWS TOUCHED: 2
+SQL: SELECT * FROM flat5 ORDER BY job_id,part_no
+RESULT: [(2, 'cnc-02', 'Gütersloh', 'tech-1', 'P-0001', 6.0), (2, 'cnc-02', 'Gütersloh', 'tech-1', 'P-0003', 8.5), (3, 'cnc-01', 'Gütersloh', 'tech-0', 'P-0003', 8.5)]
+PASS: deleting job 1 loses the last copy of P-0002 price 7.00
+TWO CONNECTIONS: second reads old data, then writers commit sequentially.
+SQL: SELECT job_id,site FROM flat5 WHERE machine_id='cnc-01'
+RESULT: [(1, 'Gütersloh'), (1, 'Gütersloh'), (3, 'Gütersloh')]
+PASS: complete machine move updates all three copied rows
+SQL: UPDATE flat5 SET site='Münster' WHERE job_id=3
+RESULT: []
+ROWS TOUCHED: 1
+SQL: SELECT site,COUNT(*) FROM flat5 WHERE machine_id='cnc-01' GROUP BY site
+RESULT: [('Bielefeld', 2), ('Münster', 1)]
+PASS: later partial application edit reintroduces inconsistent sites
+SQLite serialized these writes. Two complete machine-wide updates would instead leave the last committed site in all three rows.
+COMPLETE: 5 checks passed.
