@@ -90,7 +90,7 @@ The comparisons use matching results, repeated warm measurements, and separate t
 
 ## Final project
 
-Project repository: not linked yet.
+[Production Line Bottleneck Tracker — planning documents](FinalProject/README.md): [charter](FinalProject/charter.md), [requirements](FinalProject/docs/requirements.md), [backlog](FinalProject/docs/backlog.md), and [team](FinalProject/docs/team.md). The project uses clearly labelled synthetic production data. The merging pod, official deadline, and agreed responsibilities remain open; the implementation repository has not yet been selected.
 
 ## Additional notes
 
