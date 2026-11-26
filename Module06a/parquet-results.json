@@ -1,0 +1,78 @@
+{
+  "run_utc": "2026-11-26T07:54:22.259359+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "duckdb": "2.0.0",
+  "duckdb_threads": 12,
+  "copies": 10,
+  "days_per_copy": 91,
+  "job_id_offset": 1000000,
+  "csv_source": {
+    "rows": 200000,
+    "min_date": "2026-01-01",
+    "max_date": "2026-03-31",
+    "price_total": 2100000.0,
+    "price_total_cents": 210000000,
+    "sha256": "c788fa7ec99e93780acda949b6585ed911b0076a77121643578eb1c625b7e548"
+  },
+  "sqlite_history": {
+    "rows": 2000000,
+    "min_date": "2026-01-01",
+    "max_date": "2028-06-27",
+    "price_total": 21000000.0,
+    "price_total_cents": 2100000000,
+    "bytes": 112685056,
+    "file_sha256": "49bd9637800121d33ca8b75439f4c40e92db61cf28e87b63a0c88c220a2a881d"
+  },
+  "parquet": {
+    "rows": 2000000,
+    "min_date": "2026-01-01",
+    "max_date": "2028-06-27",
+    "price_total": 21000000.0,
+    "price_total_cents": 2100000000,
+    "bytes": 2324600,
+    "file_sha256": "aeff58a128d83c2ccf47fe75b2ff738ac5d362d6c190438ee2131d3947b46552",
+    "schema": [
+      {
+        "column": "job_id",
+        "type": "BIGINT"
+      },
+      {
+        "column": "machine_id",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "site",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "technician",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "part_no",
+        "type": "VARCHAR"
+      },
+      {
+        "column": "part_price",
+        "type": "DOUBLE"
+      },
+      {
+        "column": "done_on",
+        "type": "DATE"
+      }
+    ],
+    "compression": [
+      "SNAPPY"
+    ],
+    "row_groups": 17
+  },
+  "content_comparison": {
+    "rows_compared": 2000000,
+    "ordered_rows_sha256": "d9259368a101fc0e5b4f13134a7655efc4ec958f1d557148d1da6adff5c0f4d9",
+    "method": "All seven fields, ordered by job_id and part_no; ISO dates, UTF-8 JSON arrays, LF separators."
+  },
+  "sqlite_to_parquet_size_ratio": 48.4750305428891,
+  "inputs_unchanged": true,
+  "conversion_script_sha256": "8953b19f46b3c3d47fe6c093bd9643136ad48015d26f3eafa9a1bc10cb98bdf4"
+}
