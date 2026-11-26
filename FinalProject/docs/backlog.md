@@ -30,3 +30,5 @@ T-01 is an assessment dependency: simulation and software work can proceed while
 Maintain `docs/ai-log.md` during implementation, not only at T-17. Use backlog IDs in approved commits, for example `T-05: add replay-safe CSV ingestion`. Commit or push only after Mahmoud's explicit approval. Backlog completion means that the acceptance line has evidence, not merely that a file exists.
 
 The extra pod, official deadline, and agreed roles remain open. No extra pod member or contribution has been invented. See [requirements.md](requirements.md) and [team.md](team.md).
+
+**Progress update, 26 November:** T-01 now has a refined new-contract story, but instructor clarification and team agreement remain open. T-02 has a [proposed field/type and metric design](story-and-data.md); this is preparatory documentation, not a completed generator or schema. Neither item is marked complete. The [progress record](progress.md) separates these drafts from implementation evidence.

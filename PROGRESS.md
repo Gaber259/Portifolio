@@ -1,0 +1,23 @@
+# Portfolio progress
+
+Updated **26 November 2026**. This page records the current state; detailed evidence remains in each module.
+
+| Area | Completed work | Remaining work |
+| --- | --- | --- |
+| Modules 1–2 | Existing practical artifacts and notes are linked from the [homepage](README.md). | The homepage still identifies missing personal answers and cardinality-count evidence; these modules were not re-audited in this update. |
+| Module 3 | SQL verification, profiling, injection demonstration, algebra, reflection, and [standalone report](Module03/report.md). Coursework committed as `3e6e051`. | No new Module 3 implementation work in this update. |
+| Module 4 | Integrity, ingestion, triggers, access-control demonstrations, 72 recorded checks, reflection, and [standalone report](Module04/report.md). Coursework committed as `bac5a7c`. | No new Module 4 implementation work in this update. |
+| Module 5 | Normalization/denormalization, SQLite/DuckDB comparisons, 37 recorded checks, reflection, and [standalone report](Module05/report.md). Coursework committed as `cfa532a`. | No new Module 5 implementation work in this update. |
+| Module 6a Task 1 | Built 2,000,000 history rows and exported the 200,000 original CSV rows; 11 checks. Commit `028634d`. | Generated data stays local. |
+| Module 6a Task 2 | Created Parquet, compared all seven columns of 2,000,000 rows with SQLite, and recorded matching totals and file sizes. Commit `997fd46`. | Tasks 3–6 and subsequent homework are not started. |
+| Module 6b | Assignment read and discussed. | Practical work not started. |
+| Final project | Story, data design, requirement map, backlog, team draft, and team pitch. Initial planning commit `5f4e7b6`. | Team agreements, instructor clarification on generated inputs, and all implementation/testing work. See [project progress](FinalProject/docs/progress.md). |
+
+## Recent milestones
+
+- **11 November:** completed and published Modules 3–5 after review; wrote separate reports from their recorded results.
+- **26 November:** completed and published Module 6a Tasks 1–2, then paused module work to focus on the Final Project Studio.
+- **26 November:** selected the internship-inspired bottleneck idea, documented the synthetic-data scope, mapped the course requirements, and refined the story around a new product contract.
+- **26 November:** prepared the expanded data design and a two-page team pitch, then collected the current documents and progress records for publication.
+
+The final project has no generated dataset or implemented application yet. Its targets and numerical examples are assumptions, not AKL observations or measured improvement claims. Database files, CSV practice data, and Parquet outputs are not part of this progress publication.

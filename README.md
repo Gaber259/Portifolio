@@ -6,15 +6,17 @@ This portfolio documents my work for the HSBI Databases course, including module
 
 My focus is to understand how databases work and how SQL can be used in practical, real-life applications.
 
+[Current progress and next steps](PROGRESS.md) · [Final project pitch (PDF)](FinalProject/team-pitch.pdf)
+
 ## Modules
 
 | Module | Focus | Notes and evidence | Reflection |
 | --- | --- | --- | --- |
 | 1 | Local-first databases, tool setup, and SQL practice | [Module 1](Module01/README.md) | [Reflection 1](Module01/README.md#reflection-1) |
 | 2 | Database modeling, integrity, data contracts, and inheritance | [Module 2](Module02/READ%20ME.md) | [Reflection 2](Module02/READ%20ME.md#reflection-2) |
-| 3 | LLM-assisted SQL, query plans, index benchmarks, and parameter binding | [Module 3](Module03/README.md) | [Reflection 3](Reflections/ref03.md) |
-| 4 | Data integrity, constraints, replay-safe ingestion, triggers, and access control | [Module 4](Module04/README.md) | [Reflection 4](Reflections/ref04.md) |
-| 5 | Functional dependencies, normalization, reporting caches, and measured trade-offs | [Module 5](Module05/README.md) | [Reflection 5](Reflections/ref05.md) |
+| 3 | LLM-assisted SQL, query plans, index benchmarks, and parameter binding | [Module 3](Module03/README.md) · [Report](Module03/report.md) | [Reflection 3](Reflections/ref03.md) |
+| 4 | Data integrity, constraints, replay-safe ingestion, triggers, and access control | [Module 4](Module04/README.md) · [Report](Module04/report.md) | [Reflection 4](Reflections/ref04.md) |
+| 5 | Functional dependencies, normalization, reporting caches, and measured trade-offs | [Module 5](Module05/README.md) · [Report](Module05/report.md) | [Reflection 5](Reflections/ref05.md) |
 | 6a | Analytical reporting with DuckDB — Tasks 1–2 complete | [Module 6a](Module06a/README.md) | Pending remaining tasks |
 
 ## Task pod and teammates

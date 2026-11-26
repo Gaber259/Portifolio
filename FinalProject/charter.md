@@ -4,9 +4,9 @@
 
 This project is inspired by a production-line bottleneck encountered during an AKL internship. No company records are available. The factory, people, station details, and measurements below are fictional assumptions for a reproducible synthetic case study; they do not describe measured conditions at AKL.
 
-Maya is the production supervisor at a fictional small manufacturing plant. Her line regularly finishes fewer units than planned, while unfinished parts accumulate between stations. She needs to identify where flow is restricted, assign a suitable action, and check whether the simulated line improves afterwards.
+RheinWerk Components, a fictional manufacturer, wins a contract for a new aluminium housing. Its existing line handles a similar product, but the new design needs a different drilling pattern, more precise positioning, and tighter inspection tolerances. Maya, the production supervisor, must determine whether the line can deliver 600 accepted units in 450 planned production minutes per shift: one accepted unit every 45 seconds on average. Pilot output falls below target, parts accumulate, and some downstream stations wait. These are scenario assumptions, not measured AKL results.
 
-**First query:** Which station has the greatest sustained queue and lowest effective capacity during the selected shift, and which recorded delays help explain it?
+**First query:** For the selected scenario and shift, show each station's completed operations, processing time, waiting, and downtime alongside the line's accepted output and target.
 
 **Decision:** Choose the station and issue to investigate first, then assign a maintenance or process-improvement action. A long processing time alone is not enough to identify the limiting station; compare queues, completed units, downtime, and downstream waiting within the same shift and product mix.
 
@@ -35,7 +35,7 @@ Record the part, station, shift, arrival time, processing start, processing fini
 
 Create three labelled scenarios: a balanced baseline, a line with one station that processes more slowly, and a line affected by recurring machine stops. Create intervention variants using the same demand and random inputs where practical. Any apparent improvement is evidence about the simulation, not proof of an improvement at AKL.
 
-The proposed tables are `station`, `shift`, `scenario`, `part`, `operation`, `downtime_event`, `reason_code`, and `improvement_action`. Raw inputs are generated CSV files; SQLite is rebuilt from them by a repeatable loader.
+The proposed tables are `product`, `production_order`, `scenario`, `station`, `shift`, `part`, `operation`, `downtime_event`, `improvement_action`, and `action_history`. Stop reasons use controlled values. The [expanded story and data design](docs/story-and-data.md) defines the fields, types, metric definitions, and treatment of unfinished work. Raw inputs will be generated CSV files, with SQLite rebuilt by a repeatable loader; no final-project records have been generated yet.
 
 ## 5. Named queries
 
