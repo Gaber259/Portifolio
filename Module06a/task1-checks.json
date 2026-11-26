@@ -1,0 +1,43 @@
+{
+  "run_utc": "2026-11-26T07:46:39.115755+00:00",
+  "checks_passed": 11,
+  "checks": [
+    "Build evidence matches the current preparation script.",
+    "Module 5 supplies 200,000 original rows.",
+    "The history database passes SQLite quick_check.",
+    "All 2,000,000 rows match Python date arithmetic and original field values, including multiplicity.",
+    "The UTF-8 CSV has the required seven-column header.",
+    "All 200,000 CSV rows match the original source, including umlauts.",
+    "The recorded CSV checksum matches the exported file.",
+    "A repeat run refuses existing outputs and preserves all three files.",
+    "91-day shifts leave nine one-day gaps; 90-day shifts cover consecutive days.",
+    "The 90-day option creates the expected dates in a disposable fixture.",
+    "Module 5 database bytes remain unchanged during verification."
+  ],
+  "source_database_sha256": "915fcff1a0a7128531526c2d57eb9d471c14031d495abd96914770e1fe946305",
+  "date_shift_experiments": [
+    {
+      "days_per_copy": 91,
+      "rows": 2000000,
+      "min_date": "2026-01-01",
+      "max_date": "2028-06-27",
+      "distinct_dates": 900,
+      "missing_days_inside_range": 9
+    },
+    {
+      "days_per_copy": 90,
+      "rows": 2000000,
+      "min_date": "2026-01-01",
+      "max_date": "2028-06-18",
+      "distinct_dates": 900,
+      "missing_days_inside_range": 0
+    }
+  ],
+  "sqlite_month_examples": {
+    "2026-01-31 plus 1 month": "2026-03-03",
+    "2026-01-31 plus 91 days": "2026-05-02",
+    "2026-01-01 plus 1 month": "2026-02-01",
+    "2026-02-01 plus 1 month": "2026-03-01"
+  },
+  "verification_script_sha256": "43b0f3e084621dc532ad7264f73bbb8c37159d05693fffc2c88316a734032059"
+}

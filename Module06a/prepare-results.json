@@ -1,0 +1,31 @@
+{
+  "run_utc": "2026-11-26T07:45:11.182052+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "copies": 10,
+  "days_per_copy": 91,
+  "job_id_offset": 1000000,
+  "source": {
+    "table": "report_jobpart",
+    "rows": 200000,
+    "min_date": "2026-01-01",
+    "max_date": "2026-03-31",
+    "price_total_cents": 210000000,
+    "ordered_rows_sha256": "fd5d96d4a5d491e4205ef39d15c442cee479483dedd86e33b2c84a511078ba75"
+  },
+  "history": {
+    "table": "report_history",
+    "rows": 2000000,
+    "min_date": "2026-01-01",
+    "max_date": "2028-06-27",
+    "price_total_cents": 2100000000,
+    "bytes": 112685056
+  },
+  "csv": {
+    "rows": 200000,
+    "encoding": "utf-8",
+    "bytes": 10805002,
+    "sha256": "c788fa7ec99e93780acda949b6585ed911b0076a77121643578eb1c625b7e548"
+  },
+  "prepare_sha256": "878ad80e1b342016345869e5b3d7b73e9721ca69d22f2e28f7dbb5b60d13ef87"
+}
