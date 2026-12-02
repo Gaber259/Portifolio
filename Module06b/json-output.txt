@@ -1,0 +1,13 @@
+JSON expression-index experiment: 1,000 devices
+Both queries match all 334 Fanuc names from Python.
+
+indexed_extract
+SELECT name FROM device WHERE json_extract(meta, '$.vendor') = ?
+3 | 0 | 61 | SEARCH device USING INDEX ix_device_vendor (<expr>=?)
+
+shorthand_scan
+SELECT name FROM device WHERE meta ->> 'vendor' = ?
+2 | 0 | 216 | SCAN device
+
+13 checks passed.
+json_valid accepts JSON syntax, including scalar 42; it does not enforce an object schema.

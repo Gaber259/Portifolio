@@ -5,7 +5,7 @@ This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teach
 | Work | Status | Evidence |
 | --- | --- | --- |
 | Task 1 — boundary | Complete using local fallback | [Script](concurrency.py) · [Results](concurrency-results.json) |
-| Task 2 — shape | Next | |
+| Task 2 — shape | Complete; publication authorized | [Script](json_bench.py) · [Plans](json-output.txt) · [13 checks](json-results.json) |
 | Homework — key-value benchmark | Pending | |
 | Task 3 — decision | Pending | |
 | Homework — project ticket and reflection | Pending | |
@@ -25,3 +25,13 @@ Three observations:
 3. **Added remote failure mode:** a server-process failure or network outage can prevent all remote clients from reaching the database even while their applications remain running. That is a reasoned difference, not an outage observed in this fallback. Local files can still fail through local storage or process problems.
 
 The SQL counter update is portable, but connection setup and DDL are not identical: PostgreSQL does not accept SQLite STRICT/PRAGMA, and an INTEGER PRIMARY KEY alone is not an auto-increment declaration there. No shared-server tables or credentials were changed.
+
+## Task 2 — JSON and the session-state choice
+
+Run `python -X utf8 Module06b/json_bench.py`. It builds a disposable in-memory fixture with 1,000 devices and writes the two result files. Both vendor queries return exactly the 334 Fanuc names expected from the Python source objects. `json_extract(meta, '$.vendor')` uses `ix_device_vendor`; `meta ->> 'vendor'` scans the table. The index is attached to the expression used when it was created, so the different shorthand expression does not match it even though these queries return the same values. [SQLite expression indexes](https://www.sqlite.org/expridx.html).
+
+The examples also extract firmware scalars, turn the first object's fields into rows with json_each, and add a calibration field without ALTER TABLE. An indexed vendor change updates the matching result correctly. The tests reject malformed JSON and SQL NULL, but demonstrate that valid JSON scalar `42` still passes the baseline constraint. Missing calibration returns SQL NULL. If the application requires an object, specific keys, or text-valued vendor names, those rules need additional checks and ingestion validation; json_valid only promises valid JSON syntax. [SQLite JSON functions](https://www.sqlite.org/json1.html).
+
+**Shape choice:** use relational columns for stable keys, sites, and relationships; keep evolving vendor attributes in a validated JSON column next to the machine. Document expected keys and index only frequently queried expressions. Session state is different: its main access is one key to one value. A key-value interface is sufficient for that access pattern, but SQLite can implement it with a primary-key table while retaining transactions and SQL. The homework benchmark will compare that choice with shelve before the final decision record.
+
+The gain from JSON is flexible optional fields without a table migration. The cost is explicit validation of shape and value types, expression-specific indexes, and more care when querying or joining extracted values. A key-value store offers simple keyed access but does not itself provide relational joins or SQL-wide queries. No separate document service was installed.

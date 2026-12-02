@@ -1,0 +1,106 @@
+{
+  "run_utc": "2026-12-02T22:40:18.223897+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "device_rows": 1000,
+  "fanuc_rows": 334,
+  "queries": {
+    "indexed_extract": "SELECT name FROM device WHERE json_extract(meta, '$.vendor') = ?",
+    "shorthand_scan": "SELECT name FROM device WHERE meta ->> 'vendor' = ?"
+  },
+  "plans": {
+    "indexed_extract": [
+      [
+        3,
+        0,
+        61,
+        "SEARCH device USING INDEX ix_device_vendor (<expr>=?)"
+      ]
+    ],
+    "shorthand_scan": [
+      [
+        2,
+        0,
+        216,
+        "SCAN device"
+      ]
+    ]
+  },
+  "path_sample": [
+    [
+      "cnc-01",
+      "Siemens"
+    ],
+    [
+      "cnc-02",
+      "Fanuc"
+    ],
+    [
+      "molder-07",
+      "Arburg"
+    ],
+    [
+      "device-0004",
+      "Fanuc"
+    ],
+    [
+      "device-0005",
+      "Arburg"
+    ]
+  ],
+  "firmware_sample": [
+    [
+      "cnc-01",
+      "4.2"
+    ],
+    [
+      "cnc-02",
+      "3.9"
+    ],
+    [
+      "molder-07",
+      "8.1"
+    ],
+    [
+      "device-0004",
+      "4.4"
+    ],
+    [
+      "device-0005",
+      "0.5"
+    ]
+  ],
+  "json_each": [
+    [
+      "vendor",
+      "Siemens"
+    ],
+    [
+      "firmware",
+      "4.2"
+    ],
+    [
+      "calibrated",
+      "2026-01-10"
+    ]
+  ],
+  "rejected_inputs": {
+    "malformed": "CHECK constraint failed: json_valid(meta)",
+    "null": "NOT NULL constraint failed: device.meta"
+  },
+  "checks": {
+    "indexed_extract_matches_python": true,
+    "shorthand_scan_matches_python": true,
+    "extract_uses_index": true,
+    "shorthand_scans": true,
+    "json_each_reconstructs_object": true,
+    "scalar_firmware_matches": true,
+    "missing_path_is_sql_null": true,
+    "malformed_rejected": true,
+    "null_rejected": true,
+    "valid_json_scalar_is_allowed_by_baseline": true,
+    "new_field_without_ddl": true,
+    "expression_index_tracks_changed_document": true,
+    "fixture_restored": true
+  }
+}
