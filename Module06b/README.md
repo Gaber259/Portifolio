@@ -7,14 +7,14 @@ This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teach
 | Task 1 — boundary | Complete using local fallback | [Script](concurrency.py) · [Results](concurrency-results.json) |
 | Task 2 — shape | Complete; publication authorized | [Script](json_bench.py) · [Plans](json-output.txt) · [13 checks](json-results.json) |
 | Homework — key-value benchmark | Complete; publication authorized | [Script](kv_compare.py) · [Four timings](kv-results.md) · [Samples](kv-results.json) |
-| Task 3 — decision | Pending | |
+| Task 3 — decision | Record and self-review complete; live pod exchange pending | [Decision](decision.md) · [Defence notes](#task-3--decision-and-defence) |
 | Homework — project ticket and reflection | Pending | |
 
 ## Task 1 — two writers and the boundary
 
 Run `python -X utf8 Module06b/concurrency.py`. The script uses two independent SQLite connections to a temporary on-disk database and replaces only its JSON result file. It does not modify existing portfolio databases.
 
-Connection A begins an IMMEDIATE transaction and increments the counter. Connection B still reads the committed value zero, then its attempted write waits for the configured 100 ms timeout and fails with `database is locked`. After A commits, B retries its atomic increment and the counter becomes two. A rollback leaves the prior committed value intact, and a normal close/reopen preserves it. This tests isolation and persistence across a normal reopen, not power-loss recovery. [SQLite isolation](https://www.sqlite.org/isolation.html).
+Connection A begins an IMMEDIATE transaction and increments the counter. Connection B still reads the committed value zero, then its attempted write waits and fails with `database is locked`: the timeout was configured as 100 ms and elapsed time was 163.683 ms in this run. After A commits, B retries its atomic increment and the counter becomes two. A rollback leaves the prior committed value intact, and a normal close/reopen preserves it. This tests isolation and persistence across a normal reopen, not power-loss recovery. [SQLite isolation](https://www.sqlite.org/isolation.html).
 
 A separate application-level race has both connections read zero outside a transaction and then each write the previously calculated value one. The final counter is one, even though both writes succeed. Replacing that stale read-modify-write with `SET parts_produced = parts_produced + 1` produces two. Serializing writes does not repair stale decisions made earlier in application code.
 
@@ -50,3 +50,26 @@ The exact medians and ranges are in [the results](kv-results.md). SQLite was fas
 I would ship the SQLite session table for this local dashboard: it keeps transactions and queries in the existing operational store, and the measured read cost does not establish a need for a second access layer. The accepted trade-off is slower measured keyed reads than shelve in this run. A read-heavy workload with a strict latency target should be tested separately before settling the choice. Session expiry and authentication are not implemented by this benchmark.
 
 SQLite can filter, join, and aggregate across sessions in SQL; shelve offers a dictionary API and requires application iteration for that analysis. The current fixture stores only strings and has no event timestamp, so a question such as 'which city filters were used last week?' would additionally require timestamped history and structured filter fields. A fast lookup alone cannot answer data that was never recorded.
+
+## Task 3 — decision and defence
+
+The [one-page decision record](decision.md) fills all four required workloads with actual course evidence. The report row uses our measurements, not the course's example 100x ratio. The session row already uses the completed homework, not reference figures.
+
+Prepared self-review answers for the pod defence:
+
+- **Which row has no measurement?** Every required row cites a measurement or executed observation. Crash durability, live shared-server access, and scheduled refresh are not tested deployments and are labelled accordingly.
+- **Where is data duplicated, and who updates it?** Parquet duplicates historical SQLite data. The proposed reporting maintainer owns an after-shift snapshot and validation; the application must display its age. The owner role and schedule are proposals.
+- **What if two people write at once?** The fallback's second writer received SQLITE_BUSY. Short transactions and bounded retry handle contention; atomic increments avoid the demonstrated stale-read overwrite. Server transactions also require correct application logic; no PostgreSQL result is claimed.
+- **Why a database rather than spreadsheets?** The demonstrated constraints reject invalid input, transactions roll back a failed batch, replay keys prevent duplicate readings, and indexed queries preserve relationships and retrieve shared state. Independent copied spreadsheets do not provide this implemented transaction and constraint behaviour.
+
+**Recorded refinement after measurement:** the session choice is now a SQLite table, rather than choosing shelve simply because the access pattern is key-value. The write/read timings and the discovery that shelve itself uses SQLite here justify keeping the existing operational store while explicitly accepting slower measured reads. This is a technical self-review change, not feedback attributed to another pod.
+
+**Live defence still pending:** exchange the record with a neighbouring pod, record their actual question, and note the agreed change or the reason for retaining the choice. No meeting, presentation, or peer response is invented. The written record and preparation are complete.
+
+## ACID, BASE, and CAP in these experiments
+
+ACID means atomicity, consistency, isolation, and durability. The rollback test demonstrates all-or-nothing work; constraints enforce declared consistency rules; separate connections do not see the uncommitted increment. Normal reopen confirms stored data but is not a power-loss test. SQLite's journaling supports crash recovery under its documented filesystem and durability assumptions; being local alone does not make an arbitrary store ACID. [SQLite atomic commit](https://www.sqlite.org/atomiccommit.html).
+
+BASE means basically available, soft state, and eventual consistency: a distributed design can accept temporarily differing copies under an explicit convergence model. None of the local tests implemented such a distributed service. A periodically refreshed report can be stale, but that alone does not demonstrate a BASE system.
+
+CAP concerns a distributed read/write system during a network partition: it cannot guarantee both linearizable consistency and availability for every request at non-failing nodes. It is not simply 'pick any two' during normal operation. Our two-connection file lock is local contention, not a network partition, and a refused write is not evidence that SQLite has been classified as a distributed CP system. [Gilbert and Lynch's CAP proof](https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf).

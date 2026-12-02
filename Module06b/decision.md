@@ -1,0 +1,14 @@
+# Task 3 — Kortmann storage decision
+
+**Decision, 2 December 2026:** keep operational state together in SQLite; use a maintained Parquet copy with DuckDB for broad historical reporting. These are local coursework measurements on synthetic data, not production service-level guarantees.
+
+| Workload | Engine / shape | Why and evidence | Cost accepted | If stale or missing |
+| --- | --- | --- | --- | --- |
+| Month-end history report | Parquet + DuckDB | Monthly median **2,831.919 → 188.032 ms** over 2M job-part rows, with matching results; Snappy file **2,324,600 bytes**. [6a benchmark](../Module06a/race-results.md) | Proposed after-shift snapshot export, validation, ownership, and a known delay. ZSTD saves 40.46% storage; no read-speed claim. | Show snapshot time and stale warning; retain last valid copy and rebuild. Do not treat yesterday's report as live output. |
+| Sensor/job ingestion every 30 seconds | SQLite relational tables | Module 4 replay stayed at **six readings after both imports**; an invalid batch rolled back. [Ingestion evidence](../Module04/ingestion-results.txt) | One writer at a time; short transactions, bounded retries, constraints, backups, and device replay policy. Crash durability needs appropriate settings and storage; not fault-tested here. | Missing unbuffered events cannot be reconstructed reliably; preserve source events for replay. |
+| Evolving vendor metadata | SQLite JSON beside machine records | **334 matching Fanuc devices**; json_extract uses the expression index while shorthand scans. [Plans](json-output.txt) | Validate document shape/types and use matching expressions; index maintenance adds work. | Missing calibration/firmware data can mislead maintenance; retain explicit unknown values and update provenance. |
+| Dashboard session state | SQLite primary-key table | 20k batched sets **115.0 ms**, gets **1,951.9 ms**; shelve sets **36,150.3 ms**, gets **231.9 ms**. [Benchmark](kv-results.md) | Accept slower measured reads for one operational store and transactions. shelve uses SQLite internally here; APIs/defaults differ. | Restore defaults or re-authenticate when appropriate; implement expiry and avoid treating absent session state as authorization. |
+
+**If only one engine is allowed, choose SQLite.** It covers the operational constraints, JSON, and keyed access; historical aggregation becomes the first measured pressure point at roughly 2.8 seconds for this monthly query, not a proven production failure.
+
+The local concurrency fallback observed a blocked second writer and a successful retry; PostgreSQL/network behaviour was not measured. Evaluate a server when shared-network access or measured contention requires it. Proposed refresh and session policies are not deployed services. [Self-review and pending pod defence](README.md#task-3--decision-and-defence).
