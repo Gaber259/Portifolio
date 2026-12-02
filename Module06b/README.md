@@ -1,0 +1,27 @@
+# Module 6b — Polyglot Persistence and the Decision
+
+This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md). Each task is implemented and published separately. The shared-class credentials and an instructor-led outage are unavailable in this workspace, so Task 1 uses the assignment's SQLite fallback; it does not claim a PostgreSQL experiment.
+
+| Work | Status | Evidence |
+| --- | --- | --- |
+| Task 1 — boundary | Complete using local fallback | [Script](concurrency.py) · [Results](concurrency-results.json) |
+| Task 2 — shape | Next | |
+| Homework — key-value benchmark | Pending | |
+| Task 3 — decision | Pending | |
+| Homework — project ticket and reflection | Pending | |
+
+## Task 1 — two writers and the boundary
+
+Run `python -X utf8 Module06b/concurrency.py`. The script uses two independent SQLite connections to a temporary on-disk database and replaces only its JSON result file. It does not modify existing portfolio databases.
+
+Connection A begins an IMMEDIATE transaction and increments the counter. Connection B still reads the committed value zero, then its attempted write waits for the configured 100 ms timeout and fails with `database is locked`. After A commits, B retries its atomic increment and the counter becomes two. A rollback leaves the prior committed value intact, and a normal close/reopen preserves it. This tests isolation and persistence across a normal reopen, not power-loss recovery. [SQLite isolation](https://www.sqlite.org/isolation.html).
+
+A separate application-level race has both connections read zero outside a transaction and then each write the previously calculated value one. The final counter is one, even though both writes succeed. Replacing that stale read-modify-write with `SET parts_produced = parts_produced + 1` produces two. Serializing writes does not repair stale decisions made earlier in application code.
+
+Three observations:
+
+1. **Easier:** both local connections use one committed state, so they do not have to reconcile two separate files. A shared server can extend central access to network clients, but that benefit was not measured here.
+2. **Harder:** overlapping writers need transaction boundaries, bounded waiting, and a retry or error policy. The second local writer did not proceed while the first held its transaction.
+3. **Added remote failure mode:** a server-process failure or network outage can prevent all remote clients from reaching the database even while their applications remain running. That is a reasoned difference, not an outage observed in this fallback. Local files can still fail through local storage or process problems.
+
+The SQL counter update is portable, but connection setup and DDL are not identical: PostgreSQL does not accept SQLite STRICT/PRAGMA, and an INTEGER PRIMARY KEY alone is not an auto-increment declaration there. No shared-server tables or credentials were changed.

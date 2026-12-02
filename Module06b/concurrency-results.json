@@ -1,0 +1,20 @@
+{
+  "run_utc": "2026-12-02T22:39:33.296643+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "journal_mode": "DELETE",
+  "busy_timeout_ms": 100,
+  "observed_wait_ms": 163.68279996095225,
+  "second_writer_error": "database is locked",
+  "checks": {
+    "explicit_insert_visible_to_other_connection": true,
+    "reader_does_not_see_uncommitted_increment": true,
+    "second_writer_busy": true,
+    "retry_after_commit_preserves_both_increments": true,
+    "rollback_preserves_committed_value": true,
+    "stale_application_read_modify_write_loses_increment": true,
+    "two_atomic_increments_produce_two": true,
+    "committed_value_survives_normal_reopen": true
+  },
+  "scope": "Two connections to one disposable local file. Controlled overlapping transactions, not two browser clients. No PostgreSQL access, server outage, or power-loss test was performed."
+}

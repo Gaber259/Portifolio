@@ -6,3 +6,4 @@
 *.parquet
 .env
 __pycache__/
+Module06b/sessions*
