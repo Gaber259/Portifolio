@@ -17,7 +17,7 @@ My focus is to understand how databases work and how SQL can be used in practica
 | 3 | LLM-assisted SQL, query plans, index benchmarks, and parameter binding | [Module 3](Module03/README.md) · [Report](Module03/report.md) | [Reflection 3](Reflections/ref03.md) |
 | 4 | Data integrity, constraints, replay-safe ingestion, triggers, and access control | [Module 4](Module04/README.md) · [Report](Module04/report.md) | [Reflection 4](Reflections/ref04.md) |
 | 5 | Functional dependencies, normalization, reporting caches, and measured trade-offs | [Module 5](Module05/README.md) · [Report](Module05/report.md) | [Reflection 5](Reflections/ref05.md) |
-| 6a | Analytical reporting with DuckDB — Tasks 1–3 complete and reviewed | [Module 6a](Module06a/README.md) | Pending remaining tasks |
+| 6a | Analytical reporting with DuckDB — Tasks 1–4 complete and reviewed | [Module 6a](Module06a/README.md) | Pending remaining tasks |
 
 ## Task pod and teammates
 

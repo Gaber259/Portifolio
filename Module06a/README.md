@@ -7,7 +7,7 @@ This module follows the [DuckDB studio](https://github.com/iotempire/iotempire-t
 | 1 — Build the history | Complete and reviewed | [Notes](duckdb-notes.md) · [Preparation script](prepare.py) · [Build results](prepare-results.json) · [11 checks](task1-checks.json) |
 | 2 — Convert to Parquet | Complete and verified | [Conversion script](to_parquet.py) · [Matching contents and file sizes](parquet-results.json) · [Notes](duckdb-notes.md#task-2--convert-to-parquet) |
 | 3 — Compare query performance | Complete and reviewed | [Benchmark](race.py) · [Timings and correctness](race-results.md) · [Raw results](race-results.json) |
-| 4 — Inspect the plans | Not started | |
+| 4 — Inspect the plans | Complete and reviewed | [Explanation](plan-notes.md) · [Script](plan.py) · [DuckDB plans](duckdb-plans.txt) · [SQLite plans](sqlite-plans.txt) · [Raw profiles](plan-results.json) |
 | 5 — Measure inserts and lookups | Not started | |
 | 6 — Write the recommendation | Not started | |
 
@@ -58,4 +58,16 @@ The benchmark runs the dashboard and monthly reports over the 2,000,000-row inpu
 
 SQLite/DuckDB medians were 2,447.334/62.108 ms for the dashboard and 2,831.919/188.032 ms for the monthly report. These compare warm SQLite database reads with DuckDB reading compressed Parquet, excluding preparation and conversion. The monthly SQL uses each engine's correct date-function argument order and counts job-part rows. See [the full measurements and limitations](race-results.md).
 
-Rerunning replaces the two benchmark result files. Task 3 was reviewed and approved for publication on 2 December 2026; Task 4 is next.
+Rerunning replaces the two benchmark result files. Task 3 was reviewed and published on 2 December 2026 as `37473fe`.
+
+## Task 4
+
+```powershell
+python -X utf8 Module06a/plan.py
+```
+
+The script captures SQLite access plans and DuckDB EXPLAIN ANALYZE output for both Task 3 queries, then profiles SELECT * to demonstrate the change from selected columns to all seven. It verifies the reporting results against Task 3 hashes and checks that the inputs and existing benchmark evidence remain unchanged.
+
+The dashboard's largest measured DuckDB operator was hash grouping (40.570 ms); the monthly report's was the projection computing the month (108.969 ms). Both scanned all 2,000,000 rows. See [the explanation and limitations](plan-notes.md). Text and JSON profiles come from separate executions; rerunning replaces the three generated plan files and requires reviewing the recorded timings in the notes. The parser targets DuckDB 2.0's JSON profile format.
+
+Task 4 was reviewed and approved for publication on 2 December 2026. Task 5, measuring inserts and lookups, is next.

@@ -1,0 +1,14 @@
+--- dashboard ---
+SELECT machine_id, site, technician, SUM(part_price) AS cost
+            FROM report_history WHERE done_on >= ? GROUP BY machine_id, site, technician
+Parameters: ['2026-01-01']
+6 | 0 | 216 | SCAN report_history
+10 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY
+
+--- monthly ---
+SELECT strftime('%Y-%m', done_on) AS month, machine_id,
+            COUNT(*) AS job_part_rows, SUM(part_price) AS cost
+            FROM report_history GROUP BY month, machine_id ORDER BY month, machine_id
+Parameters: []
+7 | 0 | 216 | SCAN report_history
+9 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY

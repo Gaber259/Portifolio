@@ -100,4 +100,16 @@ DuckDB reading Parquet was faster for these two broad aggregations. The comparis
 
 The monthly query formats a date for each input row and groups into more result groups. It took longer in both engines, but this experiment does not isolate date-formatting cost from grouping, sorting, and result fetching. A separate date_trunc comparison could investigate that question; it was not run here.
 
-Repeated measurements and medians reduce the influence of occasional slow runs, but do not remove caching effects or background activity. Task 4 will inspect query plans before drawing more detailed conclusions about execution.
+Repeated measurements and medians reduce the influence of occasional slow runs, but do not remove caching effects or background activity. Task 4 below inspects query plans before drawing more detailed conclusions about execution.
+
+## Task 4 — inspect the plans
+
+[The full plan explanation](plan-notes.md) connects the measured operators to Task 3. The exact reporting SQL still returns matching results in both engines, and the source files and benchmark evidence are unchanged.
+
+The DuckDB dashboard scan projects four columns and outputs 2,000,000 rows. HASH_GROUP_BY reduces them to 350 groups and is the largest measured operator at 40.570 ms, compared with 12.717 ms for the scan. The small number of output groups does not mean grouping is cheap: every input row contributes to an aggregate.
+
+The monthly scan projects three columns. Its largest operator is the projection calculating the month for 2,000,000 rows, at 108.969 ms. Grouping produces 1,500 rows at 47.099 ms; the final sort takes 0.226 ms. These are individual JSON-profile observations, not repeated benchmark medians.
+
+SQLite shows SCAN report_history and USE TEMP B-TREE FOR GROUP BY for both queries, with no operator timings. The SELECT * experiment confirms the prediction that all seven columns are projected while the scan still outputs two million rows. All three DuckDB scans visit all 17 Parquet row groups.
+
+The useful distinction is between a chosen access strategy and measured execution. Both help explain the earlier timing gap, but neither proves that DuckDB will win individual writes or selective lookups. Those are the next task. The notes include points for discussion without claiming that a pod discussion has already happened.

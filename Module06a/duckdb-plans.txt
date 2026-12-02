@@ -1,0 +1,78 @@
+--- dashboard ---
+SELECT machine_id, site, technician, SUM(part_price) AS cost
+            FROM read_parquet(?) WHERE done_on >= ? GROUP BY machine_id, site, technician
+Parameters: ['C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet', '2026-01-01']
+╭─ Summary ───────────╮
+│ Total Time: 0.0459s │
+│ Data Read: 181.1 kB │
+╰─────────────────────╯
+╭─ Hash Group By ─────────────────────────────────────────╮
+│ Groups: #0, #1, #2                                      │
+│ Aggregates: sum(#3)                                     │
+│ 350 rows                                         30.0ms │
+╰────────────────────────────┒┎───────────────────────────╯
+╭─ Projection ───────────────┚┖───────────────────────────╮
+│ Projections: machine_id, site, technician, part_price   │
+│ 2,000,000 rows                                      0µs │
+╰────────────────────────────┒┎───────────────────────────╯
+╭─ Table Scan ───────────────┚┖───────────────────────────╮
+│ Function: READ_PARQUET                                  │
+│ Projections: machine_id, site, technician, part_price   │
+│ Total Files Read: 1                                     │
+│ Filename(s):                                            │
+│ C:\Users\2B\Portifolio\Module06a\report_history.parquet │
+│ Row Groups Scanned: 17 / 17                             │
+│ 2,000,000 rows                                   10.0ms │
+╰─────────────────────────────────────────────────────────╯
+
+
+--- monthly ---
+SELECT strftime(done_on, '%Y-%m') AS month, machine_id,
+            COUNT(*) AS job_part_rows, SUM(part_price) AS cost
+            FROM read_parquet(?) GROUP BY month, machine_id ORDER BY month, machine_id
+Parameters: ['C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet']
+╭─ Summary ───────────╮
+│ Total Time:  0.184s │
+│ Data Read: 408.3 kB │
+╰─────────────────────╯
+╭─ Order By ──────────────────────────────────────────────╮
+│ Order By: month ASC, machine_id ASC                     │
+│ 1,500 rows                                          0µs │
+╰────────────────────────────┬────────────────────────────╯
+╭─ Hash Group By ────────────┴────────────────────────────╮
+│ Groups: #0, #1                                          │
+│ Aggregates: count_star(), sum(#2)                       │
+│ 1,500 rows                                       50.0ms │
+╰────────────────────────────┒┎───────────────────────────╯
+╭─ Projection ───────────────┚┖───────────────────────────╮
+│ Projections: month, machine_id, part_price              │
+│ 2,000,000 rows                                  120.0ms │
+╰────────────────────────────┒┎───────────────────────────╯
+╭─ Table Scan ───────────────┚┖───────────────────────────╮
+│ Function: READ_PARQUET                                  │
+│ Projections: done_on, machine_id, part_price            │
+│ Total Files Read: 1                                     │
+│ Filename(s):                                            │
+│ C:\Users\2B\Portifolio\Module06a\report_history.parquet │
+│ Row Groups Scanned: 17 / 17                             │
+│ 2,000,000 rows                                   10.0ms │
+╰─────────────────────────────────────────────────────────╯
+
+
+--- select_all ---
+SELECT * FROM read_parquet(?)
+Parameters: ['C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet']
+╭─ Summary ───────────╮
+│ Total Time: 0.0261s │
+│ Data Read:   2.0 MB │
+╰─────────────────────╯
+╭─ Table Scan ────────────────────────────────────────────╮
+│ Function: READ_PARQUET                                  │
+│ Projections: job_id, machine_id, site, technician,      │
+│              part_no, part_price, done_on               │
+│ Total Files Read: 1                                     │
+│ Filename(s):                                            │
+│ C:\Users\2B\Portifolio\Module06a\report_history.parquet │
+│ Row Groups Scanned: 17 / 17                             │
+│ 2,000,000 rows                                   20.0ms │
+╰─────────────────────────────────────────────────────────╯

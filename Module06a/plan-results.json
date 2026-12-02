@@ -1,0 +1,683 @@
+{
+  "run_utc": "2026-12-02T21:29:52.458955+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "duckdb": "2.0.0",
+  "duckdb_threads": 1,
+  "schema_columns": [
+    "job_id",
+    "machine_id",
+    "site",
+    "technician",
+    "part_no",
+    "part_price",
+    "done_on"
+  ],
+  "sqlite_indexes": [],
+  "cases": {
+    "dashboard": {
+      "duckdb_sql": "SELECT machine_id, site, technician, SUM(part_price) AS cost\n            FROM read_parquet(?) WHERE done_on >= ? GROUP BY machine_id, site, technician",
+      "duckdb_parameters": [
+        "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet",
+        "2026-01-01"
+      ],
+      "sqlite_sql": "SELECT machine_id, site, technician, SUM(part_price) AS cost\n            FROM report_history WHERE done_on >= ? GROUP BY machine_id, site, technician",
+      "sqlite_parameters": [
+        "2026-01-01"
+      ],
+      "sqlite_plan": [
+        [
+          6,
+          0,
+          216,
+          "SCAN report_history"
+        ],
+        [
+          10,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "verified_result_sha256": {
+        "sqlite": "09cb58c704d2775b976dc1ca03daad17738ded0fff9e23d6626f91c63122fc5f",
+        "duckdb": "09cb58c704d2775b976dc1ca03daad17738ded0fff9e23d6626f91c63122fc5f"
+      },
+      "duckdb_profile": {
+        "io": {
+          "total_bytes_read": 181161,
+          "total_bytes_written": 0
+        },
+        "operator": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "timing": 0.0,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+              {
+                "extra_info": {},
+                "intermediate_rows": 0,
+                "intermediate_size_bytes": 0,
+                "timing": 1e-07,
+                "type": "EXPLAIN_ANALYZE",
+                "children": [
+                  {
+                    "extra_info": {
+                      "Groups": [
+                        "#0",
+                        "#1",
+                        "#2"
+                      ],
+                      "Aggregates": "sum(#3)",
+                      "Estimated Cardinality": "1999944"
+                    },
+                    "intermediate_rows": 350,
+                    "intermediate_size_bytes": 19600,
+                    "timing": 0.04056989999999996,
+                    "type": "HASH_GROUP_BY",
+                    "children": [
+                      {
+                        "extra_info": {
+                          "Projections": [
+                            "machine_id",
+                            "site",
+                            "technician",
+                            "part_price"
+                          ],
+                          "Estimated Cardinality": "2000000"
+                        },
+                        "intermediate_rows": 2000000,
+                        "intermediate_size_bytes": 112000000,
+                        "timing": 0.00023760000000000233,
+                        "type": "PROJECTION",
+                        "children": [
+                          {
+                            "extra_info": {
+                              "Function": "READ_PARQUET",
+                              "Projections": [
+                                "machine_id",
+                                "site",
+                                "technician",
+                                "part_price"
+                              ],
+                              "Estimated Cardinality": "2000000",
+                              "Total Files Read": "1",
+                              "Filename(s)": "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+                            },
+                            "intermediate_rows": 2000000,
+                            "intermediate_size_bytes": 112000000,
+                            "row_groups_scanned": 17,
+                            "rows_scanned": 2000000,
+                            "timing": 0.012716999999999994,
+                            "total_row_groups_to_scan": 17,
+                            "type": "TABLE_SCAN"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "optimizer": {
+          "aggregate_function_rewriter": 6.4e-06,
+          "aggregate_reuse": 3.9e-06,
+          "build_side_probe_side": 1.5e-06,
+          "column_lifetime": 4.6e-06,
+          "common_aggregate": 1.4e-06,
+          "common_subexpressions": 1.8e-06,
+          "common_subplan": 8.3e-06,
+          "cte_filter_pusher": 7e-07,
+          "cte_inlining": 4e-07,
+          "deliminator": 8e-07,
+          "duplicate_groups": 3.8e-06,
+          "empty_result_pullup": 4e-07,
+          "expression_rewriter": 3.79e-05,
+          "filter_pullup": 1.1e-06,
+          "filter_pushdown": 2.59e-05,
+          "grouping_sets": 8e-07,
+          "in_clause": 8e-07,
+          "join_elimination": 5.4e-06,
+          "join_filter_pushdown": 5e-07,
+          "join_order": 9.91e-05,
+          "late_materialization": 9e-07,
+          "limit_pushdown": 3e-07,
+          "outer_join_simplification": 5.9e-06,
+          "partial_aggregate_pushdown": 1.8e-06,
+          "partitioned_execution": 4e-07,
+          "projection_placement": 2.6e-06,
+          "projection_pullup": 2e-06,
+          "redundant_order_keys": 2.5e-06,
+          "regex_range": 4e-07,
+          "reorder_filter": 5e-07,
+          "row_group_pruner": 5e-07,
+          "row_number_rewriter": 4e-07,
+          "sampling_pushdown": 3e-07,
+          "scalar_fn_pushdown": 1.5e-06,
+          "statistics_propagation": 6.04e-05,
+          "top_n": 3e-07,
+          "top_n_window_elimination": 2.1e-06,
+          "total_time": 0.0003956,
+          "type_pushdown": 2.9e-06,
+          "unnest_rewriter": 8e-07,
+          "unused_columns": 2.61e-05,
+          "window_self_join": 4e-07
+        },
+        "physical_planner": {
+          "column_binding": 2.8e-06,
+          "create_plan": 1.79e-05,
+          "resolve_types": 4e-07,
+          "total_time": 2.66e-05
+        },
+        "planner": {
+          "binding_time": 0.0007139,
+          "total_time": 0.000795
+        },
+        "query": {
+          "cpu_time": 0.05352459999999996,
+          "sql": "EXPLAIN (ANALYZE, FORMAT JSON) SELECT machine_id, site, technician, SUM(part_price) AS cost\n            FROM read_parquet(?) WHERE done_on >= ? GROUP BY machine_id, site, technician",
+          "total_intermediate_rows": 4000350,
+          "total_intermediate_size_bytes": 224019600,
+          "total_row_groups_scanned": 17,
+          "total_row_groups_to_scan": 17,
+          "total_rows_scanned": 2000000,
+          "total_time": 0.0564307
+        },
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 2846830,
+          "peak_streaming_buffer_size": 0,
+          "peak_temp_dir_size": 0,
+          "total_memory_allocated": 262144
+        }
+      },
+      "projected_columns": [
+        "machine_id",
+        "site",
+        "technician",
+        "part_price"
+      ],
+      "dominant_operator": "HASH_GROUP_BY",
+      "dominant_operator_ms": 40.569899999999954,
+      "operators": [
+        {
+          "type": "HASH_GROUP_BY",
+          "output_rows": 350,
+          "time_ms": 40.569899999999954,
+          "details": {
+            "Groups": [
+              "#0",
+              "#1",
+              "#2"
+            ],
+            "Aggregates": "sum(#3)",
+            "Estimated Cardinality": "1999944"
+          }
+        },
+        {
+          "type": "PROJECTION",
+          "output_rows": 2000000,
+          "time_ms": 0.23760000000000234,
+          "details": {
+            "Projections": [
+              "machine_id",
+              "site",
+              "technician",
+              "part_price"
+            ],
+            "Estimated Cardinality": "2000000"
+          }
+        },
+        {
+          "type": "TABLE_SCAN",
+          "output_rows": 2000000,
+          "time_ms": 12.716999999999993,
+          "details": {
+            "Function": "READ_PARQUET",
+            "Projections": [
+              "machine_id",
+              "site",
+              "technician",
+              "part_price"
+            ],
+            "Estimated Cardinality": "2000000",
+            "Total Files Read": "1",
+            "Filename(s)": "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+          }
+        }
+      ]
+    },
+    "monthly": {
+      "duckdb_sql": "SELECT strftime(done_on, '%Y-%m') AS month, machine_id,\n            COUNT(*) AS job_part_rows, SUM(part_price) AS cost\n            FROM read_parquet(?) GROUP BY month, machine_id ORDER BY month, machine_id",
+      "duckdb_parameters": [
+        "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+      ],
+      "sqlite_sql": "SELECT strftime('%Y-%m', done_on) AS month, machine_id,\n            COUNT(*) AS job_part_rows, SUM(part_price) AS cost\n            FROM report_history GROUP BY month, machine_id ORDER BY month, machine_id",
+      "sqlite_parameters": [],
+      "sqlite_plan": [
+        [
+          7,
+          0,
+          216,
+          "SCAN report_history"
+        ],
+        [
+          9,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "verified_result_sha256": {
+        "sqlite": "4d478ed30dcb66626910ae4bda35feddbb4ea5e656aaefcd2f6fd73b91bd74a0",
+        "duckdb": "4d478ed30dcb66626910ae4bda35feddbb4ea5e656aaefcd2f6fd73b91bd74a0"
+      },
+      "duckdb_profile": {
+        "io": {
+          "total_bytes_read": 408310,
+          "total_bytes_written": 0
+        },
+        "operator": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "timing": 0.0,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+              {
+                "extra_info": {},
+                "intermediate_rows": 0,
+                "intermediate_size_bytes": 0,
+                "timing": 2e-07,
+                "type": "EXPLAIN_ANALYZE",
+                "children": [
+                  {
+                    "extra_info": {
+                      "Order By": [
+                        "month ASC",
+                        "machine_id ASC"
+                      ],
+                      "Estimated Cardinality": "1264241"
+                    },
+                    "intermediate_rows": 1500,
+                    "intermediate_size_bytes": 72000,
+                    "timing": 0.0002256,
+                    "type": "ORDER_BY",
+                    "children": [
+                      {
+                        "extra_info": {
+                          "Groups": [
+                            "#0",
+                            "#1"
+                          ],
+                          "Aggregates": [
+                            "count_star()",
+                            "sum(#2)"
+                          ],
+                          "Estimated Cardinality": "1264241"
+                        },
+                        "intermediate_rows": 1500,
+                        "intermediate_size_bytes": 72000,
+                        "timing": 0.047099199999999966,
+                        "type": "HASH_GROUP_BY",
+                        "children": [
+                          {
+                            "extra_info": {
+                              "Projections": [
+                                "month",
+                                "machine_id",
+                                "part_price"
+                              ],
+                              "Estimated Cardinality": "2000000"
+                            },
+                            "intermediate_rows": 2000000,
+                            "intermediate_size_bytes": 80000000,
+                            "timing": 0.10896939999999984,
+                            "type": "PROJECTION",
+                            "children": [
+                              {
+                                "extra_info": {
+                                  "Function": "READ_PARQUET",
+                                  "Projections": [
+                                    "done_on",
+                                    "machine_id",
+                                    "part_price"
+                                  ],
+                                  "Estimated Cardinality": "2000000",
+                                  "Total Files Read": "1",
+                                  "Filename(s)": "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+                                },
+                                "intermediate_rows": 2000000,
+                                "intermediate_size_bytes": 56117240,
+                                "row_groups_scanned": 17,
+                                "rows_scanned": 2000000,
+                                "timing": 0.010966699999999992,
+                                "total_row_groups_to_scan": 17,
+                                "type": "TABLE_SCAN"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "optimizer": {
+          "aggregate_function_rewriter": 6.8e-06,
+          "aggregate_reuse": 4.2e-06,
+          "build_side_probe_side": 1.7e-06,
+          "column_lifetime": 5.1e-06,
+          "common_aggregate": 1.5e-06,
+          "common_subexpressions": 6.5e-06,
+          "common_subplan": 9.2e-06,
+          "cte_filter_pusher": 9e-07,
+          "cte_inlining": 9e-07,
+          "deliminator": 1e-06,
+          "duplicate_groups": 5.6e-06,
+          "empty_result_pullup": 7e-07,
+          "expression_rewriter": 1.77e-05,
+          "filter_pullup": 1.1e-06,
+          "filter_pushdown": 1.22e-05,
+          "grouping_sets": 9e-07,
+          "in_clause": 7e-07,
+          "join_elimination": 6.1e-06,
+          "join_filter_pushdown": 6e-07,
+          "join_order": 0.0001451,
+          "late_materialization": 7e-07,
+          "limit_pushdown": 5e-07,
+          "outer_join_simplification": 5.9e-06,
+          "partial_aggregate_pushdown": 2e-06,
+          "partitioned_execution": 4e-07,
+          "projection_placement": 2.8e-06,
+          "projection_pullup": 2.6e-06,
+          "redundant_order_keys": 2.9e-06,
+          "regex_range": 6e-07,
+          "reorder_filter": 7e-07,
+          "row_group_pruner": 5e-07,
+          "row_number_rewriter": 3e-07,
+          "sampling_pushdown": 3e-07,
+          "scalar_fn_pushdown": 1.5e-06,
+          "statistics_propagation": 4.87e-05,
+          "top_n": 3e-07,
+          "top_n_window_elimination": 2.5e-06,
+          "total_time": 0.0004372,
+          "type_pushdown": 3.2e-06,
+          "unnest_rewriter": 7e-07,
+          "unused_columns": 1.23e-05,
+          "window_self_join": 9e-07
+        },
+        "physical_planner": {
+          "column_binding": 3.4e-06,
+          "create_plan": 1.98e-05,
+          "resolve_types": 5e-07,
+          "total_time": 2.88e-05
+        },
+        "planner": {
+          "binding_time": 0.000785,
+          "total_time": 0.0008627
+        },
+        "query": {
+          "cpu_time": 0.1672610999999998,
+          "sql": "EXPLAIN (ANALYZE, FORMAT JSON) SELECT strftime(done_on, '%Y-%m') AS month, machine_id,\n            COUNT(*) AS job_part_rows, SUM(part_price) AS cost\n            FROM read_parquet(?) GROUP BY month, machine_id ORDER BY month, machine_id",
+          "total_intermediate_rows": 4003000,
+          "total_intermediate_size_bytes": 136261240,
+          "total_row_groups_scanned": 17,
+          "total_row_groups_to_scan": 17,
+          "total_rows_scanned": 2000000,
+          "total_time": 0.1705663
+        },
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 2933646,
+          "peak_streaming_buffer_size": 0,
+          "peak_temp_dir_size": 0,
+          "total_memory_allocated": 1048576
+        }
+      },
+      "projected_columns": [
+        "done_on",
+        "machine_id",
+        "part_price"
+      ],
+      "dominant_operator": "PROJECTION",
+      "dominant_operator_ms": 108.96939999999984,
+      "operators": [
+        {
+          "type": "ORDER_BY",
+          "output_rows": 1500,
+          "time_ms": 0.2256,
+          "details": {
+            "Order By": [
+              "month ASC",
+              "machine_id ASC"
+            ],
+            "Estimated Cardinality": "1264241"
+          }
+        },
+        {
+          "type": "HASH_GROUP_BY",
+          "output_rows": 1500,
+          "time_ms": 47.09919999999997,
+          "details": {
+            "Groups": [
+              "#0",
+              "#1"
+            ],
+            "Aggregates": [
+              "count_star()",
+              "sum(#2)"
+            ],
+            "Estimated Cardinality": "1264241"
+          }
+        },
+        {
+          "type": "PROJECTION",
+          "output_rows": 2000000,
+          "time_ms": 108.96939999999984,
+          "details": {
+            "Projections": [
+              "month",
+              "machine_id",
+              "part_price"
+            ],
+            "Estimated Cardinality": "2000000"
+          }
+        },
+        {
+          "type": "TABLE_SCAN",
+          "output_rows": 2000000,
+          "time_ms": 10.966699999999992,
+          "details": {
+            "Function": "READ_PARQUET",
+            "Projections": [
+              "done_on",
+              "machine_id",
+              "part_price"
+            ],
+            "Estimated Cardinality": "2000000",
+            "Total Files Read": "1",
+            "Filename(s)": "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+          }
+        }
+      ]
+    },
+    "select_all": {
+      "duckdb_sql": "SELECT * FROM read_parquet(?)",
+      "duckdb_parameters": [
+        "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+      ],
+      "duckdb_profile": {
+        "io": {
+          "total_bytes_read": 2021136,
+          "total_bytes_written": 0
+        },
+        "operator": [
+          {
+            "extra_info": {},
+            "intermediate_rows": 0,
+            "intermediate_size_bytes": 0,
+            "timing": 0.0,
+            "type": "RESULT_COLLECTOR",
+            "children": [
+              {
+                "extra_info": {},
+                "intermediate_rows": 0,
+                "intermediate_size_bytes": 0,
+                "timing": 3.510000000000001e-05,
+                "type": "EXPLAIN_ANALYZE",
+                "children": [
+                  {
+                    "extra_info": {
+                      "Function": "READ_PARQUET",
+                      "Projections": [
+                        "job_id",
+                        "machine_id",
+                        "site",
+                        "technician",
+                        "part_no",
+                        "part_price",
+                        "done_on"
+                      ],
+                      "Estimated Cardinality": "2000000",
+                      "Total Files Read": "1",
+                      "Filename(s)": "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+                    },
+                    "intermediate_rows": 2000000,
+                    "intermediate_size_bytes": 169608656,
+                    "row_groups_scanned": 17,
+                    "rows_scanned": 2000000,
+                    "timing": 0.01993640000000001,
+                    "total_row_groups_to_scan": 17,
+                    "type": "TABLE_SCAN"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "optimizer": {
+          "aggregate_function_rewriter": 6.2e-06,
+          "aggregate_reuse": 3.3e-06,
+          "build_side_probe_side": 1.6e-06,
+          "column_lifetime": 3.8e-06,
+          "common_aggregate": 6e-07,
+          "common_subexpressions": 1.2e-06,
+          "common_subplan": 8.4e-06,
+          "cte_filter_pusher": 1e-06,
+          "cte_inlining": 5e-07,
+          "deliminator": 1e-06,
+          "duplicate_groups": 2.8e-06,
+          "empty_result_pullup": 4e-07,
+          "expression_rewriter": 7e-06,
+          "filter_pullup": 7e-07,
+          "filter_pushdown": 8.1e-06,
+          "grouping_sets": 6e-07,
+          "in_clause": 5e-07,
+          "join_elimination": 2.4e-06,
+          "join_filter_pushdown": 5e-07,
+          "join_order": 0.0001137,
+          "late_materialization": 1e-06,
+          "limit_pushdown": 3e-07,
+          "outer_join_simplification": 5.3e-06,
+          "partial_aggregate_pushdown": 1.6e-06,
+          "partitioned_execution": 4e-07,
+          "projection_placement": 2.7e-06,
+          "projection_pullup": 2.9e-06,
+          "redundant_order_keys": 7e-07,
+          "regex_range": 3e-07,
+          "reorder_filter": 5e-07,
+          "row_group_pruner": 5e-07,
+          "row_number_rewriter": 4e-07,
+          "sampling_pushdown": 3e-07,
+          "scalar_fn_pushdown": 1e-06,
+          "statistics_propagation": 5.55e-05,
+          "top_n": 2e-07,
+          "top_n_window_elimination": 2.3e-06,
+          "total_time": 0.0003299,
+          "type_pushdown": 2.1e-06,
+          "unnest_rewriter": 8e-07,
+          "unused_columns": 1.18e-05,
+          "window_self_join": 6e-07
+        },
+        "physical_planner": {
+          "column_binding": 3.1e-06,
+          "create_plan": 8.9e-06,
+          "resolve_types": 5e-07,
+          "total_time": 1.73e-05
+        },
+        "planner": {
+          "binding_time": 0.0007314,
+          "total_time": 0.0008062
+        },
+        "query": {
+          "cpu_time": 0.01997150000000001,
+          "sql": "EXPLAIN (ANALYZE, FORMAT JSON) SELECT * FROM read_parquet(?)",
+          "total_intermediate_rows": 2000000,
+          "total_intermediate_size_bytes": 169608656,
+          "total_row_groups_scanned": 17,
+          "total_row_groups_to_scan": 17,
+          "total_rows_scanned": 2000000,
+          "total_time": 0.021839
+        },
+        "system": {
+          "blocked_thread_time": 0.0,
+          "peak_buffer_memory": 1119566,
+          "peak_streaming_buffer_size": 0,
+          "peak_temp_dir_size": 0,
+          "total_memory_allocated": 0
+        }
+      },
+      "projected_columns": [
+        "job_id",
+        "machine_id",
+        "site",
+        "technician",
+        "part_no",
+        "part_price",
+        "done_on"
+      ],
+      "dominant_operator": "TABLE_SCAN",
+      "dominant_operator_ms": 19.93640000000001,
+      "operators": [
+        {
+          "type": "TABLE_SCAN",
+          "output_rows": 2000000,
+          "time_ms": 19.93640000000001,
+          "details": {
+            "Function": "READ_PARQUET",
+            "Projections": [
+              "job_id",
+              "machine_id",
+              "site",
+              "technician",
+              "part_no",
+              "part_price",
+              "done_on"
+            ],
+            "Estimated Cardinality": "2000000",
+            "Total Files Read": "1",
+            "Filename(s)": "C:\\Users\\2B\\Portifolio\\Module06a\\report_history.parquet"
+          }
+        }
+      ]
+    }
+  },
+  "protected_file_sha256": {
+    "history.db": "49bd9637800121d33ca8b75439f4c40e92db61cf28e87b63a0c88c220a2a881d",
+    "report_history.parquet": "aeff58a128d83c2ccf47fe75b2ff738ac5d362d6c190438ee2131d3947b46552",
+    "race-results.json": "726f7b45f4cf75d832aa2a188c151e17911b3c79dc01fccdd1a01fe21211cf5c",
+    "race-results.md": "ab1c9da4947b4401218e1dca006cf0cf0307341da860e8247fab21ab7e1ec12c"
+  },
+  "protected_files_unchanged": true,
+  "script_sha256": "7402a2793797665dab1ca3019699d6e39d3298f2ad5334104fffe63e6835b1c0",
+  "method": "Exact Task 3 SQL and parameters; reporting results checked against Task 3 hashes. Text and JSON EXPLAIN ANALYZE are separate executions, not a timing pair or repeated benchmark. SELECT * is executed by EXPLAIN ANALYZE without transferring two million result rows to Python. Interpretation targets the recorded DuckDB 2.0 profile format."
+}
