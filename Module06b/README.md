@@ -8,7 +8,8 @@ This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teach
 | Task 2 — shape | Complete; publication authorized | [Script](json_bench.py) · [Plans](json-output.txt) · [13 checks](json-results.json) |
 | Homework — key-value benchmark | Complete; publication authorized | [Script](kv_compare.py) · [Four timings](kv-results.md) · [Samples](kv-results.json) |
 | Task 3 — decision | Record and self-review complete; live pod exchange pending | [Decision](decision.md) · [Defence notes](#task-3--decision-and-defence) |
-| Homework — project ticket and reflection | Pending | |
+| Homework — project ticket | Complete; publication authorized | [Person, problem, first query, and synthetic source](project-ticket.md) |
+| Homework — reflection | Next | |
 
 ## Task 1 — two writers and the boundary
 
@@ -73,3 +74,7 @@ ACID means atomicity, consistency, isolation, and durability. The rollback test 
 BASE means basically available, soft state, and eventual consistency: a distributed design can accept temporarily differing copies under an explicit convergence model. None of the local tests implemented such a distributed service. A periodically refreshed report can be stale, but that alone does not demonstrate a BASE system.
 
 CAP concerns a distributed read/write system during a network partition: it cannot guarantee both linearizable consistency and availability for every request at non-failing nodes. It is not simply 'pick any two' during normal operation. Our two-connection file lock is local contention, not a network partition, and a refused write is not evidence that SQLite has been classified as a distributed CP system. [Gilbert and Lynch's CAP proof](https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf).
+
+## Homework — project ticket
+
+[The one-paragraph ticket](project-ticket.md) uses the existing production-line idea: a supervisor deciding which station to investigate, a first shift/station query, and reproducible synthetic inputs because no company records are available. It proposes seed 42 without claiming that the generator or application already exists. The ticket does not change the final project's agreed status or assign teammates new work.

@@ -18,7 +18,8 @@ Updated **2 December 2026**. This page records the current state; detailed evide
 | Module 6b Task 1 | SQLite two-writer fallback, three observations, stale read-modify-write comparison, rollback and reopen checks. Published as `8303083`. [Evidence](Module06b/README.md). | Shared-server experiment not performed; assignment fallback used. |
 | Module 6b Task 2 | 1,000 JSON devices, identical 334-row query results, expression-index versus scan plans, and 13 checks. Published as `8a7041d`. [Evidence](Module06b/README.md#task-2--json-and-the-session-state-choice). | No further Task 2 technical work pending. |
 | Module 6b key-value homework | 20,000 persisted values, three measured runs after warm-up, four timings, full reopen checks, and recorded dbm.sqlite3 backend. Published as `36131f8`. [Results](Module06b/kv-results.md). | No further benchmark work pending. |
-| Module 6b Task 3 | Evidence-backed [decision record](Module06b/decision.md), only-one-engine answer, self-review, and ACID/BASE/CAP notes. | Live pod defence and resulting peer-feedback record require the classroom exchange. Project ticket and reflection next. |
+| Module 6b Task 3 | Evidence-backed [decision record](Module06b/decision.md), only-one-engine answer, self-review, and ACID/BASE/CAP notes. Published as `a1a5156`. | Live pod defence and resulting peer-feedback record require the classroom exchange. |
+| Module 6b project ticket | One paragraph covering the supervisor, production decision, first query, and proposed seeded synthetic source. [Ticket](Module06b/project-ticket.md). | The final-project implementation remains separate future work. Reflection next. |
 | Final project | Story, data design, requirement map, backlog, team draft, and team pitch. Initial planning commit `5f4e7b6`. | Team agreements, instructor clarification on generated inputs, and all implementation/testing work. See [project progress](FinalProject/docs/progress.md). |
 
 ## Recent milestones
