@@ -9,7 +9,8 @@ This module follows the [DuckDB studio](https://github.com/iotempire/iotempire-t
 | 3 — Compare query performance | Complete and reviewed | [Benchmark](race.py) · [Timings and correctness](race-results.md) · [Raw results](race-results.json) |
 | 4 — Inspect the plans | Complete and reviewed | [Explanation](plan-notes.md) · [Script](plan.py) · [DuckDB plans](duckdb-plans.txt) · [SQLite plans](sqlite-plans.txt) · [Raw profiles](plan-results.json) |
 | 5 — Measure inserts and lookups | Complete; publication authorized | [Script](boundary.py) · [Results and controls](boundary-results.md) · [Samples](boundary-results.json) |
-| 6 — Write the recommendation | Not started | |
+| 6 — Write the recommendation | Complete; publication authorized | [Seven-sentence memo](memo.md) |
+| 7 — Core homework: compression and refresh | Next | |
 
 ## Task 1
 
@@ -77,3 +78,7 @@ Task 4 was reviewed and approved for publication on 2 December 2026. Task 5, mea
 Run `python -X utf8 Module06a/boundary.py`. Fresh in-memory databases compare 1,000 point inserts and lookups with five alternating runs after warm-up. The course transaction policies are recorded separately from matched explicit transactions and the executemany variant. Every stored row and lookup result is checked, including a missing key. Rerunning replaces the two boundary result files.
 
 With matched transactions, SQLite/DuckDB insert medians were 1.385/492.975 ms and lookup medians 1.845/479.192 ms. DuckDB executemany reduced insertion to 217.118 ms; SQLite took 0.680 ms. This reverses the reporting result for the tested workload, without claiming disk durability or network performance. The run used Python 3.14.8, SQLite 3.53.1 and DuckDB 2.0.0 with one thread.
+
+## Task 6
+
+[The memo to Lea and Yasmin](memo.md) uses the recorded reporting, storage, and point-operation measurements. It proposes an owned, validated after-shift refresh and visible freshness information. A one-day-old copy is acceptable only for a clearly dated historical report, not a live operational decision. No scheduler or monitoring service has been installed.
