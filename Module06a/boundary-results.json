@@ -1,0 +1,444 @@
+{
+  "run_utc": "2026-12-02T22:35:22.654539+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "duckdb": "2.0.0",
+  "duckdb_threads": 1,
+  "rows": 1000,
+  "runs": 5,
+  "method": "Fresh in-memory tables; prebuilt identical rows. One discarded warm-up per condition, five runs alternating engine order. Insert timing includes BEGIN/commit where used; lookup timing includes execute/fetchone and building the result list. Content and missing-key checks are outside timings. No disk durability measured.",
+  "cases": {
+    "course_loop": {
+      "sqlite": {
+        "samples": [
+          {
+            "insert_ms": 1.1999999987892807,
+            "lookup_ms": 1.8448999617248774,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.2260000221431255,
+            "lookup_ms": 1.6846999642439187,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.3504999806173146,
+            "lookup_ms": 1.6620000242255628,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.3483999646268785,
+            "lookup_ms": 1.6736999968998134,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.3957999763078988,
+            "lookup_ms": 1.8472999799996614,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "insert_ms": {
+            "median": 1.3483999646268785,
+            "min": 1.1999999987892807,
+            "max": 1.3957999763078988
+          },
+          "lookup_ms": {
+            "median": 1.6846999642439187,
+            "min": 1.6620000242255628,
+            "max": 1.8472999799996614
+          }
+        }
+      },
+      "duckdb": {
+        "samples": [
+          {
+            "insert_ms": 699.3093999917619,
+            "lookup_ms": 503.59119998756796,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 729.599500016775,
+            "lookup_ms": 543.3231000206433,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 619.7949000052176,
+            "lookup_ms": 481.44999996293336,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 673.9718000171706,
+            "lookup_ms": 512.6128999982029,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 627.7327999705449,
+            "lookup_ms": 531.6991999861784,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "insert_ms": {
+            "median": 673.9718000171706,
+            "min": 619.7949000052176,
+            "max": 729.599500016775
+          },
+          "lookup_ms": {
+            "median": 512.6128999982029,
+            "min": 481.44999996293336,
+            "max": 543.3231000206433
+          }
+        }
+      }
+    },
+    "transaction_loop": {
+      "sqlite": {
+        "samples": [
+          {
+            "insert_ms": 1.3189000310376287,
+            "lookup_ms": 1.7865999834612012,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.2955000274814665,
+            "lookup_ms": 1.950399950146675,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.3845000066794455,
+            "lookup_ms": 1.8448999617248774,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.3889000401832163,
+            "lookup_ms": 1.9515000167302787,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 1.5289000002667308,
+            "lookup_ms": 1.784199965186417,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "insert_ms": {
+            "median": 1.3845000066794455,
+            "min": 1.2955000274814665,
+            "max": 1.5289000002667308
+          },
+          "lookup_ms": {
+            "median": 1.8448999617248774,
+            "min": 1.784199965186417,
+            "max": 1.9515000167302787
+          }
+        }
+      },
+      "duckdb": {
+        "samples": [
+          {
+            "insert_ms": 492.97479999950156,
+            "lookup_ms": 461.54370001750067,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 450.26079996023327,
+            "lookup_ms": 459.7866000258364,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 513.6598999961279,
+            "lookup_ms": 479.19199999887496,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 520.7842999952845,
+            "lookup_ms": 558.7349999696016,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 492.2648000065237,
+            "lookup_ms": 479.2567999684252,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "insert_ms": {
+            "median": 492.97479999950156,
+            "min": 450.26079996023327,
+            "max": 520.7842999952845
+          },
+          "lookup_ms": {
+            "median": 479.19199999887496,
+            "min": 459.7866000258364,
+            "max": 558.7349999696016
+          }
+        }
+      }
+    },
+    "transaction_executemany": {
+      "sqlite": {
+        "samples": [
+          {
+            "insert_ms": 0.722500029951334,
+            "lookup_ms": 1.9644999993033707,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 0.7537000346928835,
+            "lookup_ms": 1.858100004028529,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 0.679599994327873,
+            "lookup_ms": 2.6542999548837543,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 0.6516000139527023,
+            "lookup_ms": 1.579199975822121,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 0.6399999838322401,
+            "lookup_ms": 1.6101000364869833,
+            "lookup_plan": [
+              [
+                2,
+                0,
+                33,
+                "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)"
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "insert_ms": {
+            "median": 0.679599994327873,
+            "min": 0.6399999838322401,
+            "max": 0.7537000346928835
+          },
+          "lookup_ms": {
+            "median": 1.858100004028529,
+            "min": 1.579199975822121,
+            "max": 2.6542999548837543
+          }
+        }
+      },
+      "duckdb": {
+        "samples": [
+          {
+            "insert_ms": 217.22310001496226,
+            "lookup_ms": 477.32349997386336,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 217.11800002958626,
+            "lookup_ms": 478.51660003652796,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 219.61550001287833,
+            "lookup_ms": 468.7982999603264,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 213.96219998132437,
+            "lookup_ms": 450.91749995481223,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          },
+          {
+            "insert_ms": 212.33390003908426,
+            "lookup_ms": 433.77639999380335,
+            "lookup_plan": [
+              [
+                "physical_plan",
+                "\u256d\u2500 Seq Scan \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 Table: memory.main.s  \u2502\n\u2502 Type: Sequential Scan \u2502\n\u2502 Projections: v        \u2502\n\u2502 Filters: id = 500     \u2502\n\u2502 ~1 row                \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "insert_ms": {
+            "median": 217.11800002958626,
+            "min": 212.33390003908426,
+            "max": 219.61550001287833
+          },
+          "lookup_ms": {
+            "median": 468.7982999603264,
+            "min": 433.77639999380335,
+            "max": 478.51660003652796
+          }
+        }
+      }
+    }
+  }
+}

@@ -113,3 +113,11 @@ The monthly scan projects three columns. Its largest operator is the projection 
 SQLite shows SCAN report_history and USE TEMP B-TREE FOR GROUP BY for both queries, with no operator timings. The SELECT * experiment confirms the prediction that all seven columns are projected while the scan still outputs two million rows. All three DuckDB scans visit all 17 Parquet row groups.
 
 The useful distinction is between a chosen access strategy and measured execution. Both help explain the earlier timing gap, but neither proves that DuckDB will win individual writes or selective lookups. Those are the next task. The notes include points for discussion without claiming that a pod discussion has already happened.
+
+## Task 5 — find the workload boundary
+
+[The repeated benchmark](boundary-results.md) shows that the analytical winner is not the point-operation winner. For 1,000 inserts inside one explicit transaction, SQLite took 1.385 ms and DuckDB 492.975 ms; 1,000 subsequent lookups took 1.845 and 479.192 ms. All rows and returned values matched the deterministic input, and a missing key returned no row.
+
+The course example mixes SQLite's implicit batch transaction with DuckDB's per-statement autocommit. The script retains that comparison but adds matched explicit transactions before drawing conclusions. With executemany and one transaction, insert medians became 0.680 ms for SQLite and 217.118 ms for DuckDB. Batching helps, but repeated point statements remain expensive in this DuckDB/Python setup. It is not a bulk COPY, and no disk flush cost was measured because both stores were in memory.
+
+For Kortmann, DuckDB is the wrong choice for the measured path of frequent individual operational writes and keyed reads. Keep those in SQLite and move large historical reporting to the analytical copy. In the proposed production-line project, an operator recording one completed operation belongs on the operational path. Reporting across many shifts is a separate workload. This conclusion is limited to the tested versions, sizes, and transaction policies; the application would have to accumulate rows and submit larger batches to change the workload itself.

@@ -11,7 +11,8 @@ Updated **2 December 2026**. This page records the current state; detailed evide
 | Module 6a Task 1 | Built 2,000,000 history rows and exported the 200,000 original CSV rows; 11 checks. Commit `028634d`. | Generated data stays local. |
 | Module 6a Task 2 | Created Parquet, compared all seven columns of 2,000,000 rows with SQLite, and recorded matching totals and file sizes. Commit `997fd46`. | Generated Parquet stays local. |
 | Module 6a Task 3 | Benchmarked dashboard and monthly queries in both engines; every result matched an independent aggregation. Published as `37473fe`. [Measurements](Module06a/race-results.md). | No further Task 3 work pending. |
-| Module 6a Task 4 | Captured both engines' plans, identified measured dominant DuckDB operators, verified result hashes, and tested SELECT *. Reviewed and approved for publication on 2 December. [Explanation](Module06a/plan-notes.md). | Tasks 5–6 and subsequent homework are not started. |
+| Module 6a Task 4 | Captured plans, dominant operators, result hashes, and SELECT * evidence. Published as `32c7583`. [Explanation](Module06a/plan-notes.md). | No further Task 4 technical work pending. |
+| Module 6a Task 5 | Repeated point inserts/lookups, controlled transaction policies, and executemany comparison. [Results](Module06a/boundary-results.md). | Task 6 and core homework next; sequential publication authorized. |
 | Module 6b | Assignment read and discussed. | Practical work not started. |
 | Final project | Story, data design, requirement map, backlog, team draft, and team pitch. Initial planning commit `5f4e7b6`. | Team agreements, instructor clarification on generated inputs, and all implementation/testing work. See [project progress](FinalProject/docs/progress.md). |
 
