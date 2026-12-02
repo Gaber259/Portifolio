@@ -10,7 +10,7 @@ This module follows the [DuckDB studio](https://github.com/iotempire/iotempire-t
 | 4 — Inspect the plans | Complete and reviewed | [Explanation](plan-notes.md) · [Script](plan.py) · [DuckDB plans](duckdb-plans.txt) · [SQLite plans](sqlite-plans.txt) · [Raw profiles](plan-results.json) |
 | 5 — Measure inserts and lookups | Complete; publication authorized | [Script](boundary.py) · [Results and controls](boundary-results.md) · [Samples](boundary-results.json) |
 | 6 — Write the recommendation | Complete; publication authorized | [Seven-sentence memo](memo.md) |
-| 7 — Core homework: compression and refresh | Next | |
+| 7 — Core homework: compression and refresh | Complete; publication authorized | [Script](compression.py) · [Full-content comparison](compression-results.json) · [Refresh paragraph](memo.md#task-7--compression-and-refresh-detail) |
 
 ## Task 1
 
@@ -71,7 +71,7 @@ The script captures SQLite access plans and DuckDB EXPLAIN ANALYZE output for bo
 
 The dashboard's largest measured DuckDB operator was hash grouping (40.570 ms); the monthly report's was the projection computing the month (108.969 ms). Both scanned all 2,000,000 rows. See [the explanation and limitations](plan-notes.md). Text and JSON profiles come from separate executions; rerunning replaces the three generated plan files and requires reviewing the recorded timings in the notes. The parser targets DuckDB 2.0's JSON profile format.
 
-Task 4 was reviewed and approved for publication on 2 December 2026. Task 5, measuring inserts and lookups, is next.
+Task 4 was reviewed and approved for publication on 2 December 2026.
 
 ## Task 5
 
@@ -82,3 +82,9 @@ With matched transactions, SQLite/DuckDB insert medians were 1.385/492.975 ms an
 ## Task 6
 
 [The memo to Lea and Yasmin](memo.md) uses the recorded reporting, storage, and point-operation measurements. It proposes an owned, validated after-shift refresh and visible freshness information. A one-day-old copy is acceptable only for a clearly dated historical report, not a live operational decision. No scheduler or monitoring service has been installed.
+
+## Task 7 and completion
+
+Run `python -X utf8 Module06a/compression.py` after Task 2. Existing output files are refused; use `--output-dir` with a new directory for another run. The local ZSTD file is ignored by Git. It is 1,384,158 bytes, 40.46% smaller than Snappy. The script compares all fields of all two million rows against SQLite and the Task 2 logical digest, checks the codec, and verifies unchanged source files. It writes `compression-results.json` beside the new Parquet file.
+
+The [memo's additional paragraph](memo.md#task-7--compression-and-refresh-detail) covers refresh ownership, validation, freshness, and silent failure. [Reflection 6a](../Reflections/ref06a.md) records the lessons and limitations. All seven core technical tasks are complete; live pod discussions remain personal classroom activities. Optional S1/S2 and the intense-track refresh pipeline were not selected. S3 is included through the core compression homework.

@@ -125,3 +125,9 @@ For Kortmann, DuckDB is the wrong choice for the measured path of frequent indiv
 ## Task 6 — make the decision
 
 [The seven-sentence memo](memo.md) separates historical aggregates from operational writes and gives both before/after reporting numbers. The accepted cost is an extra maintained copy and a defined delay. A stale report labelled as current is worse than a slower accurate report for a production decision; a clearly dated historical report can tolerate a known delay. The reporting maintainer is a proposed role, not an assignment agreed with a teammate. Reading the memo aloud and discussing it with a neighbouring pod remain classroom activities, not claimed events.
+
+## Task 7 — core compression homework
+
+The local ZSTD copy is 1,384,158 bytes versus 2,324,600 for Snappy, a 40.46% reduction. All seven fields of all two million rows match SQLite and the canonical content hash recorded by Task 2. Both inputs stayed unchanged. The retained [JSON evidence](compression-results.json) records the codec, sizes, dates, totals, checksums, and full-content comparison. The conversion took 889.714 ms in one run; this is not a repeated performance claim and no read-speed advantage was measured.
+
+The memo now explains a proposed consistent-snapshot refresh, validation before file replacement, and independent detection of missed runs. No scheduler has been installed. The optional intense-track pipeline and S1/S2 were not selected; the required compression and refresh paragraph are complete. [Reflection](../Reflections/ref06a.md).

@@ -1,0 +1,32 @@
+{
+  "run_utc": "2026-12-02T22:37:33.943444+00:00",
+  "python": "3.14.8",
+  "duckdb": "2.0.0",
+  "threads": 1,
+  "source_bytes": 2324600,
+  "zstd_bytes": 1384158,
+  "reduction_percent": 40.45607846511228,
+  "compression": [
+    "ZSTD"
+  ],
+  "conversion_ms_single_run": 889.7140000481158,
+  "totals": {
+    "rows": 2000000,
+    "min_date": "2026-01-01",
+    "max_date": "2028-06-27",
+    "price_total": 21000000.0,
+    "price_total_cents": 2100000000
+  },
+  "content_comparison": {
+    "rows_compared": 2000000,
+    "ordered_rows_sha256": "d9259368a101fc0e5b4f13134a7655efc4ec958f1d557148d1da6adff5c0f4d9",
+    "method": "All seven fields, ordered by job_id and part_no; ISO dates, UTF-8 JSON arrays, LF separators."
+  },
+  "input_sha256": {
+    "report_history.parquet": "aeff58a128d83c2ccf47fe75b2ff738ac5d362d6c190438ee2131d3947b46552",
+    "history.db": "49bd9637800121d33ca8b75439f4c40e92db61cf28e87b63a0c88c220a2a881d"
+  },
+  "output_sha256": "e38e3bdb3fe219edec413e1390651e0a15f60480f85d57e2826c3315d1df450b",
+  "inputs_unchanged": true,
+  "scope": "Compression and full-content verification only; no query-speed or crash-recovery claim."
+}
