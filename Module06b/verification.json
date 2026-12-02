@@ -1,0 +1,30 @@
+{
+  "run_utc": "2026-12-02T22:47:36.739625+00:00",
+  "checks": {
+    "concurrency_eight_checks": true,
+    "json_thirteen_checks": true,
+    "boundary_all_six_conditions_have_five_samples_and_correct_medians": true,
+    "kv_four_medians_recomputed": true,
+    "kv_shelf_backend_recorded": true,
+    "compression_same_two_million_rows": true,
+    "compression_size_and_codec": true,
+    "all_three_large_input_output_hashes_match": true,
+    "all_module_python_sources_parse": true,
+    "local_module_and_reflection_file_links_resolve": true,
+    "no_tracked_generated_databases_or_data": true
+  },
+  "script_count": 10,
+  "source_sha256": {
+    "Module06a/boundary.py": "4325d887133bd34827d0b79277e66e29aee2f10244685c08384f81814eb89d89",
+    "Module06a/compression.py": "144cd54efd7452e3f277f15b4763395b5531e08f1ae23eda10fe694f18248c2d",
+    "Module06a/plan.py": "7402a2793797665dab1ca3019699d6e39d3298f2ad5334104fffe63e6835b1c0",
+    "Module06a/prepare.py": "878ad80e1b342016345869e5b3d7b73e9721ca69d22f2e28f7dbb5b60d13ef87",
+    "Module06a/race.py": "0075bf2122a7cba1a49e766f80e810bccf1401aed81fbee897dcaa23d642be0f",
+    "Module06a/to_parquet.py": "8953b19f46b3c3d47fe6c093bd9643136ad48015d26f3eafa9a1bc10cb98bdf4",
+    "Module06a/verify_prepare.py": "43b0f3e084621dc532ad7264f73bbb8c37159d05693fffc2c88316a734032059",
+    "Module06b/concurrency.py": "841cc3db88b3c34c311872a24df10ce8a2d4ec1deba69a9d955fa3dcaed48950",
+    "Module06b/json_bench.py": "7891f87e7ab0e762cf9edb661c5c1797d6d9e2569ceb16f6436827c2725aba42",
+    "Module06b/kv_compare.py": "40825abb29c027bc312555af1f972321d131e897b3efbeb42b99875fb4e8fe96"
+  },
+  "scope": "Final audit of executed evidence, file contents, source syntax and file-link targets. Benchmarks were not rerun. Does not verify fragment anchors, live peer defence, remote PostgreSQL, crash recovery, or deployment."
+}

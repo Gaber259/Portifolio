@@ -18,7 +18,7 @@ My focus is to understand how databases work and how SQL can be used in practica
 | 4 | Data integrity, constraints, replay-safe ingestion, triggers, and access control | [Module 4](Module04/README.md) · [Report](Module04/report.md) | [Reflection 4](Reflections/ref04.md) |
 | 5 | Functional dependencies, normalization, reporting caches, and measured trade-offs | [Module 5](Module05/README.md) · [Report](Module05/report.md) | [Reflection 5](Reflections/ref05.md) |
 | 6a | Analytical reporting with DuckDB — core Tasks 1–7 complete | [Module 6a](Module06a/README.md) · [Decision memo](Module06a/memo.md) | [Reflection 6a](Reflections/ref06a.md) |
-| 6b | JSON, key-value access, concurrency, and storage decisions — in progress | [Module 6b](Module06b/README.md) | Pending |
+| 6b | JSON, key-value access, concurrency, and storage decisions — technical work complete; live pod defence pending | [Module 6b](Module06b/README.md) · [Decision](Module06b/decision.md) | [Reflection 6b](Reflections/ref06b.md) |
 
 ## Task pod and teammates
 

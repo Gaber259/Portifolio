@@ -9,7 +9,7 @@ This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teach
 | Homework — key-value benchmark | Complete; publication authorized | [Script](kv_compare.py) · [Four timings](kv-results.md) · [Samples](kv-results.json) |
 | Task 3 — decision | Record and self-review complete; live pod exchange pending | [Decision](decision.md) · [Defence notes](#task-3--decision-and-defence) |
 | Homework — project ticket | Complete; publication authorized | [Person, problem, first query, and synthetic source](project-ticket.md) |
-| Homework — reflection | Next | |
+| Homework — reflection | Complete; publication authorized | [Reflection 6b](../Reflections/ref06b.md) |
 
 ## Task 1 — two writers and the boundary
 
@@ -78,3 +78,9 @@ CAP concerns a distributed read/write system during a network partition: it cann
 ## Homework — project ticket
 
 [The one-paragraph ticket](project-ticket.md) uses the existing production-line idea: a supervisor deciding which station to investigate, a first shift/station query, and reproducible synthetic inputs because no company records are available. It proposes seed 42 without claiming that the generator or application already exists. The ticket does not change the final project's agreed status or assign teammates new work.
+
+## Completion and remaining classroom work
+
+The local fallback, JSON experiment, key-value homework, decision record, project ticket, and [reflection](../Reflections/ref06b.md) are complete. [The final evidence audit](verification.json) checks recorded results, source syntax, artifact hashes, and local document links. Practical scripts use disposable stores; generated database files are not committed. All scripts replace their named evidence files when rerun, so review the explanatory numbers if a new run changes them.
+
+The actual pod exchange and its feedback remain to be recorded by the participants. The shared PostgreSQL exercise was replaced by the permitted local fallback; no server outage, peer discussion, crash-recovery test, or deployed project is claimed. This is completion of the reproducible technical work and written preparation, not a record of classroom attendance.
