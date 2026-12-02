@@ -6,7 +6,7 @@ This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teach
 | --- | --- | --- |
 | Task 1 — boundary | Complete using local fallback | [Script](concurrency.py) · [Results](concurrency-results.json) |
 | Task 2 — shape | Complete; publication authorized | [Script](json_bench.py) · [Plans](json-output.txt) · [13 checks](json-results.json) |
-| Homework — key-value benchmark | Pending | |
+| Homework — key-value benchmark | Complete; publication authorized | [Script](kv_compare.py) · [Four timings](kv-results.md) · [Samples](kv-results.json) |
 | Task 3 — decision | Pending | |
 | Homework — project ticket and reflection | Pending | |
 
@@ -35,3 +35,18 @@ The examples also extract firmware scalars, turn the first object's fields into 
 **Shape choice:** use relational columns for stable keys, sites, and relationships; keep evolving vendor attributes in a validated JSON column next to the machine. Document expected keys and index only frequently queried expressions. Session state is different: its main access is one key to one value. A key-value interface is sufficient for that access pattern, but SQLite can implement it with a primary-key table while retaining transactions and SQL. The homework benchmark will compare that choice with shelve before the final decision record.
 
 The gain from JSON is flexible optional fields without a table migration. The cost is explicit validation of shape and value types, expression-specific indexes, and more care when querying or joining extracted values. A key-value store offers simple keyed access but does not itself provide relational joins or SQL-wide queries. No separate document service was installed.
+
+## Homework — key-value benchmark and choice
+
+Run `python -X utf8 Module06b/kv_compare.py`. It uses fresh temporary on-disk files, a full warm-up, and three measured runs with alternating store order. All 20,000 values are verified during reads and again after normal close/reopen, together with counts and missing keys. Its only retained outputs are the Markdown and JSON evidence. `Module06b/sessions*` is ignored as required by the assignment, even though these tests use temporary directories.
+
+| Path | Set 20,000 values | Get 20,000 values |
+| --- | ---: | ---: |
+| shelve, dbm.sqlite3 backend | about 36 seconds | about 0.2 seconds |
+| Direct SQLite, one write transaction | about 0.1 seconds | about 2 seconds |
+
+The exact medians and ranges are in [the results](kv-results.md). SQLite was faster for the batched writes; shelve was faster for these warm keyed reads. This is not a comparison of independent storage engines: the actual shelf backend is dbm.sqlite3. The inspected Python implementation opens its SQLite connection with autocommit and attempts WAL mode, while our direct SQLite path inserts all rows in one transaction using its default DELETE journal and FULL synchronous setting. API calls, pickling, transaction scope, and cache behaviour also differ. The measurements evaluate the course's two application paths, not matched durability guarantees or a universal engine ranking. [Python shelve documentation](https://docs.python.org/3.14/library/shelve.html).
+
+I would ship the SQLite session table for this local dashboard: it keeps transactions and queries in the existing operational store, and the measured read cost does not establish a need for a second access layer. The accepted trade-off is slower measured keyed reads than shelve in this run. A read-heavy workload with a strict latency target should be tested separately before settling the choice. Session expiry and authentication are not implemented by this benchmark.
+
+SQLite can filter, join, and aggregate across sessions in SQL; shelve offers a dictionary API and requires application iteration for that analysis. The current fixture stores only strings and has no event timestamp, so a question such as 'which city filters were used last week?' would additionally require timestamped history and structured filter fields. A fast lookup alone cannot answer data that was never recorded.

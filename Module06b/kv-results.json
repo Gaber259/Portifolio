@@ -1,0 +1,84 @@
+{
+  "run_utc": "2026-12-02T22:44:03.075896+00:00",
+  "python": "3.14.8",
+  "sqlite": "3.53.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "rows": 20000,
+  "runs": 3,
+  "samples": {
+    "shelve": [
+      {
+        "set_ms": 38968.772699998226,
+        "get_ms": 231.8972999928519,
+        "backend": "dbm.sqlite3",
+        "dbm_type": "dbm.sqlite3"
+      },
+      {
+        "set_ms": 33746.88910000259,
+        "get_ms": 206.65179996285588,
+        "backend": "dbm.sqlite3",
+        "dbm_type": "dbm.sqlite3"
+      },
+      {
+        "set_ms": 36150.29269998195,
+        "get_ms": 270.8407000172883,
+        "backend": "dbm.sqlite3",
+        "dbm_type": "dbm.sqlite3"
+      }
+    ],
+    "sqlite": [
+      {
+        "set_ms": 50.48170004738495,
+        "get_ms": 1951.9411000073887,
+        "settings": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        }
+      },
+      {
+        "set_ms": 115.02120003569871,
+        "get_ms": 1727.5587999611162,
+        "settings": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        }
+      },
+      {
+        "set_ms": 130.262800026685,
+        "get_ms": 1989.2608000081964,
+        "settings": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        }
+      }
+    ]
+  },
+  "stats": {
+    "shelve": {
+      "set_ms": {
+        "median": 36150.29269998195,
+        "min": 33746.88910000259,
+        "max": 38968.772699998226
+      },
+      "get_ms": {
+        "median": 231.8972999928519,
+        "min": 206.65179996285588,
+        "max": 270.8407000172883
+      }
+    },
+    "sqlite": {
+      "set_ms": {
+        "median": 115.02120003569871,
+        "min": 50.48170004738495,
+        "max": 130.262800026685
+      },
+      "get_ms": {
+        "median": 1951.9411000073887,
+        "min": 1727.5587999611162,
+        "max": 1989.2608000081964
+      }
+    }
+  },
+  "checks": "All values, counts, missing keys, and full contents after normal close/reopen verified on every run.",
+  "method": "Fresh files; prebuilt rows; one full discarded warm-up per store, then three runs alternating order. Shelve set includes sync; SQLite set includes one batch commit. Get loops fetch every value after writes. Setup, close/reopen and validation excluded from timing. No crash or concurrency test. API, serialization, transaction and durability defaults differ; this is an application-path comparison."
+}
