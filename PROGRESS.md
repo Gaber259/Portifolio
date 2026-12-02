@@ -1,6 +1,6 @@
 # Portfolio progress
 
-Updated **26 November 2026**. This page records the current state; detailed evidence remains in each module.
+Updated **2 December 2026**. This page records the current state; detailed evidence remains in each module.
 
 | Area | Completed work | Remaining work |
 | --- | --- | --- |
@@ -9,11 +9,14 @@ Updated **26 November 2026**. This page records the current state; detailed evid
 | Module 4 | Integrity, ingestion, triggers, access-control demonstrations, 72 recorded checks, reflection, and [standalone report](Module04/report.md). Coursework committed as `bac5a7c`. | No new Module 4 implementation work in this update. |
 | Module 5 | Normalization/denormalization, SQLite/DuckDB comparisons, 37 recorded checks, reflection, and [standalone report](Module05/report.md). Coursework committed as `cfa532a`. | No new Module 5 implementation work in this update. |
 | Module 6a Task 1 | Built 2,000,000 history rows and exported the 200,000 original CSV rows; 11 checks. Commit `028634d`. | Generated data stays local. |
-| Module 6a Task 2 | Created Parquet, compared all seven columns of 2,000,000 rows with SQLite, and recorded matching totals and file sizes. Commit `997fd46`. | Tasks 3–6 and subsequent homework are not started. |
+| Module 6a Task 2 | Created Parquet, compared all seven columns of 2,000,000 rows with SQLite, and recorded matching totals and file sizes. Commit `997fd46`. | Generated Parquet stays local. |
+| Module 6a Task 3 | Benchmarked dashboard and monthly queries in both engines; every result matched an independent aggregation. Reviewed and approved for publication on 2 December. [Measurements](Module06a/race-results.md). | Tasks 4–6 and subsequent homework are not started. |
 | Module 6b | Assignment read and discussed. | Practical work not started. |
 | Final project | Story, data design, requirement map, backlog, team draft, and team pitch. Initial planning commit `5f4e7b6`. | Team agreements, instructor clarification on generated inputs, and all implementation/testing work. See [project progress](FinalProject/docs/progress.md). |
 
 ## Recent milestones
+
+- **2 December:** completed and reviewed Module 6a Task 3, corrected the SQLite month-format argument order, and recorded five interleaved timing runs per engine/query. Publication approved before continuing Task 4.
 
 - **11 November:** completed and published Modules 3–5 after review; wrote separate reports from their recorded results.
 - **26 November:** completed and published Module 6a Tasks 1–2, then paused module work to focus on the Final Project Studio.

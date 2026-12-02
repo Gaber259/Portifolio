@@ -6,7 +6,7 @@ This module follows the [DuckDB studio](https://github.com/iotempire/iotempire-t
 | --- | --- | --- |
 | 1 — Build the history | Complete and reviewed | [Notes](duckdb-notes.md) · [Preparation script](prepare.py) · [Build results](prepare-results.json) · [11 checks](task1-checks.json) |
 | 2 — Convert to Parquet | Complete and verified | [Conversion script](to_parquet.py) · [Matching contents and file sizes](parquet-results.json) · [Notes](duckdb-notes.md#task-2--convert-to-parquet) |
-| 3 — Compare query performance | Not started | |
+| 3 — Compare query performance | Complete and reviewed | [Benchmark](race.py) · [Timings and correctness](race-results.md) · [Raw results](race-results.json) |
 | 4 — Inspect the plans | Not started | |
 | 5 — Measure inserts and lookups | Not started | |
 | 6 — Write the recommendation | Not started | |
@@ -45,3 +45,17 @@ DuckDB reads the original CSV with explicit column types and expands it into a S
 The Parquet file is 2,324,600 bytes versus 112,685,056 bytes for the SQLite history: a size ratio of 48.48. Both contain a price total of 21,000,000.00. The run used DuckDB 2.0.0 with its configured 12 threads. This is conversion and correctness evidence; query benchmarking starts in Task 3.
 
 Existing outputs are refused. Use `--output-dir "$env:TEMP\module06a-parquet-rerun"` for a separate rebuild, or `--input-dir` to select another complete Task 1 output directory. The Parquet file stays local and is ignored by Git.
+
+## Task 3
+
+Run after Task 2 in the same Python environment:
+
+```powershell
+python -X utf8 Module06a/race.py
+```
+
+The benchmark runs the dashboard and monthly reports over the 2,000,000-row inputs. Each engine has one warm-up per query followed by five measured runs, alternating which engine goes first. DuckDB uses one thread for this baseline. Every result is checked against an independent Python aggregation, with additional cutoff, month-boundary, and duplicate-row fixtures. Input hashes must match Task 2 and remain unchanged afterwards.
+
+SQLite/DuckDB medians were 2,447.334/62.108 ms for the dashboard and 2,831.919/188.032 ms for the monthly report. These compare warm SQLite database reads with DuckDB reading compressed Parquet, excluding preparation and conversion. The monthly SQL uses each engine's correct date-function argument order and counts job-part rows. See [the full measurements and limitations](race-results.md).
+
+Rerunning replaces the two benchmark result files. Task 3 was reviewed and approved for publication on 2 December 2026; Task 4 is next.

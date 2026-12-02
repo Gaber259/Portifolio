@@ -75,4 +75,29 @@ A matching row count and total are useful checks, but a changed site or technici
 
 If the SQLite file later disappears, the saved row digest provides a reference for checking the Parquet contents, provided the evidence is retained and trusted. The Parquet file checksum separately identifies that particular binary file. SQLite and Parquet file checksums are not expected to match because the storage formats differ.
 
-The retained CSV, preparation settings, scripts, and recorded Python/DuckDB versions allow another person to rebuild the logical dataset. File bytes can differ across engine versions or writer settings even when the rows match. This task verifies conversion and storage size; query performance has not yet been benchmarked in Module 6.
+The retained CSV, preparation settings, scripts, and recorded Python/DuckDB versions allow another person to rebuild the logical dataset. File bytes can differ across engine versions or writer settings even when the rows match. Task 2 verifies conversion and storage size; Task 3 below measures query performance.
+
+## Task 3 — compare query performance
+
+The dashboard groups by machine, site, and technician and sums part prices after the inclusive 1 January 2026 cutoff. All current history rows meet that cutoff. The monthly report groups by calendar month and machine, counts job-part rows, and sums prices. COUNT(*) does not count distinct jobs because each job has multiple parts.
+
+One correction was necessary in the course example: SQLite requires `strftime('%Y-%m', done_on)`, while DuckDB accepts `strftime(done_on, '%Y-%m')`. The date-first form returned NULL in SQLite, which would merge different months into the wrong groups. A small fixture checked the cutoff boundary, separate months, and duplicate rows against hand-calculated results in both engines.
+
+### Results and method
+
+| Query | Groups | SQLite median | DuckDB median | SQLite / DuckDB |
+| --- | ---: | ---: | ---: | ---: |
+| Dashboard | 350 | 2,447.334 ms | 62.108 ms | 39.40 |
+| Monthly | 1,500 | 2,831.919 ms | 188.032 ms | 15.06 |
+
+Both reports total 21,000,000.00. Every warm-up and measured result matched an independent Python aggregation using integer cents. The inputs matched Task 2's file hashes and remained unchanged. [All samples, ranges, and limitations](race-results.md) and [raw settings and SQL](race-results.json) are retained.
+
+There was one untimed warm-up per engine/query and five measured runs with alternating execution order. Timing includes query execution and fetching all results, but excludes validation, sorting for comparison, hashing, and conversion. DuckDB used one thread, unlike the 12-thread conversion run. SQLite was opened read-only with statement caching disabled. The Python reference scan and warm-ups already read the files, so these are warm-cache measurements, not cold-start measurements.
+
+### Interpretation
+
+DuckDB reading Parquet was faster for these two broad aggregations. The comparison also changes storage format and date representation, so the ratios cannot be attributed solely to the engine. A selective indexed lookup is a different workload and still needs its own measurement in Task 5.
+
+The monthly query formats a date for each input row and groups into more result groups. It took longer in both engines, but this experiment does not isolate date-formatting cost from grouping, sorting, and result fetching. A separate date_trunc comparison could investigate that question; it was not run here.
+
+Repeated measurements and medians reduce the influence of occasional slow runs, but do not remove caching effects or background activity. Task 4 will inspect query plans before drawing more detailed conclusions about execution.

@@ -1,0 +1,142 @@
+{
+  "run_utc": "2026-12-02T21:23:35.748769+00:00",
+  "python": "3.14.8",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sqlite": "3.53.1",
+  "duckdb": "2.0.0",
+  "duckdb_threads": 1,
+  "runs": 5,
+  "input_rows": 2000000,
+  "input_sha256": {
+    "history.db": "49bd9637800121d33ca8b75439f4c40e92db61cf28e87b63a0c88c220a2a881d",
+    "report_history.parquet": "aeff58a128d83c2ccf47fe75b2ff738ac5d362d6c190438ee2131d3947b46552"
+  },
+  "sqlite_indexes": [],
+  "cutoff": "2026-01-01",
+  "fixture_checks": [
+    "Both engines match hand-calculated cutoff, month-boundary, and duplicate-row fixtures.",
+    "SQLite date-first strftime returns NULL; format-first returns the intended month.",
+    "Monthly COUNT(*) counts job-part rows, including repeated values."
+  ],
+  "cases": {
+    "dashboard": {
+      "result_rows": 350,
+      "total_cents": 2100000000,
+      "result_sha256": "09cb58c704d2775b976dc1ca03daad17738ded0fff9e23d6626f91c63122fc5f",
+      "execution_order": [
+        [
+          "sqlite",
+          "duckdb"
+        ],
+        [
+          "duckdb",
+          "sqlite"
+        ],
+        [
+          "sqlite",
+          "duckdb"
+        ],
+        [
+          "duckdb",
+          "sqlite"
+        ],
+        [
+          "sqlite",
+          "duckdb"
+        ]
+      ],
+      "sql": {
+        "sqlite": "SELECT machine_id, site, technician, SUM(part_price) AS cost\n            FROM report_history WHERE done_on >= ? GROUP BY machine_id, site, technician",
+        "duckdb": "SELECT machine_id, site, technician, SUM(part_price) AS cost\n            FROM read_parquet(?) WHERE done_on >= ? GROUP BY machine_id, site, technician"
+      },
+      "engines": {
+        "sqlite": {
+          "samples_ms": [
+            2474.7173,
+            2394.4658,
+            2775.7669,
+            2447.3344,
+            2307.8113
+          ],
+          "median_ms": 2447.3344,
+          "min_ms": 2307.8113,
+          "max_ms": 2775.7669
+        },
+        "duckdb": {
+          "samples_ms": [
+            61.8081,
+            65.4771,
+            65.1465,
+            54.3092,
+            62.1076
+          ],
+          "median_ms": 62.1076,
+          "min_ms": 54.3092,
+          "max_ms": 65.4771
+        }
+      },
+      "sqlite_over_duckdb": 39.40474917723435
+    },
+    "monthly": {
+      "result_rows": 1500,
+      "total_cents": 2100000000,
+      "result_sha256": "4d478ed30dcb66626910ae4bda35feddbb4ea5e656aaefcd2f6fd73b91bd74a0",
+      "execution_order": [
+        [
+          "sqlite",
+          "duckdb"
+        ],
+        [
+          "duckdb",
+          "sqlite"
+        ],
+        [
+          "sqlite",
+          "duckdb"
+        ],
+        [
+          "duckdb",
+          "sqlite"
+        ],
+        [
+          "sqlite",
+          "duckdb"
+        ]
+      ],
+      "sql": {
+        "sqlite": "SELECT strftime('%Y-%m', done_on) AS month, machine_id,\n            COUNT(*) AS job_part_rows, SUM(part_price) AS cost\n            FROM report_history GROUP BY month, machine_id ORDER BY month, machine_id",
+        "duckdb": "SELECT strftime(done_on, '%Y-%m') AS month, machine_id,\n            COUNT(*) AS job_part_rows, SUM(part_price) AS cost\n            FROM read_parquet(?) GROUP BY month, machine_id ORDER BY month, machine_id"
+      },
+      "engines": {
+        "sqlite": {
+          "samples_ms": [
+            2889.8746,
+            2831.9186,
+            2775.3188,
+            2712.8765,
+            2930.6769
+          ],
+          "median_ms": 2831.9186,
+          "min_ms": 2712.8765,
+          "max_ms": 2930.6769
+        },
+        "duckdb": {
+          "samples_ms": [
+            210.1857,
+            188.996,
+            176.4622,
+            174.3753,
+            188.0319
+          ],
+          "median_ms": 188.0319,
+          "min_ms": 174.3753,
+          "max_ms": 210.1857
+        }
+      },
+      "sqlite_over_duckdb": 15.060841272145842
+    }
+  },
+  "method": "Warm local reads; one untimed warm-up per query/engine; alternate which engine runs first. Time execute+fetchall. Oracle, sorting, validation, hashes, export and conversion excluded. SQLite statement cache disabled. No ANALYZE or schema changes.",
+  "script_sha256": "0075bf2122a7cba1a49e766f80e810bccf1401aed81fbee897dcaa23d642be0f",
+  "inputs_unchanged": true
+}
