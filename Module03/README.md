@@ -1,12 +1,43 @@
 # Module 3 — LLM-Assisted SQL and Query Profiling
 
-## Learning goals
+## Learning Goals
 
-- Check a generated SQL query for correct joins, filters, and aggregation.
-- Use `EXPLAIN QUERY PLAN` to explain scans, searches, and temporary B-trees.
-- Measure index changes with repeated timings and unchanged results.
-- Demonstrate SQL injection and fix value handling with bound parameters.
-- Connect SQL with relational algebra and compare alternative query forms.
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/03-llm-assisted-sql-and-query-profiling.md). Task titles below open the corresponding files or evidence sections.
+
+<a id="lg1"></a>
+### LG1 — Queries
+
+Build complex **DQL** queries: joins, aggregation with `GROUP BY`/`HAVING`, subqueries, and window functions.
+
+**Evidence:** [Task 1 — Reporting queries](queries.sql) · [Task 4 — Relational algebra](algebra.md) · [Task 5 — Subquery and window rewrites](queries.sql)
+
+<a id="lg2"></a>
+### LG2 — Plans
+
+Read **`EXPLAIN QUERY PLAN`** as *primary evidence*: say what the engine will do for a given query, tell a `SCAN` from a `SEARCH`, and a table lookup from a covering index.
+
+**Evidence:** [Task 2 — Inspect query plans](query-plans.txt)
+
+<a id="lg3"></a>
+### LG3 — Benchmarking
+
+**Benchmark** the effect of an index and explain when the planner ignores one.
+
+**Evidence:** [Task 2 — Benchmark indexes](benchmark-results.md)
+
+<a id="lg4"></a>
+### LG4 — Verification
+
+Generate a query with an **LLM**, then **verify** it: correctness, performance, and edge cases.
+
+**Evidence:** [Task 1 — Generate and verify SQL](README.md#task-1--generated-query-and-verification) · [Verification and benchmark script](bench.py)
+
+<a id="lg5"></a>
+### LG5 — Security
+
+**Prevent SQL injection** with bound parameters and demonstrate why string concatenation is exploitable.
+
+**Evidence:** [Task 3 — Demonstrate and prevent SQL injection](injection_demo.py)
 
 ## Module description and status
 

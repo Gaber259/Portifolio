@@ -1,12 +1,43 @@
 # Module 5 — Normalization and Denormalization
 
-## Learning goals
+## Learning Goals
 
-- Identify functional dependencies and distinguish business rules from sample coincidences.
-- Explain how 1NF, 2NF, and 3NF address different kinds of redundancy.
-- Reconstruct the original facts after decomposition.
-- Measure reads, updates, and storage for two designs.
-- Make a workload-based decision and account for report freshness.
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/05-normalization-vs-denormalization.md). Task titles below open the corresponding files or evidence sections.
+
+<a id="lg1"></a>
+### LG1 — Dependencies
+
+Derive **functional dependencies** from a relation and identify candidate keys.
+
+**Evidence:** [Round 1 — Functional dependencies and keys](normalization-notes.md#round-1--functional-dependencies)
+
+<a id="lg2"></a>
+### LG2 — Normalization
+
+Normalize a relation to **1NF, 2NF, and 3NF**, explaining the anomaly each step removes.
+
+**Evidence:** [Round 2 — Demonstrate anomalies](anomalies.sql) · [Round 3 — Build the normalized schema](normalize.sql)
+
+<a id="lg3"></a>
+### LG3 — Denormalization
+
+**Denormalize deliberately** to speed up a hot read path, and predict what it costs on writes and storage.
+
+**Evidence:** [Round 4 — Define the reporting query](report-select.sql) · [Round 5 — Write and storage costs](benchmark-results.md)
+
+<a id="lg4"></a>
+### LG4 — Measurement
+
+**Measure** the trade-off: query latency, write cost, and database size — before and after.
+
+**Evidence:** [Rounds 4–5 — Compare reads, writes, and storage](benchmark-results.md)
+
+<a id="lg5"></a>
+### LG5 — Decision
+
+Decide, and *defend*, where a schema should sit on the normalization spectrum for a given workload.
+
+**Evidence:** [Round 6 — Recommendation and freshness](recommendation.md) · [Round 7 — Findings and questions](normalization-notes.md#round-7--curiosities-and-gate-questions)
 
 ## Module overview
 

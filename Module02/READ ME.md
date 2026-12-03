@@ -1,13 +1,43 @@
 # Module 2
 
-## 🎯 Learning Goals
+## Learning Goals
 
-The following goals are based on the supplied Module 2 tasks:
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/02-data-contracts-and-legacy-schemas.md). Task titles below open the corresponding files or evidence sections.
 
-- Reconstruct the entities, attributes, intended keys, and relationships in a legacy database, and support cardinality findings with counts.
-- Prove integrity defects with SQL queries, save the results, and explain their production impact.
-- Express a corrected schema as Pydantic models and SQLAlchemy table definitions, then verify its constraints.
-- Compare single-table and separate-table inheritance and prove that subtype rules are enforced.
+<a id="lg1"></a>
+### LG1 — Model
+
+Reconstruct an **ER/EER model** (entities, attributes, keys, relationships, cardinalities) from an undocumented SQL schema.
+
+**Evidence:** [Task 1 — Reconstruct the ER model](er-audit.md). Diagram and entity notes are saved; the dedicated cardinality-count evidence remains pending.
+
+<a id="lg2"></a>
+### LG2 — Integrity
+
+Identify **integrity defects** — missing foreign keys, orphan rows, redundant data, normalization violations — with queries, not intuition.
+
+**Evidence:** [Task 2 — Prove integrity defects](integrity-audit.md)
+
+<a id="lg3"></a>
+### LG3 — Keys
+
+Distinguish an **entity relationship** from an attribute, and a **surrogate key** from a natural key, and justify the choice.
+
+**Evidence:** [Task 1 — Explain entities, relationships, and keys](er-audit.md)
+
+<a id="lg4"></a>
+### LG4 — Contract
+
+Express a schema as a **code-first data contract** (Pydantic / SQLAlchemy) that an application can enforce.
+
+**Evidence:** [Task 3 — Write the data contract](contract.py)
+
+<a id="lg5"></a>
+### LG5 — Requirements
+
+Write the **requirements the schema forgot**: the business rules nobody encoded.
+
+**Evidence:** [Task 2 — Identify missing business rules](integrity-audit.md) · [Task 3 — Encode the rules](contract.py) · [Task 4 — Enforce inheritance rules](inheritance.md)
 
 ## Module description
 

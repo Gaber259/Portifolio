@@ -1,15 +1,50 @@
 # Module 1
 
-## 🎯 Learning Goals
+## Learning Goals
 
-By the end of this module, you can:
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/01-introduction-and-local-first.md). Task titles below open the corresponding files or evidence sections.
 
-- Explain how this class works — the CBL/PBL philosophy, the portfolio-based Kombinationsprüfung, and the "moving bar" of a first-time course.
-- Set up your personal GitHub portfolio from the course template, with a clean first commit and a .gitignore that keeps databases and secrets out of Git.
-- Set up the entire toolchain reproducibly with uv — one fixed Python plus SQLite, DuckDB, Datasette, and more — on Windows, macOS, or Linux, and verify it.
-- Explain — with a measurement, not a slide — the difference between an embedded database and a client/server database, and why most local apps should not run a server.
-- Load real rows into SQLite and query them from Python using bound parameters.
-- Take a first LLM-generated query, run it, and begin the habit that defines this course: verify before you trust.
+<a id="lg1"></a>
+### LG1 — Orientation
+
+Explain how this class works — the CBL/PBL philosophy, the portfolio-based **project work** assessment, and the "moving bar" of a first-time course.
+
+**Evidence:** [Opening activity — Course orientation](README.md#reflection-1)
+
+<a id="lg2"></a>
+### LG2 — Portfolio
+
+Set up your personal GitHub portfolio from the course template, with a clean first commit and a `.gitignore` that keeps databases and secrets out of Git.
+
+**Evidence:** [Task 1 — Create the portfolio](../README.md) · [Task 2 — Git and Markdown links](../README.md#task-pod-and-teammates) · [Ignore local files](../.gitignore)
+
+<a id="lg3"></a>
+### LG3 — Toolchain
+
+Set up the entire toolchain reproducibly with **`uv`** — one fixed Python plus SQLite, DuckDB, Datasette, and more — on Windows, macOS, or Linux, and verify it.
+
+**Evidence:** [Task 3 — Verify the toolchain](../uv-check.py) · [Environment dependencies](../pyproject.toml)
+
+<a id="lg4"></a>
+### LG4 — Architecture
+
+Explain — with a measurement, not a slide — the difference between an **embedded** database and a **client/server** database, and why most local apps should not run a server.
+
+**Evidence:** [Task 4 — SQLite shell measurements](../module-01/shell-tour.txt) · [Module 6b Task 1 — Local concurrency fallback](../Module06b/README.md#task-1--two-writers-and-the-boundary). Local evidence is available; a measured remote-server comparison is not recorded.
+
+<a id="lg5"></a>
+### LG5 — Ingestion
+
+Load real rows into SQLite and query them from Python using **bound parameters**.
+
+**Evidence:** [Task 6 — Load telemetry](../module-01/generate_telemetry.py/load_telemetry.py) · [Task 6 — Query results](../module-01/task6-evidence.md) · [Task 5 — SQL Island practice](sql-island.md)
+
+<a id="lg6"></a>
+### LG6 — Verification
+
+Take a first LLM-generated query, run it, and begin the habit that defines this course: **verify before you trust**.
+
+**Evidence:** [Task 7 — Verify the generated query](../module-01/task7-verification.md)
 
 ## Module description
 

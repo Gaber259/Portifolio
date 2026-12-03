@@ -1,12 +1,43 @@
 # Module 4 — Data Integrity, Constraints and Edge Triggers
 
-## Learning goals
+## Learning Goals
 
-- Use keys, required fields, checks, foreign keys, and STRICT types to reject invalid data.
-- Calculate a derived value with a generated column.
-- Ingest a replayed CSV without duplicating readings.
-- Test automatic alarms, audit records, and trigger cost.
-- Demonstrate read-only access to an embedded database.
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/04-integrity-constraints-and-triggers.md). Task titles below open the corresponding files or evidence sections.
+
+<a id="lg1"></a>
+### LG1 — Constraints
+
+Create tables with the full constraint toolkit: `NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY`, and `STRICT` typing.
+
+**Evidence:** [Task 1 — Prove the constraints](constraint-results.txt) · [Table definitions](setup.sql)
+
+<a id="lg2"></a>
+### LG2 — Derivation
+
+Use **generated columns** to derive values at the engine instead of in application code.
+
+**Evidence:** [Task 1 — Define the generated column](setup.sql) · [Generated-column checks](constraint-results.txt)
+
+<a id="lg3"></a>
+### LG3 — Triggers
+
+Write **triggers** that enforce domain rules and maintain audit/rollup tables automatically.
+
+**Evidence:** [Task 3 — Alarms and audit triggers](triggers.sql) · [Task 5 — BEFORE/AFTER experiment](timing-variant-results.txt)
+
+<a id="lg4"></a>
+### LG4 — Ingestion
+
+Use **DML** correctly — including `UPSERT` (`ON CONFLICT`) for idempotent edge ingestion.
+
+**Evidence:** [Task 2 — Replay-safe ingestion](ingest.py) · [Double-run evidence](ingestion-results.txt)
+
+<a id="lg5"></a>
+### LG5 — Access
+
+Reason about **access control (DCL)**: who may read or write, and how that maps from server `GRANT`s to an embedded, local-first world.
+
+**Evidence:** [Task 4 — Access control](access-control.md)
 
 ## Module description
 

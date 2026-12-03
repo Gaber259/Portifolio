@@ -1,5 +1,44 @@
 # Module 6b — Polyglot Persistence and the Decision
 
+## Learning Goals
+
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md). Task titles below open the corresponding files or evidence sections.
+
+<a id="lg1"></a>
+### LG1 — Documents
+
+Store **semi-structured data (JSON)** in SQLite and query it with `json_extract`/`json_each` and an **expression index**.
+
+**Evidence:** [Task 2 — JSON and expression indexes](json_bench.py)
+
+<a id="lg2"></a>
+### LG2 — Keyvalue
+
+Implement and evaluate a **key-value access pattern** against SQLite.
+
+**Evidence:** [Homework — Key-value comparison](kv_compare.py) · [Measured results](kv-results.md)
+
+<a id="lg3"></a>
+### LG3 — Transactions
+
+Explain **ACID vs. BASE** and the **CAP theorem** in terms of the systems you actually ran.
+
+**Evidence:** [Task 1 — Transaction experiment](concurrency.py) · [Task 3 — ACID, BASE, and CAP notes](README.md#acid-base-and-cap-in-these-experiments)
+
+<a id="lg4"></a>
+### LG4 — Decision
+
+Choose an engine per workload and **defend the choice with a measurement**.
+
+**Evidence:** [Task 3 — Storage decision](decision.md) · [Defence preparation](README.md#task-3--decision-and-defence). The live pod defence remains pending.
+
+<a id="lg5"></a>
+### LG5 — Server
+
+Say what changes — and what gets harder — when the same data lives on a **server**.
+
+**Evidence:** [Task 1 — Boundary observations and local fallback](README.md#task-1--two-writers-and-the-boundary). The permitted SQLite fallback was executed; a shared-server experiment is not claimed.
+
 This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06b-polyglot-persistence.md). Each task is implemented and published separately. The shared-class credentials and an instructor-led outage are unavailable in this workspace, so Task 1 uses the assignment's SQLite fallback; it does not claim a PostgreSQL experiment.
 
 | Work | Status | Evidence |

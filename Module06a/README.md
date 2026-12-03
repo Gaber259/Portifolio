@@ -1,5 +1,44 @@
 # Module 6a — The Analytical Engine
 
+## Learning Goals
+
+From the [course learning goals](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md). Task titles below open the corresponding files or evidence sections.
+
+<a id="lg1"></a>
+### LG1 — Conversion
+
+Move a table out of SQLite into **Parquet** reproducibly, from a script.
+
+**Evidence:** [Task 1 — Build the history](prepare.py) · [Task 2 — Convert to Parquet](to_parquet.py)
+
+<a id="lg2"></a>
+### LG2 — Benchmarking
+
+Run the **same aggregate** in SQLite and DuckDB and report the difference honestly (interleaved runs, median).
+
+**Evidence:** [Task 3 — Compare query performance](race.py) · [Verified timing results](race-results.md)
+
+<a id="lg3"></a>
+### LG3 — Profiling
+
+Read **`EXPLAIN ANALYZE`** and name the operator and row count that dominate.
+
+**Evidence:** [Task 4 — Inspect the plans](plan.py) · [Operator explanation](plan-notes.md)
+
+<a id="lg4"></a>
+### LG4 — Boundary
+
+State, with a number, **where DuckDB is the wrong engine**.
+
+**Evidence:** [Task 5 — Measure inserts and lookups](boundary.py) · [Boundary results](boundary-results.md)
+
+<a id="lg5"></a>
+### LG5 — Freshness
+
+Recommend **what moves to the analytical copy** and how that copy stays fresh.
+
+**Evidence:** [Task 6 — Write the recommendation](memo.md) · [Task 7 — Compression experiment](compression.py) · [Task 7 — Refresh requirements](memo.md#task-7--compression-and-refresh-detail)
+
 This module follows the [DuckDB studio](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/06a-duckdb-analytical-engine.md). The work is being completed one task at a time.
 
 | Task | Status | Evidence |
