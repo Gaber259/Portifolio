@@ -4,14 +4,14 @@ This follows the [Module 6b studio](https://github.com/iotempire/iotempire-teach
 
 | Work | Status | Evidence |
 | --- | --- | --- |
-| Task 1 — boundary | Complete using local fallback | [Script](concurrency.py) · [Results](concurrency-results.json) |
-| Task 2 — shape | Complete; publication authorized | [Script](json_bench.py) · [Plans](json-output.txt) · [13 checks](json-results.json) |
-| Homework — key-value benchmark | Complete; publication authorized | [Script](kv_compare.py) · [Four timings](kv-results.md) · [Samples](kv-results.json) |
-| Task 3 — decision | Record and self-review complete; live pod exchange pending | [Decision](decision.md) · [Defence notes](#task-3--decision-and-defence) |
-| Homework — project ticket | Complete; publication authorized | [Person, problem, first query, and synthetic source](project-ticket.md) |
-| Homework — reflection | Complete; publication authorized | [Reflection 6b](../Reflections/ref06b.md) |
+| [Task 1 — boundary](concurrency.py) | Complete using local fallback | [Script](concurrency.py) · [Results](concurrency-results.json) |
+| [Task 2 — shape](json_bench.py) | Complete; publication authorized | [Script](json_bench.py) · [Plans](json-output.txt) · [13 checks](json-results.json) |
+| [Homework — key-value benchmark](kv_compare.py) | Complete; publication authorized | [Script](kv_compare.py) · [Four timings](kv-results.md) · [Samples](kv-results.json) |
+| [Task 3 — decision](decision.md) | Record and self-review complete; live pod exchange pending | [Decision](decision.md) · [Defence notes](#task-3--decision-and-defence) |
+| [Homework — project ticket](project-ticket.md) | Complete; publication authorized | [Person, problem, first query, and synthetic source](project-ticket.md) |
+| [Homework — reflection](../Reflections/ref06b.md) | Complete; publication authorized | [Reflection 6b](../Reflections/ref06b.md) |
 
-## Task 1 — two writers and the boundary
+## [Task 1 — two writers and the boundary](concurrency.py)
 
 Run `python -X utf8 Module06b/concurrency.py`. The script uses two independent SQLite connections to a temporary on-disk database and replaces only its JSON result file. It does not modify existing portfolio databases.
 
@@ -27,7 +27,7 @@ Three observations:
 
 The SQL counter update is portable, but connection setup and DDL are not identical: PostgreSQL does not accept SQLite STRICT/PRAGMA, and an INTEGER PRIMARY KEY alone is not an auto-increment declaration there. No shared-server tables or credentials were changed.
 
-## Task 2 — JSON and the session-state choice
+## [Task 2 — JSON and the session-state choice](json_bench.py)
 
 Run `python -X utf8 Module06b/json_bench.py`. It builds a disposable in-memory fixture with 1,000 devices and writes the two result files. Both vendor queries return exactly the 334 Fanuc names expected from the Python source objects. `json_extract(meta, '$.vendor')` uses `ix_device_vendor`; `meta ->> 'vendor'` scans the table. The index is attached to the expression used when it was created, so the different shorthand expression does not match it even though these queries return the same values. [SQLite expression indexes](https://www.sqlite.org/expridx.html).
 
@@ -37,7 +37,7 @@ The examples also extract firmware scalars, turn the first object's fields into 
 
 The gain from JSON is flexible optional fields without a table migration. The cost is explicit validation of shape and value types, expression-specific indexes, and more care when querying or joining extracted values. A key-value store offers simple keyed access but does not itself provide relational joins or SQL-wide queries. No separate document service was installed.
 
-## Homework — key-value benchmark and choice
+## [Homework — key-value benchmark and choice](kv_compare.py)
 
 Run `python -X utf8 Module06b/kv_compare.py`. It uses fresh temporary on-disk files, a full warm-up, and three measured runs with alternating store order. All 20,000 values are verified during reads and again after normal close/reopen, together with counts and missing keys. Its only retained outputs are the Markdown and JSON evidence. `Module06b/sessions*` is ignored as required by the assignment, even though these tests use temporary directories.
 
@@ -52,7 +52,7 @@ I would ship the SQLite session table for this local dashboard: it keeps transac
 
 SQLite can filter, join, and aggregate across sessions in SQL; shelve offers a dictionary API and requires application iteration for that analysis. The current fixture stores only strings and has no event timestamp, so a question such as 'which city filters were used last week?' would additionally require timestamped history and structured filter fields. A fast lookup alone cannot answer data that was never recorded.
 
-## Task 3 — decision and defence
+## [Task 3 — decision and defence](decision.md)
 
 The [one-page decision record](decision.md) fills all four required workloads with actual course evidence. The report row uses our measurements, not the course's example 100x ratio. The session row already uses the completed homework, not reference figures.
 
@@ -75,7 +75,7 @@ BASE means basically available, soft state, and eventual consistency: a distribu
 
 CAP concerns a distributed read/write system during a network partition: it cannot guarantee both linearizable consistency and availability for every request at non-failing nodes. It is not simply 'pick any two' during normal operation. Our two-connection file lock is local contention, not a network partition, and a refused write is not evidence that SQLite has been classified as a distributed CP system. [Gilbert and Lynch's CAP proof](https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf).
 
-## Homework — project ticket
+## [Homework — project ticket](project-ticket.md)
 
 [The one-paragraph ticket](project-ticket.md) uses the existing production-line idea: a supervisor deciding which station to investigate, a first shift/station query, and reproducible synthetic inputs because no company records are available. It proposes seed 42 without claiming that the generator or application already exists. The ticket does not change the final project's agreed status or assign teammates new work.
 

@@ -44,7 +44,7 @@ The unconstrained scratch table accepts all five test rows, including a temperat
 
 Evidence: [acceptance-results.txt](acceptance-results.txt) · [Integrity notes and discussion questions](integrity-notes.md).
 
-## Task 1 — prove the constraints
+## [Task 1 — prove the constraints](constraint-results.txt)
 
 | Input or operation | Observed rejection |
 | --- | --- |
@@ -61,7 +61,7 @@ The valid row produces `energy_j = 41.5 × 1 = 41.5`. Writing directly to that g
 
 Evidence: [Every statement, bound value, and exact error](constraint-results.txt).
 
-## Task 2 — replay-safe ingestion
+## [Task 2 — replay-safe ingestion](ingest.py)
 
 [replay-key.sql](replay-key.sql) makes `(sensor_id, ts)` unique. [upsert.sql](upsert.sql) uses that conflict target to update the existing value. [ingest.py](ingest.py) reads the [sample CSV](readings.csv), enables foreign keys on its connection, validates finite numeric values and canonical timestamps, and calls `executemany` with bound parameters inside one transaction.
 
@@ -78,7 +78,7 @@ The course conflict policy updates **value only**. It deliberately retains the e
 
 Evidence: [ingestion-results.txt](ingestion-results.txt).
 
-## Task 3 — alarms, audit, and measured cost
+## [Task 3 — alarms, audit, and measured cost](triggers.sql)
 
 The baseline [triggers.sql](triggers.sql) raises a vibration alarm on INSERT above 2.0 mm/s and writes an audit row on UPDATE OF value. The test inserts a 2.7 reading and updates it to 1.4: the alarm retains the original 2.7 event, and the audit records old value 2.7 and new value 1.4 with a UTC timestamp. A reading equal to 2.0 and a temperature reading above 2.0 do not raise vibration alarms.
 
@@ -100,7 +100,7 @@ The comparison includes the lookup, threshold test, and extra alarm writes, not 
 
 Evidence: [Alarm/audit rows and hardening checks](trigger-results.txt) · [Benchmark method and medians](trigger-cost.md) · [Every sample](trigger-cost.json).
 
-## Task 4 — access control without a server
+## [Task 4 — access control without a server](access-control.md)
 
 The [machine_health view](health.sql) is created while the database is writable. It returns two rows: temperature peak 42.0 with three readings, and vibration peak 2.7 with three readings.
 
@@ -110,7 +110,7 @@ The executed Windows test sets the read-only file attribute through Python's `os
 
 Evidence: [access-results.txt](access-results.txt).
 
-## Task 5 — BEFORE versus AFTER (stretcher)
+## [Task 5 — BEFORE versus AFTER (stretcher)](timing-variant-results.txt)
 
 The same valid high-vibration insert creates one alarm with either trigger timing. A separate probe sees **zero** matching reading rows during BEFORE and **one** during AFTER. The experiment supplies an explicit reading ID so it does not depend on the undefined automatic rowid before insertion.
 

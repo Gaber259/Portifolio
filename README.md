@@ -35,10 +35,10 @@ My podmates' portfolios:
 
 | Task | Evidence |
 | --- | --- |
-| 4 — SQLite shell tour | [Results and timing](module-01/shell-tour.txt) · [SQL export](module-01/tour.sql) |
-| 5 — SQL Island | [Certificate and written-answer page](Module01/sql-island.md) |
-| 6 — Telemetry | [Queries, results, timings, and database details](module-01/task6-evidence.md) |
-| 7 — AI-query verification | [Prompt, SQL, query plans, and verification checks](module-01/task7-verification.md) |
+| [4 — SQLite shell tour](module-01/shell-tour.txt) | [Results and timing](module-01/shell-tour.txt) · [SQL export](module-01/tour.sql) |
+| [5 — SQL Island](Module01/sql-island.md) | [Certificate and written-answer page](Module01/sql-island.md) |
+| [6 — Telemetry](module-01/task6-evidence.md) | [Queries, results, timings, and database details](module-01/task6-evidence.md) |
+| [7 — AI-query verification](module-01/task7-verification.md) | [Prompt, SQL, query plans, and verification checks](module-01/task7-verification.md) |
 
 Task 5's personal written answers and Task 7's personal verification paragraph still need to be added.
 
@@ -46,10 +46,10 @@ Task 5's personal written answers and Task 7's personal verification paragraph s
 
 | Task | Evidence |
 | --- | --- |
-| 1 — ER model | [Diagram, entities, keys, and relationships](Module02/er-audit.md) |
-| 2 — Integrity defects | [Executed queries, results, and production impacts](Module02/integrity-audit.md) |
-| 3 — Data contract | [Pydantic and SQLAlchemy code](Module02/contract.py) |
-| 4 — Inheritance | [Schema alternatives, tests, and decision](Module02/inheritance.md) |
+| [1 — ER model](Module02/er-audit.md) | [Diagram, entities, keys, and relationships](Module02/er-audit.md) |
+| [2 — Integrity defects](Module02/integrity-audit.md) | [Executed queries, results, and production impacts](Module02/integrity-audit.md) |
+| [3 — Data contract](Module02/contract.py) | [Pydantic and SQLAlchemy code](Module02/contract.py) |
+| [4 — Inheritance](Module02/inheritance.md) | [Schema alternatives, tests, and decision](Module02/inheritance.md) |
 
 Task 1's dedicated cardinality-count evidence remains to be added. See the module page for further notes and task status.
 
@@ -57,12 +57,12 @@ Task 1's dedicated cardinality-count evidence remains to be added. See the modul
 
 | Task | Evidence |
 | --- | --- |
-| Setup and Task 1 — generate and verify SQL | [Setup, prompt, predictions, and results](Module03/README.md) |
-| Task 2 — index benchmark | [Measured medians and verification](Module03/benchmark-results.md) · [Raw plans](Module03/query-plans.txt) |
-| Task 3 — SQL injection | [Executable demo](Module03/injection_demo.py) · [Actual output](Module03/injection-output.txt) |
-| Task 4 — relational algebra | [Expression and SQL comparison](Module03/algebra.md) |
-| Task 5 — optional rewrites | [Correlated and window queries](Module03/queries.sql) · [Comparison](Module03/README.md#task-5--late-order-rewrites-stretcher) |
-| Pod-study technical work | [SQL notes and safari](Module03/sql-notes.md) |
+| [Setup and Task 1 — generate and verify SQL](Module03/queries.sql) | [Setup, prompt, predictions, and results](Module03/README.md) |
+| [Task 2 — index benchmark](Module03/benchmark-results.md) | [Measured medians and verification](Module03/benchmark-results.md) · [Raw plans](Module03/query-plans.txt) |
+| [Task 3 — SQL injection](Module03/injection_demo.py) | [Executable demo](Module03/injection_demo.py) · [Actual output](Module03/injection-output.txt) |
+| [Task 4 — relational algebra](Module03/algebra.md) | [Expression and SQL comparison](Module03/algebra.md) |
+| [Task 5 — optional rewrites](Module03/queries.sql) | [Correlated and window queries](Module03/queries.sql) · [Comparison](Module03/README.md#task-5--late-order-rewrites-stretcher) |
+| [Pod-study technical work](Module03/sql-notes.md) | [SQL notes and safari](Module03/sql-notes.md) |
 
 The Module 3 queries and checks were executed on Python 3.14.8 / SQLite 3.53.1. The reflection summarises the takeaways, and the SQL notes include questions for the next pod exchange.
 
@@ -70,12 +70,12 @@ The Module 3 queries and checks were executed on Python 3.14.8 / SQLite 3.53.1. 
 
 | Task | Evidence |
 | --- | --- |
-| Setup and Task 1 — constraints | [Schema and exact errors](Module04/README.md#task-1--prove-the-constraints) |
-| Task 2 — replay-safe CSV ingestion | [Ingestion script](Module04/ingest.py) · [Double-run proof](Module04/ingestion-results.txt) |
-| Task 3 — alarms, audit, and trigger cost | [Trigger evidence](Module04/trigger-results.txt) · [Measured cost](Module04/trigger-cost.md) |
-| Task 4 — access control | [Windows demonstration and PostgreSQL comparison](Module04/access-control.md) |
-| Task 5 — optional timing experiment | [BEFORE/AFTER results](Module04/timing-variant-results.txt) |
-| Pod-study technical work | [Integrity notes](Module04/integrity-notes.md) |
+| [Setup and Task 1 — constraints](Module04/README.md#task-1--prove-the-constraints) | [Schema and exact errors](Module04/README.md#task-1--prove-the-constraints) |
+| [Task 2 — replay-safe CSV ingestion](Module04/ingest.py) | [Ingestion script](Module04/ingest.py) · [Double-run proof](Module04/ingestion-results.txt) |
+| [Task 3 — alarms, audit, and trigger cost](Module04/trigger-results.txt) | [Trigger evidence](Module04/trigger-results.txt) · [Measured cost](Module04/trigger-cost.md) |
+| [Task 4 — access control](Module04/access-control.md) | [Windows demonstration and PostgreSQL comparison](Module04/access-control.md) |
+| [Task 5 — optional timing experiment](Module04/timing-variant-results.txt) | [BEFORE/AFTER results](Module04/timing-variant-results.txt) |
+| [Pod-study technical work](Module04/integrity-notes.md) | [Integrity notes](Module04/integrity-notes.md) |
 
 The Module 4 checks use disposable databases and preserve existing practice files. The baseline course triggers and optional improvements are tested separately.
 
@@ -83,11 +83,11 @@ The Module 4 checks use disposable databases and preserve existing practice file
 
 | Round | Evidence |
 | --- | --- |
-| 1–2 — dependencies, diagrams, and anomalies | [Normalization notes](Module05/normalization-notes.md) · [ER sketches](Module05/er-sketches.md) |
-| 3 — 200,000-row decomposition | [3NF DDL](Module05/normalize.sql) · [Reconstruction checks](Module05/normalization-results.txt) |
-| 4–5 — reads, writes, and storage | [Measured comparison](Module05/benchmark-results.md) · [Query plans](Module05/query-plans.txt) |
-| 6 — decision and report freshness | [Recommendation memo](Module05/recommendation.md) · [Atomic refresh proof](Module05/refresh-results.txt) |
-| 7 — harvest and optional experiments | [Curiosities](Module05/normalization-notes.md#round-7--curiosities-and-gate-questions) · [DuckDB comparison](Module05/benchmark-results.md#optional-duckdb-comparison) |
+| [1–2 — dependencies, diagrams, and anomalies](Module05/normalization-notes.md) | [Normalization notes](Module05/normalization-notes.md) · [ER sketches](Module05/er-sketches.md) |
+| [3 — 200,000-row decomposition](Module05/normalize.sql) | [3NF DDL](Module05/normalize.sql) · [Reconstruction checks](Module05/normalization-results.txt) |
+| [4–5 — reads, writes, and storage](Module05/benchmark-results.md) | [Measured comparison](Module05/benchmark-results.md) · [Query plans](Module05/query-plans.txt) |
+| [6 — decision and report freshness](Module05/recommendation.md) | [Recommendation memo](Module05/recommendation.md) · [Atomic refresh proof](Module05/refresh-results.txt) |
+| [7 — harvest and optional experiments](Module05/normalization-notes.md#round-7--curiosities-and-gate-questions) | [Curiosities](Module05/normalization-notes.md#round-7--curiosities-and-gate-questions) · [DuckDB comparison](Module05/benchmark-results.md#optional-duckdb-comparison) |
 
 The comparisons use matching results, repeated warm measurements, and separate table/index storage figures. The full reflection is linked above; existing practice databases are not modified by the verification scripts.
 

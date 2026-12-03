@@ -42,7 +42,7 @@ The executed evidence uses Python **3.14.8** and SQLite **3.53.1**. Plans and ti
 
 The schema intentionally has no foreign keys yet and stores product prices as REAL. The generator makes four identical line records for each order; all four contribute to revenue. This synthetic dataset is strongly correlated and is not evidence of how a production workload will perform.
 
-## Task 1 — generated query and verification
+## [Task 1 — generated query and verification](queries.sql)
 
 The exact course prompt used as the generation specification was:
 
@@ -61,7 +61,7 @@ The result was checked against a separate Python reconstruction using integer ce
 | Münster | 500 | 5,493,504.00 |
 | Paderborn | 500 | 2,815,656.00 |
 
-## Task 2 — index benchmark
+## [Task 2 — index benchmark](benchmark-results.md)
 
 [Executed benchmark table](benchmark-results.md) · [Every sample and check](benchmark-results.json) · [Raw plans](query-plans.txt) · [Optimization prompt and response](optimization.md).
 
@@ -79,17 +79,17 @@ The single-day lookup uses five batches of 100 executions, with batch time divid
 
 The timings are observations from this environment. The plan change explains the mechanism; a small millisecond difference alone is not proof of improvement.
 
-## Task 3 — injection drill
+## [Task 3 — injection drill](injection_demo.py)
 
 [Demo](injection_demo.py) · [Actual output](injection-output.txt) · [Explanation of binding and escaping](sql-notes.md#task-3--injection-and-parameter-binding).
 
 The vulnerable query fails on `O'Brien` and returns all 2,000 customers for `' OR '1'='1`. The bound query returns no rows for the payload. A separate positive fixture confirms that binding also retrieves a legitimate name containing an apostrophe. The exercise does not alter an existing warehouse file.
 
-## Task 4 — relational algebra
+## [Task 4 — relational algebra](algebra.md)
 
 [The expression and comparison](algebra.md) use selection, joins, projection, grouping, and an explicit ordering extension. The explanation preserves SQL's repeated-row semantics and distinguishes logical meaning from the physical plan.
 
-## Task 5 — late-order rewrites (stretcher)
+## [Task 5 — late-order rewrites (stretcher)](queries.sql)
 
 The supplied grouped query is the default baseline, with correlated and window rewrites alongside it in [queries.sql](queries.sql). All three return **400 customers with 30 late orders each**. The report covers all dates, as specified in Task 5; it does not inherit the dashboard's 2025 filter. An added customer-ID tie-break makes equal-count output deterministic.
 

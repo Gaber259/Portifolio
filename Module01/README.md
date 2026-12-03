@@ -21,7 +21,7 @@ I want to explore SQL further and understand how to use it in useful, real-life 
 
 ## During the tasks
 
-### Task 4: SQLite shell tour
+### [Task 4: SQLite shell tour](../module-01/shell-tour.txt)
 
 The dot-command I found most useful was `.schema reading` because it showed the table's column names and data types. This helped me understand how the readings were stored before writing a query.
 
@@ -33,7 +33,7 @@ Evidence:
 - [SQL export](../module-01/tour.sql)
 - [Task 4 screenshots](pictures/README.md#task-4-sqlite-shell-tour)
 
-### Task 5: SQL Island
+### [Task 5: SQL Island](sql-island.md)
 
 The completion certificate is saved. The four personal written answers requested by the course still need to be added.
 
@@ -42,7 +42,7 @@ Evidence:
 - [SQL Island certificate and written-answer questions](sql-island.md)
 - [Completion certificate image](pictures/image-3.png)
 
-### Task 6: Load telemetry and query it
+### [Task 6: Load telemetry and query it](../module-01/task6-evidence.md)
 
 The existing generator and loader are saved inside `module-01/generate_telemetry.py/`. The populated database is beside those scripts; the separate `module-01/telemetry.db` is not the populated source used for this evidence.
 
@@ -55,7 +55,7 @@ Evidence:
 - [Three SQL queries](../module-01/task6-queries.sql)
 - [Executed results, timings, file size, and row count](../module-01/task6-evidence.md)
 
-### Task 7: Verify an AI-generated query
+### [Task 7: Verify an AI-generated query](../module-01/task7-verification.md)
 
 The technical verification records the exact prompt, initial and revised SQL, query results, `EXPLAIN QUERY PLAN` outputs, and tests around midnight. It makes the interpretation of overnight explicit: **18:00 inclusive to 06:00 exclusive**. Both result sets were checked independently against the source CSV.
 

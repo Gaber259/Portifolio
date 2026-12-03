@@ -8,8 +8,8 @@ The current story follows a new customer contract introduced on an existing prod
 
 | Studio step | Review material | Status |
 | --- | --- | --- |
-| 1 — Find the story | [Charter](charter.md) · [Story and data types](docs/story-and-data.md) | New-contract story and proposed data design prepared. |
-| 2 — Map the evidence | [Requirements](docs/requirements.md) · [Backlog](docs/backlog.md) · [Team](docs/team.md) | Draft plan prepared with proposed owners and dates. |
+| [1 — Find the story](charter.md) | [Charter](charter.md) · [Story and data types](docs/story-and-data.md) | New-contract story and proposed data design prepared. |
+| [2 — Map the evidence](docs/requirements.md) | [Requirements](docs/requirements.md) · [Backlog](docs/backlog.md) · [Team](docs/team.md) | Draft plan prepared with proposed owners and dates. |
 | 3 — Build the vertical slice | Schema, generator, loader, query, interface | Not started. |
 
 The current pod is taken from Mahmoud's portfolio; the merging pod is undecided. The official deadline and agreed roles are not yet known. The plan also records the difference between the catalogue's generated-data examples and the syllabus's actual-data wording.

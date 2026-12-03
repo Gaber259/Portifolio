@@ -4,15 +4,15 @@ This module follows the [DuckDB studio](https://github.com/iotempire/iotempire-t
 
 | Task | Status | Evidence |
 | --- | --- | --- |
-| 1 — Build the history | Complete and reviewed | [Notes](duckdb-notes.md) · [Preparation script](prepare.py) · [Build results](prepare-results.json) · [11 checks](task1-checks.json) |
-| 2 — Convert to Parquet | Complete and verified | [Conversion script](to_parquet.py) · [Matching contents and file sizes](parquet-results.json) · [Notes](duckdb-notes.md#task-2--convert-to-parquet) |
-| 3 — Compare query performance | Complete and reviewed | [Benchmark](race.py) · [Timings and correctness](race-results.md) · [Raw results](race-results.json) |
-| 4 — Inspect the plans | Complete and reviewed | [Explanation](plan-notes.md) · [Script](plan.py) · [DuckDB plans](duckdb-plans.txt) · [SQLite plans](sqlite-plans.txt) · [Raw profiles](plan-results.json) |
-| 5 — Measure inserts and lookups | Complete; publication authorized | [Script](boundary.py) · [Results and controls](boundary-results.md) · [Samples](boundary-results.json) |
-| 6 — Write the recommendation | Complete; publication authorized | [Seven-sentence memo](memo.md) |
-| 7 — Core homework: compression and refresh | Complete; publication authorized | [Script](compression.py) · [Full-content comparison](compression-results.json) · [Refresh paragraph](memo.md#task-7--compression-and-refresh-detail) |
+| [1 — Build the history](prepare.py) | Complete and reviewed | [Notes](duckdb-notes.md) · [Preparation script](prepare.py) · [Build results](prepare-results.json) · [11 checks](task1-checks.json) |
+| [2 — Convert to Parquet](to_parquet.py) | Complete and verified | [Conversion script](to_parquet.py) · [Matching contents and file sizes](parquet-results.json) · [Notes](duckdb-notes.md#task-2--convert-to-parquet) |
+| [3 — Compare query performance](race.py) | Complete and reviewed | [Benchmark](race.py) · [Timings and correctness](race-results.md) · [Raw results](race-results.json) |
+| [4 — Inspect the plans](plan.py) | Complete and reviewed | [Explanation](plan-notes.md) · [Script](plan.py) · [DuckDB plans](duckdb-plans.txt) · [SQLite plans](sqlite-plans.txt) · [Raw profiles](plan-results.json) |
+| [5 — Measure inserts and lookups](boundary.py) | Complete; publication authorized | [Script](boundary.py) · [Results and controls](boundary-results.md) · [Samples](boundary-results.json) |
+| [6 — Write the recommendation](memo.md) | Complete; publication authorized | [Seven-sentence memo](memo.md) |
+| [7 — Core homework: compression and refresh](compression.py) | Complete; publication authorized | [Script](compression.py) · [Full-content comparison](compression-results.json) · [Refresh paragraph](memo.md#task-7--compression-and-refresh-detail) |
 
-## Task 1
+## [Task 1](prepare.py)
 
 The input is the existing `Module05/normalize.db` database. Its 200,000 reporting rows are copied ten times into `history.db`. Each copy shifts the date by another 91 days and adds another 1,000,000 to the job identifier. The CSV contains the original 200,000 rows for Task 2 to expand independently.
 
@@ -33,7 +33,7 @@ The verification command checks the default `Module06a` outputs. It compares eve
 
 The database and CSV remain local and are ignored by Git. The recorded run used Python 3.14.8 and SQLite 3.53.1 on 26 November 2026.
 
-## Task 2
+## [Task 2](to_parquet.py)
 
 Run after Task 1, in a Python environment with DuckDB installed:
 
@@ -47,7 +47,7 @@ The Parquet file is 2,324,600 bytes versus 112,685,056 bytes for the SQLite hist
 
 Existing outputs are refused. Use `--output-dir "$env:TEMP\module06a-parquet-rerun"` for a separate rebuild, or `--input-dir` to select another complete Task 1 output directory. The Parquet file stays local and is ignored by Git.
 
-## Task 3
+## [Task 3](race.py)
 
 Run after Task 2 in the same Python environment:
 
@@ -61,7 +61,7 @@ SQLite/DuckDB medians were 2,447.334/62.108 ms for the dashboard and 2,831.919/1
 
 Rerunning replaces the two benchmark result files. Task 3 was reviewed and published on 2 December 2026 as `37473fe`.
 
-## Task 4
+## [Task 4](plan.py)
 
 ```powershell
 python -X utf8 Module06a/plan.py
@@ -73,17 +73,17 @@ The dashboard's largest measured DuckDB operator was hash grouping (40.570 ms); 
 
 Task 4 was reviewed and approved for publication on 2 December 2026.
 
-## Task 5
+## [Task 5](boundary.py)
 
 Run `python -X utf8 Module06a/boundary.py`. Fresh in-memory databases compare 1,000 point inserts and lookups with five alternating runs after warm-up. The course transaction policies are recorded separately from matched explicit transactions and the executemany variant. Every stored row and lookup result is checked, including a missing key. Rerunning replaces the two boundary result files.
 
 With matched transactions, SQLite/DuckDB insert medians were 1.385/492.975 ms and lookup medians 1.845/479.192 ms. DuckDB executemany reduced insertion to 217.118 ms; SQLite took 0.680 ms. This reverses the reporting result for the tested workload, without claiming disk durability or network performance. The run used Python 3.14.8, SQLite 3.53.1 and DuckDB 2.0.0 with one thread.
 
-## Task 6
+## [Task 6](memo.md)
 
 [The memo to Lea and Yasmin](memo.md) uses the recorded reporting, storage, and point-operation measurements. It proposes an owned, validated after-shift refresh and visible freshness information. A one-day-old copy is acceptable only for a clearly dated historical report, not a live operational decision. No scheduler or monitoring service has been installed.
 
-## Task 7 and completion
+## [Task 7 and completion](compression.py)
 
 Run `python -X utf8 Module06a/compression.py` after Task 2. Existing output files are refused; use `--output-dir` with a new directory for another run. The local ZSTD file is ignored by Git. It is 1,384,158 bytes, 40.46% smaller than Snappy. The script compares all fields of all two million rows against SQLite and the Task 2 logical digest, checks the codec, and verifies unchanged source files. It writes `compression-results.json` beside the new Parquet file.
 

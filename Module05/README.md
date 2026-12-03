@@ -33,13 +33,13 @@ The verification and SQLite benchmark use only the standard library. The optiona
 
 `build.py --db another-file.db` creates a different practice file. An existing target is rejected. Database files remain excluded by the portfolio's `.gitignore`. Verification and benchmarking overwrite only their named result files beside the scripts.
 
-## Rounds 1–2 — see it and break it
+## [Rounds 1–2 — see it and break it](normalization-notes.md)
 
 [Normalization notes](normalization-notes.md) give the FD list, candidate-key reasoning, cross-check prompt, and distinction between domain assumptions and observed patterns. [Two ER sketches](er-sketches.md) show the original table and the 3NF design side by side.
 
 [anomalies.sql](anomalies.sql) contains an update, insert, and delete example. The [executed evidence](anomaly-results.txt) shows conflicting sites after a partial update, a new part represented by an incomplete job-part row, and a part's price disappearing when its last job is deleted. A separate two-connection example demonstrates that serialized writes do not fix an application's incomplete update logic.
 
-## Round 3 — build and prove the decomposition
+## [Round 3 — build and prove the decomposition](normalize.sql)
 
 [setup.sql](setup.sql) preserves the course's deterministic generator. [normalize.sql](normalize.sql) creates machine, part, job, and job_part with foreign keys enabled. Compared with the course shorthand, text and composite keys explicitly require non-null values, prices must be nonnegative, and the decomposition is transactional.
 
@@ -54,7 +54,7 @@ The verification and SQLite benchmark use only the standard library. The optiona
 
 The reconstructed join is checked against all seven source columns, not just the row count. Two-way EXCEPT finds no missing or extra tuples, source job/part pairs are unique, and foreign-key and integrity checks pass. Conflicting job facts fail the migration, while malformed price text is rejected before conversion. [Full proof](normalization-results.txt).
 
-## Round 4 — compare the reads
+## [Round 4 — compare the reads](benchmark-results.md#dashboard-reads)
 
 The report is created by `CREATE TABLE report_jobpart AS` followed by [report-select.sql](report-select.sql); [lab.py](lab.py) creates the course's `ix_report_machine` index and a refresh metadata row. It is a snapshot of current machine, job, and catalog facts, not an automatically synchronized view.
 
@@ -64,7 +64,7 @@ The cutoff is March 1 inclusive. The generated data ends on March 31, but the qu
 
 Each read pair is warmed once, then measured five times in alternating order. The initial report used a full machine-index scan and was slower; after dropping that index, the direct table scan was faster. Both paths still needed a temporary B-tree for grouping. [Raw plans](query-plans.txt).
 
-## Round 5 — price the trade-off
+## [Round 5 — price the trade-off](benchmark-results.md#one-site-change--writes)
 
 | Design / experiment | Dashboard median ms | Rows changed for a site move | Table KiB | Table + index KiB | Redundancy |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -79,7 +79,7 @@ The indexed site-update comparison touched **1 versus 4,000 rows**, taking media
 
 [Full method, every sample, and object sizes](benchmark-results.md) · [Machine-readable evidence](benchmark-results.json).
 
-## Round 6 — decision and freshness
+## [Round 6 — decision and freshness](recommendation.md)
 
 The [seven-sentence recommendation](recommendation.md) keeps the current low-frequency dashboard on the normalized source. A denormalized read can be quicker, but the saved read time does not justify rebuilding the entire report for each request in this workload.
 
@@ -87,7 +87,7 @@ The [seven-sentence recommendation](recommendation.md) keeps the current low-fre
 
 The refresh command is implemented; no background schedule is installed. A production deployment would also need a shared timezone convention, a freshness policy, and a decision about current catalog cost versus historical price-at-use. The course model has no quantity or historical price field.
 
-## Round 7 and optional experiments
+## [Round 7 and optional experiments](normalization-notes.md#round-7--curiosities-and-gate-questions)
 
 The [harvest notes](normalization-notes.md#round-7--curiosities-and-gate-questions) collect source-linked curiosities and questions for the next gate exchange.
 

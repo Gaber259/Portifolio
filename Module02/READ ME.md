@@ -35,7 +35,7 @@ Evidence:
 
 `legacy.db` stays on the laptop and is ignored by Git. The setup script can rebuild it. The original database remains deliberately flawed; the later schema examples do not migrate its data.
 
-### Task 1: Reconstruct the ER model
+### [Task 1: Reconstruct the ER model](er-audit.md)
 
 The reconstructed model identifies Machine, Part, MaintenanceJob, and Technician, with their attributes and proposed primary keys. It shows the intended one-to-many relationships from machines and technicians to maintenance jobs, and the many-to-many relationship between jobs and parts.
 
@@ -49,7 +49,7 @@ Evidence:
 
 The ER diagram gives me a clear starting point for thinking about the entities and their connections. I want to become more confident choosing keys and explaining one-to-many and many-to-many relationships.
 
-### Task 2: Prove the integrity defects
+### [Task 2: Prove the integrity defects](integrity-audit.md)
 
 The five queries were executed and their actual results were saved:
 
@@ -73,7 +73,7 @@ Evidence:
 
 The examples highlight why checking the returned records matters. A useful lesson is to compare the query output with the intended question and explain how each defect could affect a real application.
 
-### Task 3: Write the data contract in code
+### [Task 3: Write the data contract in code](contract.py)
 
 The Pydantic models validate application inputs, including positive machine IDs, the `SN-` serial-number prefix, and real dates. SQLAlchemy defines the corrected tables with primary keys, required columns, a unique serial number, and foreign-key references. The `job_part` table represents each job-part association as its own row.
 
@@ -91,7 +91,7 @@ SQLite needs `PRAGMA foreign_keys=ON` on every connection for foreign-key enforc
 
 The contract connects the design to rules an application and database can enforce. I want to understand which checks belong in Pydantic, which belong in SQL constraints, and how the junction table represents the parts used by a job.
 
-### Task 4: Model inheritance and prove it — stretcher
+### [Task 4: Model inheritance and prove it — stretcher](inheritance.md)
 
 Two alternatives model CNC mills and injection molders as kinds of Machine:
 
