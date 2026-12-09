@@ -41,7 +41,7 @@ Demo the system live and defend the part you own.
 
 **Evidence:** [Task 5 — Rehearse and present (planned)](docs/backlog.md) · [Current project progress](docs/progress.md)
 
-The project is inspired by an internship bottleneck and uses clearly labelled synthetic data. The current deliverables cover the story and the evidence plan; implementation has not started.
+The project is inspired by an internship bottleneck and uses clearly labelled synthetic data. The first pilot shift can now be generated, loaded into SQLite, and reported from the command line.
 
 **Start here:** [Two-page team pitch (PDF)](team-pitch.pdf) · [Editable pitch](team-pitch.md) · [Progress and decisions](docs/progress.md).
 
@@ -51,7 +51,7 @@ The current story follows a new customer contract introduced on an existing prod
 | --- | --- | --- |
 | [1 — Find the story](charter.md) | [Charter](charter.md) · [Story and data types](docs/story-and-data.md) | New-contract story and proposed data design prepared. |
 | [2 — Map the evidence](docs/requirements.md) | [Requirements](docs/requirements.md) · [Backlog](docs/backlog.md) · [Team](docs/team.md) | Draft plan prepared with proposed owners and dates. |
-| 3 — Build the vertical slice | Schema, generator, loader, query, interface | Not started. |
+| [3 — Build the vertical slice](pilot/README.md) | [Pilot shift instructions and result](pilot/README.md) | One synthetic shift, SQLite load, and station report are working. |
 
 The current pod is taken from Mahmoud's portfolio; the merging pod is undecided. The official deadline and agreed roles are not yet known. The plan also records the difference between the catalogue's generated-data examples and the syllabus's actual-data wording.
 
