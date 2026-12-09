@@ -93,7 +93,9 @@ The comparisons use matching results, repeated warm measurements, and separate t
 
 ## Final project
 
-[Production Line Bottleneck Tracker — planning documents](FinalProject/README.md): [charter](FinalProject/charter.md), [requirements](FinalProject/docs/requirements.md), [backlog](FinalProject/docs/backlog.md), and [team](FinalProject/docs/team.md). The project uses clearly labelled synthetic production data. The merging pod, official deadline, and agreed responsibilities remain open; the implementation repository has not yet been selected.
+[RheinWerk Components — shared team repository](https://github.com/Gaber259/rheinwerk-final-project). The project uses synthetic production data to investigate a bottleneck on an aluminium housing line.
+
+[Portfolio planning documents](FinalProject/README.md) include the [charter](FinalProject/charter.md), [requirements](FinalProject/docs/requirements.md), [backlog](FinalProject/docs/backlog.md), and [team notes](FinalProject/docs/team.md).
 
 ## Additional notes
 
