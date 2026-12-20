@@ -1,6 +1,6 @@
 # RheinWerk Components — The 250th Housing
 
-[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Interactive presentation](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/tree/main/presentation/fair) · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md) · [Team portfolios](docs/team.md)
+[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · **[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md) · [Team portfolios](docs/team.md)
 
 ## Learning Goals
 

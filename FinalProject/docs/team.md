@@ -1,6 +1,6 @@
 # RheinWerk Components — Project team
 
-[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Interactive presentation](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/tree/main/presentation/fair) · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md)
+[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · **[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md)
 
 Each name opens a GitHub profile. The portfolio links show individual coursework, and the module numbers open the team’s project issues.
 

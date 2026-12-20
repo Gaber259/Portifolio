@@ -6,7 +6,7 @@ This portfolio documents my work for the HSBI Databases course, including module
 
 My focus is to understand how databases work and how SQL can be used in practical, real-life applications.
 
-[Current progress and next steps](PROGRESS.md) · [Final project — The 250th Housing](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Team portfolios](#task-pod-and-teammates)
+[Current progress and next steps](PROGRESS.md) · [Final project — The 250th Housing](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · **[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · [Team portfolios](#task-pod-and-teammates)
 
 ## Modules
 
@@ -98,7 +98,7 @@ The comparisons use matching results, repeated warm measurements, and separate t
 
 ## Final project
 
-[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Interactive presentation](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/tree/main/presentation/fair) · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md)
+[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · **[Open the interactive presentation](https://rheinwerk-dbs-team.github.io/rheinwerk-final-project/)** · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md)
 
 In **The 250th Housing**, our team used simulated production records to decide which 250 housings could ship and how to produce 350 more. My role as project owner covered dispatch integrity. The [SQLite release trigger](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/source/dispatch.sql) blocked a failed housing, and the application rolled back the attempted swap.
 
