@@ -26,6 +26,7 @@ TEXT_COLUMNS = {"shift_id", "source", "station", "reason", "revision_id", "produ
                 "test_code", "unit", "specimen_id", "phase"}
 REVISION = "housing-A"
 REQUIREMENTS = {"width": ("um", 49900, 50100), "fit": ("um", 80, 160)}
+STATION_REPORT = Path(__file__).with_name("station-report.sql").read_text(encoding="utf-8")
 
 
 def shift_rows(seed):
@@ -176,11 +177,19 @@ def validate_quality(conn):
                          "and pilot measurements within the shift after inspection finishes.")
 
 
-def report(database):
+def report(database, selected_shift=None):
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
-        shift = conn.execute("SELECT shift_id, duration_s, target, seed FROM shift").fetchone()
+        if selected_shift is None:
+            shift = conn.execute("""
+                SELECT shift_id, duration_s, target, seed FROM shift ORDER BY shift_id LIMIT 1
+            """).fetchone()
+        else:
+            shift = conn.execute("""
+                SELECT shift_id, duration_s, target, seed FROM shift WHERE shift_id = ?
+            """, (selected_shift,)).fetchone()
         if shift is None:
-            raise ValueError("Load a pilot shift first")
+            raise ValueError("Load a pilot shift first" if selected_shift is None
+                             else f"No shift with ID {selected_shift}")
         shift_id, cutoff, target, seed = shift
         # Both subqueries expose one quality outcome per part at the shift cutoff.
         if has_quality_records(conn):
@@ -203,26 +212,17 @@ def report(database):
                 AND packing.station = 'packing' AND packing.finished_s <= ?
             WHERE p.shift_id = ? AND p.released_s < ?
         """, (*quality_params, cutoff, shift_id, cutoff)).fetchone()
-        stations = conn.execute("""
-            SELECT station, COUNT(finished_s),
-                   SUM(CASE WHEN started_s IS NULL THEN 1 ELSE 0 END),
-                   SUM(CASE WHEN started_s IS NOT NULL AND finished_s IS NULL THEN 1 ELSE 0 END),
-                   AVG(COALESCE(started_s, ?) - arrived_s)
-            FROM operation JOIN part USING (part_id)
-            WHERE part.shift_id = ?
-            GROUP BY station
-        """, (cutoff, shift_id)).fetchall()
-        stop_time = conn.execute("SELECT SUM(ends_s - starts_s) FROM downtime WHERE shift_id = ?",
-                                 (shift_id,)).fetchone()[0] or 0
+        stations = conn.execute(STATION_REPORT, {"shift_id": shift_id}).fetchall()
     print(f"Synthetic shift {shift_id} | seed {seed} | {cutoff // 60} min")
     print(f"Released: {released} | Packed: {completed} | Rejected: {failed} | Unfinished: {released - accepted - failed}")
     print(f"Accepted: {accepted}/{target} | Target shortfall: {max(0, target - accepted)}")
-    print(f"Recorded machining downtime: {stop_time / 60:.1f} min")
-    print(f"{'Station':<14}{'Finished':>10}{'Waiting':>10}{'In process':>13}{'Avg wait (min)':>16}")
+    print(f"{'Station':<14}{'Finished':>10}{'Waiting':>10}{'In process':>13}{'Avg wait (min)':>16}"
+          f"{'Downtime (min)':>17}")
     by_station = {row[0]: row[1:] for row in stations}
     for station in STATIONS:
-        finished, waiting, active, wait_s = by_station.get(station, (0, 0, 0, 0))
-        print(f"{station:<14}{finished:>10}{waiting:>10}{active:>13}{wait_s / 60:>16.2f}")
+        finished, waiting, active, wait_s, downtime_s = by_station.get(station, (0, 0, 0, 0, 0))
+        print(f"{station:<14}{finished:>10}{waiting:>10}{active:>13}{wait_s / 60:>16.2f}"
+              f"{downtime_s / 60:>17.2f}")
 
 
 def trace(database, specimen_id):
@@ -269,6 +269,7 @@ def main():
     ingest.add_argument("database", type=Path)
     query = commands.add_parser("report")
     query.add_argument("database", type=Path)
+    query.add_argument("--shift", help="Shift ID to report")
     detail = commands.add_parser("trace")
     detail.add_argument("database", type=Path)
     detail.add_argument("specimen_id")
@@ -279,7 +280,7 @@ def main():
         elif args.command == "load":
             load(args.directory, args.database)
         elif args.command == "report":
-            report(args.database)
+            report(args.database, args.shift)
         else:
             trace(args.database, args.specimen_id)
     except (OSError, ValueError, sqlite3.Error) as exc:

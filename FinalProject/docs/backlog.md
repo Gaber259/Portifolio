@@ -1,5 +1,7 @@
 # Production Line Bottleneck Tracker — backlog
 
+> Original planning document. See the [six-member team and portfolios](team.md) and the [shared RheinWerk project](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) for the final assignments and implementation.
+
 **Planning draft, 26 November 2026.** Every item is planned, has one proposed owner, and takes at most four hours of active work. Estimates exclude waiting for external answers. The current pod must agree ownership and dates; revise the allocation after the second pod joins. No task below is being reported as implemented.
 
 Deliveries: **Plan** = agreed scope and evidence map; **Slice** = generated logs → SQLite → query → interface; **Action** = tracked improvement workflow; **Proof** = integrity, security, performance, and simulation checks; **Demo** = reproducible handover and presentation.

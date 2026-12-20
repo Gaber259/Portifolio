@@ -1,30 +1,20 @@
-# Production Line Bottleneck Tracker — team draft
+# RheinWerk Components — Project team
 
-## Confirmed current pod
+[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Interactive presentation](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/tree/main/presentation/fair) · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md)
 
-The portfolio lists Mahmoud Gaber and these two podmates. GitHub handles are retained where a full name has not been supplied.
+Each name opens a GitHub profile. The portfolio links show individual coursework, and the module numbers open the team’s project issues.
 
-| Member | Portfolio | Proposed responsibilities |
-| --- | --- | --- |
-| Mahmoud Gaber (`Gaber259`) | [Portfolio](https://github.com/Gaber259/Portifolio) | Story, data contract, synthetic generation, ingestion, evaluation, and report. |
-| `LyonTadz` | [Portfolio](https://github.com/LyonTadz/databases-portfolio) | Schema, SQL queries, integrity rules, index evidence, and technical review. |
-| `mahmoudhussein21` | [Portfolio](https://github.com/mahmoudhussein21/databases-portfolio) | CLI, input safety, recovery behavior, rebuild instructions, and demo coordination. |
+| Team member | Database portfolio | Module | Responsibility |
+| --- | --- | --- | --- |
+| [Mohamed Nassar](https://github.com/nassarrrrr) | [Portfolio](https://github.com/nassarrrrr/M.Nassar-HSBI-Database-Portofolio) | [1](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/3) | Pilot generation and SQLite import |
+| [Lyon Tadeo](https://github.com/LyonTadz) | [Portfolio](https://github.com/LyonTadz/databases-portfolio) | [2](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/4) | Quality checks and traceability |
+| [Mohamed Hamed](https://github.com/mbahnasy426) | [Portfolio](https://github.com/mbahnasy426/Mohamed-Hamed) | [3](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/5) | Recheck priority and machining queues |
+| [Mahmoud Gaber](https://github.com/Gaber259) | [Portfolio](https://github.com/Gaber259/Portifolio) | [4](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/6) | Project owner, dispatch rules and rollback |
+| [Adam Salman](https://github.com/adamhsalman-droid) | [Portfolio](https://github.com/adamhsalman-droid/Adam.Salman-Portfolio) | [5](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/7) | Normalization and station reporting |
+| [Mahmoud Hussein](https://github.com/mahmoudhussein21) | [Portfolio](https://github.com/mahmoudhussein21/databases-portfolio) | [6a](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/8) · [6b](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/9) | DuckDB, Parquet and capacity trials |
 
-The merging pod has not been chosen. This is the existing task pod, not a claim that the complete project team has formed. The responsibilities are a starting proposal for discussion, not a record of teammates' consent or completed work.
+## Presentation roles
 
-## Proposed coordination roles
+Mahmoud Gaber leads the customer decision and quality demonstration. Mohamed Nassar explains the production bottleneck and the proposed second shift. The [presenter playbook](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/PRESENTATION-PLAYBOOK.md) covers the timing, evidence and handoff.
 
-| Role | Proposed member | Purpose |
-| --- | --- | --- |
-| Product Owner | Mahmoud Gaber | Keep the story and decision useful; review scope and priorities. |
-| Process keeper | `mahmoudhussein21` | Maintain the board, proposed dates, and commit-to-backlog links. |
-| Current pod lead | `LyonTadz` | Coordinate the pod's deliveries and, once selected, the other pod's lead. |
-| Merging pod lead | Unassigned | Set after the other pod is known. |
-
-The present backlog covers all deliveries with proposed owners from the current pod so no work is assigned to imaginary teammates. Redistribute the slice, proof, and interface deliveries after the merge; retain one named owner per work package.
-
-## Dates and contributions
-
-The official submission/demo date has not been provided. The dates in [requirements.md](requirements.md) are proposed internal targets. Confirm them with the complete team before treating them as commitments.
-
-No implementation contribution is recorded yet. During the build, each member records the backlog ID, what they built/tested/reviewed/debugged/presented, an evidence link, and the teammate who confirms it. Do not infer authorship from the proposed assignments.
+[Final project](../README.md) · [Database portfolio](../../README.md)

@@ -1,5 +1,7 @@
 # Production Line Bottleneck Tracker — requirements plan
 
+> Original planning document. See the [six-member team and portfolios](team.md) and the [shared RheinWerk project](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) for the final assignments and implementation.
+
 **Draft: 26 November 2026.** The project uses explicitly synthetic production records inspired by an internship problem. The current pod is Mahmoud Gaber (`Gaber259`), `LyonTadz`, and `mahmoudhussein21`; the merging pod is undecided. Owners below are proposed assignments, not agreed commitments. Dates are proposed internal targets in Europe/Berlin, not an official submission deadline.
 
 | ID | Course must-have and planned evidence | Proposed owner | Target |

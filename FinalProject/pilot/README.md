@@ -33,3 +33,37 @@ The test limits belong to revision `housing-A`. Width must be **49,900 to 50,100
 With seed 42, the **width-and-fit pilot** produced **293 accepted, 79 rejected, and 228 unfinished**. There were **226 parts waiting at machining**, one in machining, and one in packing at cutoff. Prototype measurements are kept outside the production counts. The earlier **width-only pilot** produced **313 accepted, 59 rejected, and 228 unfinished**. The different acceptance rule accounts for the change. Both report formats remain readable.
 
 [Production schema](schema.sql) · [Product testing schema and views](quality.sql) · [Executable script](pilot.py)
+
+## Step 3 · Station SQL and index test
+
+Run the pilot report with an explicit shift and then run the benchmark:
+
+```powershell
+& $python FinalProject/pilot/pilot.py report "$pilot/pilot.db" --shift pilot-01
+& $python -X utf8 FinalProject/pilot/benchmark.py
+```
+
+The shift ID is bound as a SQL parameter. The station table shows completed work, work in progress, queued parts, average wait, and downtime. The benchmark runs the same station query against two copies of a larger synthetic history and checks the result of every indexed run. [Query, plans, and timings](benchmark-results.md).
+
+## Step 4 · Integrity and improvement actions
+
+Run the demo from the portfolio root. It creates its own temporary data and prints the checks in the order you can present them:
+
+```powershell
+& $python FinalProject/pilot/verify_integrity.py
+```
+
+The demo loads the same CSVs twice and compares the stored contents. It then imports two damaged copies separately. One operation refers to an unknown part ID and another finishes before it starts. SQLite rejects each batch and rolls back earlier rows in that import.
+
+To track an action in the pilot database you already loaded, run:
+
+```powershell
+& $python FinalProject/pilot/actions.py create "$pilot/pilot.db" fixture-check pilot-01 machining Maintenance 'Trial a better fixture'
+& $python FinalProject/pilot/actions.py status "$pilot/pilot.db" fixture-check assigned
+& $python FinalProject/pilot/actions.py status "$pilot/pilot.db" fixture-check in_progress
+& $python FinalProject/pilot/actions.py history "$pilot/pilot.db" fixture-check
+```
+
+Use a new action ID when creating another action in the same database. The allowed sequence is **reported → assigned → in_progress → completed → reviewed**. A trigger rejects skipped stages. A second trigger writes the old status, new status, and UTC timestamp for each successful change. The demo verifies that a rejected change and a repeat of the current status add no audit entries. The status tracks the action workflow. The production comparison will measure the effect of the fixture change separately.
+
+[Action tables and triggers](actions.sql) · [Integrity demo](verify_integrity.py).

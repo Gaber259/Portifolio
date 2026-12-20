@@ -1,5 +1,7 @@
 # Production Line Bottleneck Tracker
 
+> Original planning document. See the [six-member team and portfolios](docs/team.md) and the [shared RheinWerk project](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) for the final assignments and implementation.
+
 ## 1. Story and purpose
 
 This project is inspired by a production-line bottleneck encountered during an AKL internship. No company records are available. The factory, people, station details, and measurements below are fictional assumptions for a reproducible synthetic case study; they do not describe measured conditions at AKL.

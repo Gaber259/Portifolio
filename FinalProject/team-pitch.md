@@ -1,5 +1,7 @@
 # Production Line Bottleneck Tracker
 
+> Original planning document. See the [six-member team and portfolios](docs/team.md) and the [shared RheinWerk project](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) for the final assignments and implementation.
+
 Team proposal | Mahmoud Gaber | 26 November 2026
 
 **A new contract. An existing production line. A decision supported by data.**

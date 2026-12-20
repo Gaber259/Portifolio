@@ -1,5 +1,7 @@
 # Final project progress and decision record
 
+> Original planning document. See the [six-member team and portfolios](team.md) and the [shared RheinWerk project](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) for the final assignments and implementation.
+
 Last updated: **26 November 2026**. This log records completed artifacts separately from proposed implementation work.
 
 ## Current position

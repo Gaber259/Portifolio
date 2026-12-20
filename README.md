@@ -6,7 +6,7 @@ This portfolio documents my work for the HSBI Databases course, including module
 
 My focus is to understand how databases work and how SQL can be used in practical, real-life applications.
 
-[Current progress and next steps](PROGRESS.md) · [Final project pitch (PDF)](FinalProject/team-pitch.pdf)
+[Current progress and next steps](PROGRESS.md) · [Final project — The 250th Housing](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Team portfolios](#task-pod-and-teammates)
 
 ## Modules
 
@@ -19,15 +19,20 @@ My focus is to understand how databases work and how SQL can be used in practica
 | 5 | Functional dependencies, normalization, reporting caches, and measured trade-offs | [Module 5](Module05/README.md) · [Report](Module05/report.md) | [Reflection 5](Reflections/ref05.md) |
 | 6a | Analytical reporting with DuckDB — core Tasks 1–7 complete | [Module 6a](Module06a/README.md) · [Decision memo](Module06a/memo.md) | [Reflection 6a](Reflections/ref06a.md) |
 | 6b | JSON, key-value access, concurrency, and storage decisions — technical work complete; live pod defence pending | [Module 6b](Module06b/README.md) · [Decision](Module06b/decision.md) | [Reflection 6b](Reflections/ref06b.md) |
+| 7 | RheinWerk Components — The 250th Housing | [Final project](FinalProject/README.md) · [Team repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) | [Team and roles](FinalProject/docs/team.md) |
 
 ## Task pod and teammates
 
-My podmates' portfolios:
+My original pod included Lyon Tadeo and Mahmoud Hussein. Our [final project team](FinalProject/docs/team.md) has six members. Select a name for their GitHub profile or a module number for their project assignment.
 
-| Teammate on GitHub | Portfolio |
-| --- | --- |
-| LyonTadz | [Databases portfolio](https://github.com/LyonTadz/databases-portfolio) |
-| mahmoudhussein21 | [Databases portfolio](https://github.com/mahmoudhussein21/databases-portfolio) |
+| Team member | Database portfolio | Module | Responsibility |
+| --- | --- | --- | --- |
+| [Mohamed Nassar](https://github.com/nassarrrrr) | [Portfolio](https://github.com/nassarrrrr/M.Nassar-HSBI-Database-Portofolio) | [1](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/3) | Pilot generation and SQLite import |
+| [Lyon Tadeo](https://github.com/LyonTadz) | [Portfolio](https://github.com/LyonTadz/databases-portfolio) | [2](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/4) | Quality checks and traceability |
+| [Mohamed Hamed](https://github.com/mbahnasy426) | [Portfolio](https://github.com/mbahnasy426/Mohamed-Hamed) | [3](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/5) | Recheck priority and machining queues |
+| [Mahmoud Gaber](https://github.com/Gaber259) | [Portfolio](https://github.com/Gaber259/Portifolio) | [4](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/6) | Project owner, dispatch rules and rollback |
+| [Adam Salman](https://github.com/adamhsalman-droid) | [Portfolio](https://github.com/adamhsalman-droid/Adam.Salman-Portfolio) | [5](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/7) | Normalization and station reporting |
+| [Mahmoud Hussein](https://github.com/mahmoudhussein21) | [Portfolio](https://github.com/mahmoudhussein21/databases-portfolio) | [6a](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/8) · [6b](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/issues/9) | DuckDB, Parquet and capacity trials |
 
 ## Practical evidence
 
@@ -93,7 +98,9 @@ The comparisons use matching results, repeated warm measurements, and separate t
 
 ## Final project
 
-[RheinWerk Components — shared team repository](https://github.com/Gaber259/rheinwerk-final-project). The project uses synthetic production data to investigate a bottleneck on an aluminium housing line.
+[Shared project repository](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project) · [Interactive presentation](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/tree/main/presentation/fair) · [PDF preview](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/The%20250th%20Housing.pdf) · [Project story](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/docs/STORYLINE.md)
+
+In **The 250th Housing**, our team used simulated production records to decide which 250 housings could ship and how to produce 350 more. My role as project owner covered dispatch integrity. The [SQLite release trigger](https://github.com/rheinwerk-dbs-team/rheinwerk-final-project/blob/main/presentation/fair/source/dispatch.sql) blocked a failed housing, and the application rolled back the attempted swap.
 
 [Portfolio planning documents](FinalProject/README.md) include the [charter](FinalProject/charter.md), [requirements](FinalProject/docs/requirements.md), [backlog](FinalProject/docs/backlog.md), and [team notes](FinalProject/docs/team.md).
 
